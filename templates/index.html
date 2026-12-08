@@ -137,7 +137,7 @@
     <div class="topbar">
       <button class="btn btn-sec" onclick="mostraHome()">◀ Archivio</button>
       <div style="display:flex; align-items:center; gap:12px;">
-        <img id="ing-img" class="ing-thumb" src="" alt="">
+        <img id="ing-img" class="ing-thumb hidden" src="" alt="">
         <h2 id="ing-titolo"></h2>
       </div>
       <span id="ing-meta" style="color:var(--muted)"></span>
@@ -155,7 +155,7 @@
     </div>
 
     <div class="cook-desc">
-      <img id="cook-img" class="cook-thumb" src="" alt="">
+      <img id="cook-img" class="cook-thumb hidden" src="" alt="">
       <div>
         <h2 id="step-titolo"></h2>
         <p id="step-desc"></p>
@@ -349,16 +349,19 @@
       document.getElementById("grid").innerHTML = `<p style="color:var(--muted); padding:20px;">Nessuna ricetta in questa sezione. Usa "✨ Crea AI", "🧊 Svuota Frigo" o "🔎 GialloZafferano"!</p>`;
       return;
     }
-    document.getElementById("grid").innerHTML = filtrate.map(r => `
-      <div class="card ${getTipo(r) === 'tradizionale' ? 'is-trad' : ''}" onclick="apriRicetta('${r.id}')">
-        <img class="card-img" src="${getFotoUrl(r)}" loading="lazy" alt="${r.titolo}">
-        <div class="card-body">
-          <div class="card-cat">${r.categoria}</div>
-          <h3>${r.titolo}</h3>
-          <div class="card-meta">⏱ ${r.tempo_totale} &nbsp;•&nbsp; 👤 ${r.porzioni} porzioni</div>
+    document.getElementById("grid").innerHTML = filtrate.map(r => {
+      const foto = getFotoUrl(r);
+      return `
+        <div class="card ${getTipo(r) === 'tradizionale' ? 'is-trad' : ''}" onclick="apriRicetta('${r.id}')">
+          ${foto ? `<img class="card-img" src="${foto}" loading="lazy" alt="${r.titolo}">` : ""}
+          <div class="card-body">
+            <div class="card-cat">${r.categoria}</div>
+            <h3>${r.titolo}</h3>
+            <div class="card-meta">⏱ ${r.tempo_totale} &nbsp;•&nbsp; 👤 ${r.porzioni} porzioni</div>
+          </div>
         </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
 
   document.getElementById("search").addEventListener("input", renderGriglia);
@@ -372,7 +375,14 @@
 
   function apriRicetta(id) {
     ricettaCorrente = ricette.find(r => r.id === id);
-    document.getElementById("ing-img").src = getFotoUrl(ricettaCorrente);
+    const foto = getFotoUrl(ricettaCorrente);
+    const ingImg = document.getElementById("ing-img");
+    if (foto) {
+      ingImg.src = foto;
+      ingImg.classList.remove("hidden");
+    } else {
+      ingImg.classList.add("hidden");
+    }
     document.getElementById("ing-titolo").textContent = ricettaCorrente.titolo;
     document.getElementById("ing-meta").textContent = `${ricettaCorrente.tempo_totale} • ${ricettaCorrente.porzioni} porzioni`;
     document.getElementById("ing-list").innerHTML = ricettaCorrente.ingredienti.map(i =>
@@ -406,7 +416,15 @@
     const isTrad = getTipo(ricettaCorrente) === "tradizionale";
 
     document.getElementById("cook-titolo").textContent = ricettaCorrente.titolo;
-    document.getElementById("cook-img").src = getFotoUrl(ricettaCorrente);
+    const foto = getFotoUrl(ricettaCorrente);
+    const cookImg = document.getElementById("cook-img");
+    if (foto) {
+      cookImg.src = foto;
+      cookImg.classList.remove("hidden");
+    } else {
+      cookImg.classList.add("hidden");
+    }
+
     document.getElementById("step-counter").textContent = `Step ${stepIndex + 1} di ${tot}`;
     document.getElementById("step-titolo").textContent = s.titolo;
     document.getElementById("step-desc").textContent = s.descrizione;
