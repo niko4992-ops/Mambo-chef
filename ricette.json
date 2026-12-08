@@ -1,5 +1,65 @@
 [
   {
+    "id": "torta-al-cacao-20",
+    "tipo": "mambo",
+    "titolo": "Torta al cacao",
+    "categoria": "Dolci",
+    "tempo_totale": "45 min",
+    "porzioni": 4,
+    "ingredienti": [
+      "Uova (2)",
+      "Zucchero (150 g)",
+      "Farina 00 (200 g)",
+      "Cacao amaro in polvere (50 g)",
+      "Latte intero (100 ml)",
+      "Olio di semi di girasole (80 ml)",
+      "Lievito per dolci in polvere (1 bustina / 16 g)",
+      "Sale (1 pizzico)"
+    ],
+    "step": [
+      {
+        "titolo": "Montare le uova",
+        "descrizione": "Posiziona le lame nella caraffa, inserisci le uova (2) e lo zucchero (150 g).",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "3 min",
+        "velocita": "4",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Aggiungere i liquidi",
+        "descrizione": "Con le lame in movimento, versa dal foro del coperchio il latte intero (100 ml) e l'olio di semi di girasole (80 ml).",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "2 min",
+        "velocita": "3",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Unire le polveri",
+        "descrizione": "Aggiungi la farina 00 (200 g), il cacao amaro in polvere (50 g), il lievito per dolci in polvere (1 bustina / 16 g) e un pizzico di sale (1 pizzico).",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "1 min e 30 sec",
+        "velocita": "5",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura in forno",
+        "descrizione": "Versa l'impasto ottenuto in una teglia precedentemente imburrata e infarinata e cuoci in forno statico preriscaldato a 180°C per circa 30 minuti (fai la prova stecchino).",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "30 min",
+        "velocita": "0",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ]
+  },
+  {
     "id": "lasagne-alla-bolognese-19",
     "tipo": "tradizionale",
     "titolo": "Lasagne alla bolognese",
