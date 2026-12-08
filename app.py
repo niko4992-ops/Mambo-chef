@@ -174,6 +174,7 @@ def api_genera():
     richiesta = (data.get("richiesta") or "").strip()
     porzioni = int(data.get("porzioni") or 2)
     metodo = (data.get("metodo") or "mambo").strip()
+    img_fornita = (data.get("img") or "").strip()
 
     if not richiesta:
         return jsonify({"errore": "Inserisci un piatto, degli ingredienti o un link."}), 400
@@ -241,6 +242,7 @@ Richiesta: {contenuto_sorgente}
 REGOLA FONDAMENTALE:
 - In OGNI step, nella "descrizione", scrivi SEMPRE la grammatura o quantità esatta di ogni ingrediente tra parentesi nel momento in cui va aggiunto (es. "Aggiungi la passata (250 g), le patate (350 g) e l'acqua calda (150 ml)"), così chi cucina non deve mai tornare indietro alla lista ingredienti.
 - Categoria: scegli una tra "Primi", "Secondi", "Contorni", "Sughi & Salse", "Impasti", "Dolci", "Siciliane", "Fit & Proteici", "Veloci".
+- Aggiungi un campo "img_prompt" in inglese (max 12 parole) che descriva il piatto finito per una foto appetitosa (es. "creamy chicken with zucchini in a pan, italian food photography").
 
 Restituisci ESCLUSIVAMENTE un oggetto JSON valido con questa struttura esatta:
 {{
@@ -250,6 +252,7 @@ Restituisci ESCLUSIVAMENTE un oggetto JSON valido con questa struttura esatta:
   "categoria": "Primi",
   "tempo_totale": "30 min",
   "porzioni": {porzioni},
+  "img_prompt": "short english food photo description",
   "ingredienti": ["ingrediente 1", "ingrediente 2"],
   "step": [{esempio_step}
   ]
@@ -259,6 +262,14 @@ Restituisci ESCLUSIVAMENTE un oggetto JSON valido con questa struttura esatta:
     try:
         nuova_ricetta = chiama_gemini_json(prompt)
         nuova_ricetta["tipo"] = tipo_ricetta
+
+        if img_fornita:
+            nuova_ricetta["img"] = img_fornita
+        else:
+            desc_foto = nuova_ricetta.pop("img_prompt", "") or f"{nuova_ricetta.get('titolo', 'italian food')}, food photography"
+            nuova_ricetta["img"] = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(desc_foto)}?width=600&height=400&nologo=true"
+
+        nuova_ricetta.pop("img_prompt", None)
         slug = re.sub(r"[^a-z0-9]+", "-", nuova_ricetta.get("titolo", "ricetta").lower()).strip("-")
         ricette = carica_ricette()
         nuova_ricetta["id"] = f"{slug}-{len(ricette) + 1}"
