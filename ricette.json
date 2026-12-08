@@ -68,7 +68,8 @@
         "temperatura": "--",
         "pc": "--"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/266-26668/Pancake-con-yogurt-greco_360x300.jpg"
   },
   {
     "id": "merluzzo-in-crosta-di-grana-su-letto-di-spinaci-saltati-22",
@@ -127,7 +128,8 @@
         "temperatura": "--",
         "pc": "Impiatta"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/195-19579/Filetti-di-merluzzo-al-forno_360x300.jpg"
   },
   {
     "id": "rigatoni-alla-crema-di-philadelphia-e-pancetta-croccante-21",
@@ -195,7 +197,8 @@
         "temperatura": "90°C",
         "pc": "5"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/153-15344/Sedani-rigati-alla-crema-di-carciofi-e-pancetta_360x300.jpg"
   },
   {
     "id": "torta-al-cacao-20",
@@ -255,7 +258,8 @@
         "temperatura": "--",
         "pc": "--"
       }
-    ]
+    ],
+    "img": "https://ricette.giallozafferano.it/images/speciali/796/cioccolato600x500.jpg"
   },
   {
     "id": "lasagne-alla-bolognese-19",
@@ -359,7 +363,8 @@
         "temperatura": "190°C",
         "pc": "Statico"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/contents/4728/Pomodoro_INGREDIENTE_AI-90x60.jpg"
   },
   {
     "id": "lasagne-alla-bolognese-18",
@@ -483,7 +488,8 @@
         "temperatura": "90°C",
         "pc": "6"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/contents/4728/Pomodoro_INGREDIENTE_AI-90x60.jpg"
   },
   {
     "id": "pollo-al-curry-17",
@@ -543,7 +549,8 @@
         "temperatura": "Potenza 5/9",
         "pc": "Mescola"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/242-24260/Pollo-al-curry_360x300.jpg"
   },
   {
     "id": "pasta-alla-carbonara-16",
@@ -621,7 +628,8 @@
         "temperatura": "--",
         "pc": "Servi caldo"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/244-24489/Spaghetti-alla-Carbonara_360x300.jpg"
   },
   {
     "id": "brownies-al-cioccolato-15",
@@ -689,7 +697,8 @@
         "temperatura": "180°C",
         "pc": "--"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/195-19539/Brownies-al-cioccolato-bianco_360x300.jpg"
   },
   {
     "id": "pasta-al-forno-palermitana-14",
@@ -762,7 +771,8 @@
         "temperatura": "200°C",
         "pc": "--"
       }
-    ]
+    ],
+    "img": "https://ricette.giallozafferano.it/images/speciali/912/pasta_al_forno_600x500.jpg"
   },
   {
     "id": "polpette-patate",
@@ -832,7 +842,8 @@
         "temperatura": "100°C",
         "pc": "5"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/231-23104/Polpette-di-patate_360x300.jpg"
   },
   {
     "id": "risotto-zafferano",
@@ -900,7 +911,8 @@
         "temperatura": "--",
         "pc": "--"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/174-17481/Risotto-allo-Zafferano_360x300.jpg"
   },
   {
     "id": "ragu-bolognese",
@@ -958,7 +970,8 @@
         "temperatura": "100°C",
         "pc": "5"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/229-22935/Ragu-alla-bolognese_360x300.jpg"
   },
   {
     "id": "caponata-siciliana",
@@ -1017,7 +1030,8 @@
         "temperatura": "110°C",
         "pc": "6"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/359-35980/Risotto-cremoso-alla-caponata-siciliana_360x300.jpg"
   },
   {
     "id": "sugo-norma",
@@ -1054,7 +1068,8 @@
         "temperatura": "100°C",
         "pc": "6"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/235-23564/Spaghetti-alla-Norma_360x300.jpg"
   },
   {
     "id": "pesto-ricotta-noci",
@@ -1091,7 +1106,8 @@
         "temperatura": "--",
         "pc": "--"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/163-16309/Pasta-ricotta-e-noci_360x300.jpg"
   },
   {
     "id": "risotto-zucchine-gamberetti",
@@ -1159,7 +1175,8 @@
         "temperatura": "100°C",
         "pc": "5"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/225-22568/Risotto-gamberi-e-zucchine_360x300.jpg"
   },
   {
     "id": "pollo-zucchine-fit",
@@ -1206,7 +1223,8 @@
         "temperatura": "100°C",
         "pc": "6"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/10-1032/Bocconcini-di-pollo-al-cocco_360x300.jpg"
   },
   {
     "id": "vellutata-piselli-menta",
@@ -1253,7 +1271,8 @@
         "temperatura": "--",
         "pc": "--"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/166-16694/Vellutata-di-piselli_360x300.jpg"
   },
   {
     "id": "crepes-proteiche",
