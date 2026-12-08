@@ -1,5 +1,129 @@
 [
   {
+    "id": "lasagne-alla-bolognese-18",
+    "tipo": "mambo",
+    "titolo": "Lasagne alla bolognese",
+    "categoria": "Primi",
+    "tempo_totale": "3 h 30 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Semola di grano duro rimacinata 45 g",
+      "Farina 00 20 g",
+      "Spinaci 35 g",
+      "Uova 1",
+      "Tuorli 1",
+      "Macinato di manzo 175 g",
+      "Passata di pomodoro 90 g",
+      "Pancetta fresca 70 g",
+      "Carote 30 g",
+      "Sedano 30 g",
+      "Cipolle dorate 30 g",
+      "Brodo vegetale 90 ml",
+      "Vino rosso 30 ml",
+      "Doppio concentrato di pomodoro 1 cucchiaio",
+      "Olio extravergine d'oliva 2 cucchiai",
+      "Latte intero 200 ml",
+      "Burro 15 g",
+      "Farina 00 15 g",
+      "Parmigiano Reggiano DOP 40 g",
+      "Sale fino q.b.",
+      "Pepe nero q.b.",
+      "Noce moscata q.b."
+    ],
+    "step": [
+      {
+        "titolo": "Cottura degli spinaci",
+        "descrizione": "Metti nella caraffa gli spinaci (35 g) con poca acqua. Posiziona la Vaporiera e cuoci a vapore.",
+        "accessorio": "Vaporiera",
+        "misurino": "Senza",
+        "tempo": "6 min",
+        "velocita": "Velocità 0",
+        "temperatura": "120°C",
+        "pc": "10"
+      },
+      {
+        "titolo": "Preparazione purea verde",
+        "descrizione": "Scola gli spinaci cotti, strizzali bene e rimettili nella caraffa con l'uovo (1) e il tuorlo (1). Frulla per ottenere una purea omogenea.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "30 sec",
+        "velocita": "6",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Impasto pasta fresca",
+        "descrizione": "Versa nella caraffa la semola di grano duro rimacinata (45 g) e la farina 00 (20 g), unisci la purea di spinaci preparata. Impasta per amalgamare il tutto.",
+        "accessorio": "MamboMix",
+        "misurino": "Chiuso",
+        "tempo": "2 min",
+        "velocita": "3",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Soffritto per ragù",
+        "descrizione": "Pulisci la caraffa. Inserisci carote (30 g), sedano (30 g), cipolle dorate (30 g) e pancetta fresca (70 g). Tritale finemente.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "15 sec",
+        "velocita": "6",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Rosolatura soffritto",
+        "descrizione": "Aggiungi l'olio extravergine d'oliva (2 cucchiai) e fai soffriggere il trito.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "5 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "8"
+      },
+      {
+        "titolo": "Cottura carne",
+        "descrizione": "Unisci il macinato di manzo (175 g) e fai insaporire e asciugare bene.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "10 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "9"
+      },
+      {
+        "titolo": "Sfumatura e liquidi ragù",
+        "descrizione": "Versa il vino rosso (30 ml) e fai evaporare. Poi aggiungi il doppio concentrato di pomodoro (1 cucchiaio), la passata di pomodoro (90 g), il brodo vegetale (90 ml), un pizzico di sale fino (q.b.) e pepe nero (q.b.).",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "2 h",
+        "velocita": "1",
+        "temperatura": "95°C",
+        "pc": "4"
+      },
+      {
+        "titolo": "Preparazione besciamella",
+        "descrizione": "Pulisci la caraffa. Inserisci il burro (15 g) e la farina 00 (15 g) per formare il roux.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "3 min",
+        "velocita": "2",
+        "temperatura": "90°C",
+        "pc": "5"
+      },
+      {
+        "titolo": "Aggiunta latte e cottura besciamella",
+        "descrizione": "Versa il latte intero (200 ml), unisci un pizzico di sale fino (q.b.) e noce moscata (q.b.). Cuoci fino ad addensare.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "8 min",
+        "velocita": "3",
+        "temperatura": "90°C",
+        "pc": "6"
+      }
+    ]
+  },
+  {
     "id": "pollo-al-curry-17",
     "tipo": "tradizionale",
     "titolo": "Pollo al curry",
