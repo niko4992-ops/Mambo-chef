@@ -1307,7 +1307,8 @@
         "temperatura": "--",
         "pc": "--"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/241-24147/Crepes-dolci-e-salate-ricetta-base_360x300.jpg"
   },
   {
     "id": "hummus-ceci",
@@ -1334,7 +1335,8 @@
         "temperatura": "--",
         "pc": "--"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/236-23677/Pasta-e-ceci-cremosa_360x300.jpg"
   },
   {
     "id": "impasto-burger-buns",
@@ -1381,7 +1383,8 @@
         "temperatura": "--",
         "pc": "--"
       }
-    ]
+    ],
+    "img": "https://www.giallozafferano.it/images/236-23685/Burger-buns-panini-da-burger_360x300.jpg"
   },
   {
     "id": "pasta-frolla",
@@ -1417,6 +1420,7 @@
         "temperatura": "--",
         "pc": "--"
       }
-    ]
+    ],
+    "img": "https://ricette.giallozafferano.it/images/speciali/897/hd600x500.jpg"
   }
 ]
