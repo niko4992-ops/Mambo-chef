@@ -1,5 +1,109 @@
 [
   {
+    "id": "lasagne-alla-bolognese-19",
+    "tipo": "tradizionale",
+    "titolo": "Lasagne alla bolognese",
+    "categoria": "Primi",
+    "tempo_totale": "3 h 30 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Semola di grano duro rimacinata 45 g",
+      "Farina 00 20 g",
+      "Spinaci 35 g",
+      "Uova 1",
+      "Tuorli 1",
+      "Macinato di manzo 175 g",
+      "Passata di pomodoro 90 g",
+      "Pancetta fresca 70 g",
+      "Carote 30 g",
+      "Sedano 30 g",
+      "Cipolle dorate 30 g",
+      "Brodo vegetale 90 ml",
+      "Vino rosso 30 ml",
+      "Doppio concentrato di pomodoro 1 cucchiaio",
+      "Olio extravergine d'oliva 2 cucchiai",
+      "Latte intero 200 ml",
+      "Burro 15 g",
+      "Farina 00 15 g",
+      "Parmigiano Reggiano DOP 40 g",
+      "Sale fino q.b.",
+      "Pepe nero q.b.",
+      "Noce moscata q.b."
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione del soffritto",
+        "descrizione": "Monda e trita finemente le cipolle dorate (30 g), il sedano (30 g), le carote (30 g) e la pancetta fresca (70 g).",
+        "accessorio": "Tagliere",
+        "misurino": "--",
+        "tempo": "10 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Trita al coltello"
+      },
+      {
+        "titolo": "Cottura del ragù",
+        "descrizione": "In una casseruola fai sciogliere la pancetta tritata (70 g) nell'olio extravergine d'oliva (2 cucchiai). Unisci il soffritto di cipolle dorate (30 g), sedano (30 g) e carote (30 g) e fai appassire. Alza la fiamma, unisci il macinato di manzo (175 g) e cuoci per 10 minuti finché asciutto. Sfumare con il vino rosso (30 ml), fai evaporare e unisci il doppio concentrato di pomodoro (1 cucchiaio), la passata di pomodoro (90 g) e il brodo vegetale (90 ml). Cuoci a fuoco dolce con coperchio per 2 ore, aggiustando a metà cottura con sale fino (q.b.) e pepe nero (q.b.).",
+        "accessorio": "Casseruola",
+        "misurino": "Con coperchio",
+        "tempo": "2 h",
+        "velocita": "Induzione",
+        "temperatura": "Fuoco basso",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Lessare gli spinaci",
+        "descrizione": "Versa gli spinaci (35 g) in un tegame con poca acqua, copri con un coperchio e cuoci fino a che non saranno appassiti.",
+        "accessorio": "Tegame",
+        "misurino": "Con coperchio",
+        "tempo": "6 min",
+        "velocita": "Induzione",
+        "temperatura": "Fuoco medio",
+        "pc": "--"
+      },
+      {
+        "titolo": "Preparazione impasto pasta fresca",
+        "descrizione": "Scola e strizza bene gli spinaci (35 g), trasferiscili nel mixer e frullali con l'uovo (1) e il tuorlo (1) per ottenere una purea. Sulla spianatoia disponi la semola di grano duro rimacinata (45 g) e la farina 00 (20 g), fai un incavo al centro e unisci il composto di uova e spinaci. Impasta fino a ottenere un panetto omogeneo, avvolgilo nella pellicola e fai riposare.",
+        "accessorio": "Spianatoia",
+        "misurino": "Carta forno",
+        "tempo": "30 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Riposo"
+      },
+      {
+        "titolo": "Preparazione della besciamella",
+        "descrizione": "In un pentolino scalda il latte intero (200 ml) senza farlo bollire. In un altro tegame fondi il burro (15 g), aggiungi la farina 00 (15 g) e cuoci uniscila per fare un roux. Versa il latte caldo in 3 volte mescolando, unisci sale fino (q.b.) e noce moscata (q.b.) fino a ottenere una besciamella fluida.",
+        "accessorio": "Pentolino",
+        "misurino": "--",
+        "tempo": "10 min",
+        "velocita": "Induzione",
+        "temperatura": "Fuoco medio",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Stesura e cottura della pasta",
+        "descrizione": "Riprendi l'impasto, stendilo con la sfogliatrice fino a mezzo mm e ricava dei rettangoli di sfoglia. Metti sul fuoco una pentola d'acqua salata (sale fino q.b.), portala a bollore e sbollenta le sfoglie per 30-40 secondi, poi scolale su un canovaccio.",
+        "accessorio": "Pentola",
+        "misurino": "Senza coperchio",
+        "tempo": "15 min",
+        "velocita": "Induzione",
+        "temperatura": "Bollore",
+        "pc": "Bollitura"
+      },
+      {
+        "titolo": "Composizione e cottura in forno",
+        "descrizione": "In una teglia da forno distribuisci sul fondo un velo di besciamella e un cucchiaio di ragù. Alterna strati di sfoglia, besciamella, ragù e Parmigiano Reggiano DOP (40 g). Termina l'ultimo strato con ragù, besciamella, Parmigiano Reggiano DOP e fiocchetti di burro (q.b.). Cuoci in forno.",
+        "accessorio": "Teglia forno",
+        "misurino": "--",
+        "tempo": "30 min",
+        "velocita": "Forno",
+        "temperatura": "190°C",
+        "pc": "Statico"
+      }
+    ]
+  },
+  {
     "id": "lasagne-alla-bolognese-18",
     "tipo": "mambo",
     "titolo": "Lasagne alla bolognese",
