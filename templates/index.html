@@ -56,6 +56,7 @@
     .card-meta { color: var(--muted); font-size: 0.9rem; }
 
     .hidden { display: none !important; }
+    .ing-thumb { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; background: #14171c; flex-shrink: 0; }
     .ing-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 16px 0 22px; }
     .ing-item { background: var(--card); padding: 14px 16px; border-radius: 12px; font-size: 1.08rem; cursor: pointer; display: flex; align-items: center; gap: 10px; }
     .ing-item.done { opacity: 0.45; text-decoration: line-through; }
@@ -63,7 +64,8 @@
     .cook-wrap { display: flex; flex-direction: column; height: calc(100vh - 32px); justify-content: space-between; gap: 14px; }
     .cook-head { display: flex; justify-content: space-between; align-items: center; }
     .step-badge { background: #262b33; padding: 8px 14px; border-radius: 10px; font-weight: 700; color: var(--accent); }
-    .cook-desc { background: var(--card); padding: 16px 20px; border-radius: 16px; border-left: 5px solid var(--accent); }
+    .cook-desc { background: var(--card); padding: 14px 18px; border-radius: 16px; border-left: 5px solid var(--accent); display: flex; gap: 16px; align-items: center; }
+    .cook-thumb { width: 110px; height: 110px; object-fit: cover; border-radius: 12px; flex-shrink: 0; background: #14171c; }
     .cook-desc h2 { font-size: 1.35rem; margin-bottom: 6px; }
     .cook-desc p { font-size: 1.15rem; line-height: 1.45; color: #e5e7eb; }
     .badges { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
@@ -100,6 +102,8 @@
     @media (max-width: 700px) {
       .dials { grid-template-columns: repeat(2, 1fr); }
       .cook-wrap { height: auto; }
+      .cook-desc { flex-direction: column; align-items: flex-start; }
+      .cook-thumb { width: 100%; height: 150px; }
     }
   </style>
 </head>
@@ -132,7 +136,10 @@
   <div id="view-ing" class="hidden">
     <div class="topbar">
       <button class="btn btn-sec" onclick="mostraHome()">◀ Archivio</button>
-      <h2 id="ing-titolo"></h2>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img id="ing-img" class="ing-thumb" src="" alt="">
+        <h2 id="ing-titolo"></h2>
+      </div>
       <span id="ing-meta" style="color:var(--muted)"></span>
     </div>
     <p style="color:var(--muted)">Tocca gli ingredienti per spuntarli mentre li prepari:</p>
@@ -148,11 +155,14 @@
     </div>
 
     <div class="cook-desc">
-      <h2 id="step-titolo"></h2>
-      <p id="step-desc"></p>
-      <div class="badges">
-        <span class="pill" id="badge-acc"></span>
-        <span class="pill" id="badge-mis"></span>
+      <img id="cook-img" class="cook-thumb" src="" alt="">
+      <div>
+        <h2 id="step-titolo"></h2>
+        <p id="step-desc"></p>
+        <div class="badges">
+          <span class="pill" id="badge-acc"></span>
+          <span class="pill" id="badge-mis"></span>
+        </div>
       </div>
     </div>
 
@@ -362,6 +372,7 @@
 
   function apriRicetta(id) {
     ricettaCorrente = ricette.find(r => r.id === id);
+    document.getElementById("ing-img").src = getFotoUrl(ricettaCorrente);
     document.getElementById("ing-titolo").textContent = ricettaCorrente.titolo;
     document.getElementById("ing-meta").textContent = `${ricettaCorrente.tempo_totale} • ${ricettaCorrente.porzioni} porzioni`;
     document.getElementById("ing-list").innerHTML = ricettaCorrente.ingredienti.map(i =>
@@ -395,6 +406,7 @@
     const isTrad = getTipo(ricettaCorrente) === "tradizionale";
 
     document.getElementById("cook-titolo").textContent = ricettaCorrente.titolo;
+    document.getElementById("cook-img").src = getFotoUrl(ricettaCorrente);
     document.getElementById("step-counter").textContent = `Step ${stepIndex + 1} di ${tot}`;
     document.getElementById("step-titolo").textContent = s.titolo;
     document.getElementById("step-desc").textContent = s.descrizione;
