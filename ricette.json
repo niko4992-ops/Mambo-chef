@@ -1,5 +1,73 @@
 [
   {
+    "id": "rigatoni-alla-crema-di-philadelphia-e-pancetta-croccante-21",
+    "tipo": "mambo",
+    "titolo": "Rigatoni alla Crema di Philadelphia e Pancetta Croccante",
+    "categoria": "Primi",
+    "tempo_totale": "25 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Rigatoni (160 g)",
+      "Pancetta affumicata (100 g)",
+      "Formaggio Philadelphia (120 g)",
+      "Acqua (800 ml)",
+      "Sale (q.b.)",
+      "Olio extravergine d'oliva (15 ml)"
+    ],
+    "step": [
+      {
+        "titolo": "Rosola la pancetta",
+        "descrizione": "Posiziona le lame nella caraffa, aggiungi l'olio extravergine d'oliva (15 ml) e la pancetta affumicata (100 g). Avvia la cottura per rosolare.",
+        "accessorio": "Lame",
+        "misurino": "Senza",
+        "tempo": "5 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "9"
+      },
+      {
+        "titolo": "Togli la pancetta",
+        "descrizione": "Rimuovi la pancetta affumicata (100 g) dalla caraffa e tienila da parte per guarnire alla fine, lasciando il fondo di cottura nella caraffa.",
+        "accessorio": "Lame",
+        "misurino": "--",
+        "tempo": "--",
+        "velocita": "0",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Porta a bollore l'acqua",
+        "descrizione": "Versa l'acqua (800 ml) e un pizzico di sale (q.b.) nella caraffa con il fondo di cottura. Chiudi e porta a ebollizione.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "8 min",
+        "velocita": "0",
+        "temperatura": "120°C",
+        "pc": "10"
+      },
+      {
+        "titolo": "Cuoci la pasta",
+        "descrizione": "Aggiungi i rigatoni (160 g) attraverso il boccale e cuoci per il tempo indicato sulla confezione.",
+        "accessorio": "Lame",
+        "misurino": "Senza",
+        "tempo": "10 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "8"
+      },
+      {
+        "titolo": "Mantecatura con Philadelphia",
+        "descrizione": "Aggiungi il formaggio Philadelphia (120 g) e la pancetta affumicata (100 g) precedentemente rosolata. Mescola delicatamente per creare una crema avvolgente.",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "1 min",
+        "velocita": "2",
+        "temperatura": "90°C",
+        "pc": "5"
+      }
+    ]
+  },
+  {
     "id": "torta-al-cacao-20",
     "tipo": "mambo",
     "titolo": "Torta al cacao",
