@@ -1,5 +1,52 @@
 [
   {
+    "id": "tortilla-dolce-arrotolata-con-mascarpone-e-gocce-di-cioccolato-26",
+    "tipo": "tradizionale",
+    "titolo": "Tortilla dolce arrotolata con mascarpone e gocce di cioccolato",
+    "categoria": "Dolci",
+    "tempo_totale": "10 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "2 tortillas di grano",
+      "150 g di mascarpone",
+      "30 g di zucchero a velo",
+      "40 g di gocce di cioccolato"
+    ],
+    "step": [
+      {
+        "titolo": "Prepara la crema",
+        "descrizione": "Prendi una ciotola pulita e unisci il mascarpone (150 g) insieme allo zucchero a velo (30 g).",
+        "accessorio": "Ciotola",
+        "misurino": "A freddo",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Farcisci le tortillas",
+        "descrizione": "Disponi le tortillas di grano (2 pz) sul tagliere, spalma sopra la crema di mascarpone preparata in precedenza e distribuisci uniformemente le gocce di cioccolato (40 g).",
+        "accessorio": "Tagliere e coltello",
+        "misurino": "A freddo",
+        "tempo": "4 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Condisci"
+      },
+      {
+        "titolo": "Arrotola e servi",
+        "descrizione": "Arrotola strettamente ogni tortilla su se stessa per formare dei cilindri e tagliali a metà prima di disporli sul piatto.",
+        "accessorio": "Piatto",
+        "misurino": "In frigo 5 min",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Assembla"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/190-19057/Pasta-Sfoglia_360x300.jpg"
+  },
+  {
     "id": "tiramis-con-crema-mascarpone-alla-nutella-a-forma-di-salsiccia-25",
     "tipo": "tradizionale",
     "titolo": "Tiramisù con crema mascarpone alla nutella a forma di salsiccia",
