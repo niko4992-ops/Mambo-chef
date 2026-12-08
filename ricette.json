@@ -1,5 +1,64 @@
 [
   {
+    "id": "merluzzo-in-crosta-di-grana-su-letto-di-spinaci-saltati-22",
+    "tipo": "tradizionale",
+    "titolo": "Merluzzo in crosta di Grana su letto di spinaci saltati",
+    "categoria": "Secondi",
+    "tempo_totale": "20 min",
+    "porzioni": 1,
+    "ingredienti": [
+      "1 filetto di merluzzo (150 g)",
+      "Spinaci freschi (200 g)",
+      "Formaggio Grana Padano grattugiato (30 g)",
+      "Olio extravergine d'oliva (15 g)",
+      "Spicchio d'aglio (1 pz)",
+      "Sale fino (2 g)",
+      "Pepe nero (1 g)"
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione degli spinaci",
+        "descrizione": "Scalda l'olio extravergine d'oliva (10 g) con lo spicchio d'aglio (1 pz) in padella, poi unisci gli spinaci freschi (200 g) e il sale fino (1 g). Lascia saltare finché saranno appassiti.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Con coperchio",
+        "tempo": "5 min",
+        "velocita": "Induzione",
+        "temperatura": "Potenza 6/9",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Riposto degli spinaci e preparazione merluzzo",
+        "descrizione": "Togli gli spinaci dalla padella e tienili da parte. Nella stessa padella pulita, scalda un filo d'olio extravergine d'oliva (5 g) e adagia il filetto di merluzzo (150 g) aggiustando con sale fino (1 g) e pepe nero (1 g).",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "2 min",
+        "velocita": "Induzione",
+        "temperatura": "Potenza 5/9",
+        "pc": "--"
+      },
+      {
+        "titolo": "Formatura della crosta e cottura finale",
+        "descrizione": "Cospargi la superficie del filetto di merluzzo con il formaggio Grana Padano grattugiato (30 g) creando una crosticina. Metti il coperchio per far fondere e dorare il formaggio a fiamma dolce.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Con coperchio",
+        "tempo": "6 min",
+        "velocita": "Induzione",
+        "temperatura": "Potenza 3/9",
+        "pc": "Gratina"
+      },
+      {
+        "titolo": "Impiattamento",
+        "descrizione": "Crea un letto con gli spinaci precedentemente saltati al centro del piatto e adagia sopra il filetto di merluzzo in crosta di Grana.",
+        "accessorio": "Piatto piano",
+        "misurino": "--",
+        "tempo": "1 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Impiatta"
+      }
+    ]
+  },
+  {
     "id": "rigatoni-alla-crema-di-philadelphia-e-pancetta-croccante-21",
     "tipo": "mambo",
     "titolo": "Rigatoni alla Crema di Philadelphia e Pancetta Croccante",
