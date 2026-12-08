@@ -218,7 +218,7 @@ Regole Cucina Tradizionale:
 - Nel campo "accessorio" indica l'utensile (es. "Padella antiaderente", "Pentola", "Teglia forno", "Cestello Airfryer").
 - Nel campo "misurino" indica un dettaglio utile (es. "Con coperchio", "Senza coperchio", "Carta forno", "--").
 - Nel campo "velocita" indica lo strumento usato in quello step (es. "Induzione", "Forno", "Airfryer", "Manuale").
-- Nel campo "temperatura" indica temperatura o potenza (es. "190°C", "Potenza 6/9", "Fuoco medio", "--").
+- Nel campo "temperatura": per Piano a Induzione usa SOLO livelli da "Liv. 1" a "Liv. 9" oppure "Boost" (mai gradi o "fuoco medio"); per Forno o Friggitrice ad aria usa i gradi (es. "190°C"); altrimenti "--".
 - Nel campo "pc" indica la modalità o azione chiave (es. "Ventilato", "Statico", "Gira a metà", "Mescola", "--").
 """
         esempio_step = """
@@ -229,7 +229,7 @@ Regole Cucina Tradizionale:
       "misurino": "Senza coperchio",
       "tempo": "8 min",
       "velocita": "Induzione",
-      "temperatura": "Potenza 7/9",
+      "temperatura": "Liv. 7",
       "pc": "Gira spesso"
     }"""
 
