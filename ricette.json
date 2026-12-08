@@ -1,5 +1,65 @@
 [
   {
+    "id": "pollo-al-curry-17",
+    "tipo": "tradizionale",
+    "titolo": "Pollo al curry",
+    "categoria": "Secondi",
+    "tempo_totale": "25 min",
+    "porzioni": 1,
+    "ingredienti": [
+      "Petto di pollo (180 g)",
+      "Cipolla bianca (30 g)",
+      "Olio extravergine d'oliva (15 g)",
+      "Curry in polvere (5 g)",
+      "Brodo vegetale (100 ml)",
+      "Yogurt greco o panna fresca (40 g)",
+      "Farina 00 (10 g)",
+      "Sale fino (2 g)"
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione e doratura",
+        "descrizione": "Taglia il petto di pollo (180 g) a cubetti e infarinalo leggermente con la farina 00 (10 g). In una padella scalda l'olio extravergine d'oliva (15 g) e unisci la cipolla bianca (30 g) tritata finemente.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "5 min",
+        "velocita": "Induzione",
+        "temperatura": "Potenza 6/9",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Cottura del pollo",
+        "descrizione": "Aggiungi i cubetti di petto di pollo infarinati nella padella e rosolali su tutti i lati fino a doratura uniforme.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "6 min",
+        "velocita": "Induzione",
+        "temperatura": "Potenza 7/9",
+        "pc": "Gira spesso"
+      },
+      {
+        "titolo": "Aggiunta del curry e brodo",
+        "descrizione": "Spolvera il pollo con il curry in polvere (5 g), aggiungi il sale fino (2 g) e versa il brodo vegetale (100 ml) per creare il fondo di cottura.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Con coperchio",
+        "tempo": "8 min",
+        "velocita": "Induzione",
+        "temperatura": "Potenza 4/9",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Mantecatura finale",
+        "descrizione": "Rimuovi il coperchio, unisci lo yogurt greco o panna fresca (40 g) e mescola energicamente per far addensare la salsa fino alla consistenza desiderata.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "3 min",
+        "velocita": "Induzione",
+        "temperatura": "Potenza 5/9",
+        "pc": "Mescola"
+      }
+    ]
+  },
+  {
     "id": "pasta-alla-carbonara-16",
     "tipo": "tradizionale",
     "titolo": "Pasta alla Carbonara",
