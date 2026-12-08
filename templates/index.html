@@ -13,6 +13,8 @@
       --accent: #10b981;
       --trad: #f97316;
       --ai: #6366f1;
+      --frigo: #0ea5e9;
+      --gz: #eab308;
       --tempo: #38bdf8;
       --vel: #f59e0b;
       --temp: #ef4444;
@@ -21,16 +23,21 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
 
-    .topbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; }
+    .topbar { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; }
     .logo { font-size: 1.5rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
-    .search { flex: 1; min-width: 170px; max-width: 320px; padding: 11px 15px; border-radius: 12px; border: 1px solid #333; background: var(--card); color: #fff; font-size: 1rem; }
-    .btn { padding: 11px 16px; border: none; border-radius: 12px; font-size: 0.98rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #052e16; }
+    .search-wrap { flex: 1; min-width: 180px; max-width: 320px; display: flex; gap: 6px; }
+    .search { flex: 1; padding: 10px 14px; border-radius: 12px; border: 1px solid #333; background: var(--card); color: #fff; font-size: 0.98rem; }
+    .btn { padding: 10px 14px; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #052e16; white-space: nowrap; }
     .btn-ai { background: var(--ai); color: #fff; }
+    .btn-frigo { background: var(--frigo); color: #082f49; }
+    .btn-gz { background: var(--gz); color: #422006; }
     .btn-sec { background: #2d323b; color: #fff; }
+    .btn-mic { background: #2d323b; color: #fff; padding: 10px 13px; border-radius: 12px; border: 1px solid #444; font-size: 1.05rem; cursor: pointer; }
+    .btn-mic.listening { background: #ef4444; border-color: #ef4444; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 
-    /* SELETTORE MAMBO / TRADIZIONALE */
     .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .mode-btn { padding: 13px; border-radius: 14px; border: 2px solid #2b303a; background: var(--card); color: var(--muted); font-size: 1.05rem; font-weight: 800; cursor: pointer; text-align: center; }
+    .mode-btn { padding: 12px; border-radius: 14px; border: 2px solid #2b303a; background: var(--card); color: var(--muted); font-size: 1.02rem; font-weight: 800; cursor: pointer; text-align: center; }
     .mode-btn.active-mambo { border-color: var(--accent); color: var(--accent); background: rgba(16,185,129,0.12); }
     .mode-btn.active-trad { border-color: var(--trad); color: var(--trad); background: rgba(249,115,22,0.12); }
 
@@ -73,14 +80,23 @@
     .nav-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; }
     .nav-btns button { padding: 18px; font-size: 1.25rem; border-radius: 16px; }
 
-    /* MODALE AI */
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 99; }
-    .modal { background: var(--card); border: 1px solid #333; border-radius: 20px; padding: 22px; width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 12px; }
-    .modal h2 { font-size: 1.35rem; }
-    .modal textarea, .modal select { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid #3f4550; background: #111315; color: #fff; font-size: 1rem; }
+    /* MODALI */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 99; overflow-y: auto; }
+    .modal { background: var(--card); border: 1px solid #333; border-radius: 20px; padding: 20px; width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto; }
+    .modal h2 { font-size: 1.3rem; }
+    .input-row { display: flex; gap: 8px; align-items: flex-start; }
+    .modal textarea, .modal input[type="text"], .modal select { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid #3f4550; background: #111315; color: #fff; font-size: 1rem; }
     .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
-    .status { color: var(--tempo); font-size: 0.95rem; font-weight: 600; }
+    .status { color: var(--tempo); font-size: 0.95rem; font-weight: 600; min-height: 20px; }
+
+    /* PROPOSTE FRIGO & RISULTATI GZ */
+    .results-list { display: flex; flex-direction: column; gap: 10px; }
+    .res-item { background: #14171c; border: 1px solid #2f3540; border-radius: 14px; padding: 12px; display: flex; gap: 12px; align-items: center; cursor: pointer; }
+    .res-item:active { transform: scale(0.98); }
+    .res-item img { width: 68px; height: 68px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+    .res-info h4 { font-size: 1.05rem; margin-bottom: 4px; color: #fff; }
+    .res-info p { font-size: 0.88rem; color: var(--muted); }
 
     @media (max-width: 700px) {
       .dials { grid-template-columns: repeat(2, 1fr); }
@@ -94,10 +110,15 @@
   <div id="view-home">
     <div class="topbar">
       <div class="logo">MamboChef</div>
-      <input type="text" id="search" class="search" placeholder="Cerca ricetta o ingrediente...">
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-ai" onclick="apriModaleAI()">✨ Crea / Link AI</button>
-        <button class="btn" onclick="sorpresa()">🎲 Sorpresa</button>
+      <div class="search-wrap">
+        <input type="text" id="search" class="search" placeholder="Cerca in archivio...">
+        <button class="btn-mic" title="Detta" onclick="avviaDettatura('search', this)">🎤</button>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-ai" onclick="apriModale('modal-ai')">✨ Crea AI</button>
+        <button class="btn btn-frigo" onclick="apriModale('modal-frigo')">🧊 Svuota Frigo</button>
+        <button class="btn btn-gz" onclick="apriModale('modal-gz')">🔎 GialloZafferano</button>
+        <button class="btn" onclick="sorpresa()">🎲</button>
       </div>
     </div>
 
@@ -152,15 +173,18 @@
     </div>
   </div>
 
-  <!-- MODALE CREA / IMPORTA AI -->
+  <!-- MODALE 1: CREA AI -->
   <div id="modal-ai" class="modal-bg hidden">
     <div class="modal">
       <h2>✨ Crea o Importa Ricetta AI</h2>
-      <p style="color:var(--muted); font-size:0.92rem;">Scrivi un piatto, gli ingredienti che hai in frigo oppure incolla un link.</p>
-      <textarea id="ai-input" rows="3" placeholder="Es: Pollo e patate croccanti... oppure https://ricette.giallozafferano.it/..."></textarea>
+      <p style="color:var(--muted); font-size:0.9rem;">Scrivi o detta il piatto che vuoi preparare (oppure incolla un link).</p>
+      <div class="input-row">
+        <textarea id="ai-input" rows="2" placeholder="Es: Pasta alla carbonara, Pollo al limone..."></textarea>
+        <button class="btn-mic" title="Detta" onclick="avviaDettatura('ai-input', this)">🎤</button>
+      </div>
       <div class="modal-row">
         <div>
-          <label for="ai-metodo" style="color:var(--muted); font-size:0.85rem;">Dove cucini?</label>
+          <label style="color:var(--muted); font-size:0.85rem;">Dove cucini?</label>
           <select id="ai-metodo">
             <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
             <option value="Piano a Induzione">🔥 Piano a Induzione</option>
@@ -169,7 +193,7 @@
           </select>
         </div>
         <div>
-          <label for="ai-porzioni" style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
           <select id="ai-porzioni">
             <option value="1">1 persona</option>
             <option value="2" selected>2 persone</option>
@@ -180,8 +204,84 @@
       </div>
       <div id="ai-status" class="status"></div>
       <div class="modal-actions">
-        <button class="btn btn-sec" onclick="chiudiModaleAI()">Annulla</button>
+        <button class="btn btn-sec" onclick="chiudiModale('modal-ai')">Annulla</button>
         <button class="btn btn-ai" id="btn-gen" onclick="generaRicettaAI()">Genera Ricetta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 2: SVUOTA FRIGO -->
+  <div id="modal-frigo" class="modal-bg hidden">
+    <div class="modal">
+      <h2>🧊 Svuota Frigo</h2>
+      <p style="color:var(--muted); font-size:0.9rem;">Scrivi o detta gli ingredienti che hai in casa: ti propongo 3 ricette tra cui scegliere.</p>
+      <div class="input-row">
+        <textarea id="frigo-input" rows="2" placeholder="Es: zucchine, pollo, ricotta, pomodorini..."></textarea>
+        <button class="btn-mic" title="Detta" onclick="avviaDettatura('frigo-input', this)">🎤</button>
+      </div>
+      <div class="modal-row">
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Dove cucini?</label>
+          <select id="frigo-metodo">
+            <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
+            <option value="Piano a Induzione">🔥 Piano a Induzione</option>
+            <option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
+            <option value="Forno">♨️ Forno</option>
+          </select>
+        </div>
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <select id="frigo-porzioni">
+            <option value="1">1 persona</option>
+            <option value="2" selected>2 persone</option>
+            <option value="4">4 persone</option>
+            <option value="6">6 persone</option>
+          </select>
+        </div>
+      </div>
+      <div id="frigo-status" class="status"></div>
+      <div id="frigo-results" class="results-list"></div>
+      <div class="modal-actions">
+        <button class="btn btn-sec" onclick="chiudiModale('modal-frigo')">Chiudi</button>
+        <button class="btn btn-frigo" id="btn-frigo-go" onclick="cercaIdeeFrigo()">Trova 3 Idee</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 3: CERCA SU GIALLOZAFFERANO -->
+  <div id="modal-gz" class="modal-bg hidden">
+    <div class="modal">
+      <h2>🔎 Cerca su GialloZafferano</h2>
+      <p style="color:var(--muted); font-size:0.9rem;">Cerca una ricetta e toccala per importarla e convertirla subito.</p>
+      <div class="input-row">
+        <input type="text" id="gz-input" placeholder="Es: lasagne, tiramisù, parmigiana...">
+        <button class="btn-mic" title="Detta" onclick="avviaDettatura('gz-input', this)">🎤</button>
+        <button class="btn btn-gz" id="btn-gz-go" onclick="cercaGZ()">Cerca</button>
+      </div>
+      <div class="modal-row">
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Converti per:</label>
+          <select id="gz-metodo">
+            <option value="mambo">🤖 Mambo Touch</option>
+            <option value="Piano a Induzione">🔥 Piano a Induzione</option>
+            <option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
+            <option value="Forno">♨️ Forno</option>
+          </select>
+        </div>
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <select id="gz-porzioni">
+            <option value="1">1 persona</option>
+            <option value="2" selected>2 persone</option>
+            <option value="4">4 persone</option>
+            <option value="6">6 persone</option>
+          </select>
+        </div>
+      </div>
+      <div id="gz-status" class="status"></div>
+      <div id="gz-results" class="results-list"></div>
+      <div class="modal-actions">
+        <button class="btn btn-sec" onclick="chiudiModale('modal-gz')">Chiudi</button>
       </div>
     </div>
   </div>
@@ -238,7 +338,7 @@
       (r.titolo.toLowerCase().includes(q) || r.ingredienti.join(" ").toLowerCase().includes(q))
     );
     if (!filtrate.length) {
-      document.getElementById("grid").innerHTML = `<p style="color:var(--muted); padding:20px;">Nessuna ricetta in questa sezione. Usa "✨ Crea / Link AI" per aggiungerla!</p>`;
+      document.getElementById("grid").innerHTML = `<p style="color:var(--muted); padding:20px;">Nessuna ricetta in questa sezione. Usa "✨ Crea AI", "🧊 Svuota Frigo" o "🔎 GialloZafferano"!</p>`;
       return;
     }
     document.getElementById("grid").innerHTML = filtrate.map(r => `
@@ -332,31 +432,60 @@
     renderStep();
   }
 
-  function apriModaleAI() {
-    document.getElementById("ai-status").textContent = "";
-    document.getElementById("ai-metodo").value = modoAttivo === "mambo" ? "mambo" : "Piano a Induzione";
-    document.getElementById("modal-ai").classList.remove("hidden");
+  // GESTIONE MODALI
+  function apriModale(id) {
+    const defaultMetodo = modoAttivo === "mambo" ? "mambo" : "Piano a Induzione";
+    if (id === "modal-ai") {
+      document.getElementById("ai-status").textContent = "";
+      document.getElementById("ai-metodo").value = defaultMetodo;
+    }
+    if (id === "modal-frigo") {
+      document.getElementById("frigo-status").textContent = "";
+      document.getElementById("frigo-metodo").value = defaultMetodo;
+    }
+    if (id === "modal-gz") {
+      document.getElementById("gz-status").textContent = "";
+      document.getElementById("gz-metodo").value = defaultMetodo;
+    }
+    document.getElementById(id).classList.remove("hidden");
   }
 
-  function chiudiModaleAI() {
-    document.getElementById("modal-ai").classList.add("hidden");
+  function chiudiModale(id) {
+    document.getElementById(id).classList.add("hidden");
   }
 
-  async function generaRicettaAI() {
-    const richiesta = document.getElementById("ai-input").value.trim();
-    const porzioni = document.getElementById("ai-porzioni").value;
-    const metodo = document.getElementById("ai-metodo").value;
-    const status = document.getElementById("ai-status");
-    const btn = document.getElementById("btn-gen");
-
-    if (!richiesta) {
-      status.textContent = "Scrivi un piatto o incolla un link.";
+  // DETTATURA VOCALE (WEB SPEECH API)
+  function avviaDettatura(inputId, btnEl) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert("Questo browser non supporta la dettatura vocale diretta (su smartphone/PC funziona, su Echo Show Silk Amazon potrebbe bloccarla).");
       return;
     }
+    const rec = new SpeechRecognition();
+    rec.lang = "it-IT";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
 
-    btn.disabled = true;
+    btnEl.classList.add("listening");
+    rec.onresult = (e) => {
+      const testo = e.results[0][0].transcript;
+      const el = document.getElementById(inputId);
+      el.value = el.value ? (el.value + " " + testo) : testo;
+      if (inputId === "search") renderGriglia();
+    };
+    rec.onerror = (e) => {
+      if (e.error === "not-allowed") {
+        alert("Microfono bloccato dal browser. Consenti l'accesso al microfono nelle impostazioni del sito.");
+      }
+    };
+    rec.onend = () => btnEl.classList.remove("listening");
+    rec.start();
+  }
+
+  // FUNZIONE COMUNE GENERA RICETTA
+  async function eseguiGenerazione(richiesta, porzioni, metodo, statusElId, modalId) {
+    const status = document.getElementById(statusElId);
     status.textContent = "⏳ Sto creando la ricetta con le dosi in ogni passaggio...";
-
     try {
       const res = await fetch("/api/genera", {
         method: "POST",
@@ -369,15 +498,129 @@
       } else {
         ricette.unshift(data);
         setModo(getTipo(data));
-        document.getElementById("ai-input").value = "";
-        chiudiModaleAI();
+        chiudiModale(modalId);
         apriRicetta(data.id);
+      }
+    } catch (e) {
+      status.textContent = "❌ Errore di connessione.";
+    }
+  }
+
+  async function generaRicettaAI() {
+    const richiesta = document.getElementById("ai-input").value.trim();
+    const porzioni = document.getElementById("ai-porzioni").value;
+    const metodo = document.getElementById("ai-metodo").value;
+    if (!richiesta) {
+      document.getElementById("ai-status").textContent = "Scrivi un piatto o incolla un link.";
+      return;
+    }
+    const btn = document.getElementById("btn-gen");
+    btn.disabled = true;
+    await eseguiGenerazione(richiesta, porzioni, metodo, "ai-status", "modal-ai");
+    document.getElementById("ai-input").value = "";
+    btn.disabled = false;
+  }
+
+  // SVUOTA FRIGO
+  async function cercaIdeeFrigo() {
+    const ingredienti = document.getElementById("frigo-input").value.trim();
+    const metodo = document.getElementById("frigo-metodo").value;
+    const porzioni = document.getElementById("frigo-porzioni").value;
+    const status = document.getElementById("frigo-status");
+    const box = document.getElementById("frigo-results");
+
+    if (!ingredienti) {
+      status.textContent = "Scrivi o detta gli ingredienti che hai in frigo.";
+      return;
+    }
+    const btn = document.getElementById("btn-frigo-go");
+    btn.disabled = true;
+    box.innerHTML = "";
+    status.textContent = "⏳ Sto pensando a 3 ricette con quello che hai...";
+
+    try {
+      const res = await fetch("/api/frigo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ingredienti, metodo })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        status.textContent = "❌ " + (data.errore || "Errore");
+      } else {
+        status.textContent = "Tocca la proposta che ti ispira per generarla:";
+        box.innerHTML = data.map(p => `
+          <div class="res-item" onclick="scegliIdeaFrigo('${p.titolo.replace(/'/g, "\\'")}', '${ingredienti.replace(/'/g, "\\'")}', '${porzioni}', '${metodo}')">
+            <div class="res-info">
+              <h4>🍽 ${p.titolo} <span style="color:var(--accent); font-size:0.85rem;">(⏱ ${p.tempo})</span></h4>
+              <p>${p.descrizione}</p>
+            </div>
+          </div>
+        `).join("");
       }
     } catch (e) {
       status.textContent = "❌ Errore di connessione.";
     } finally {
       btn.disabled = false;
     }
+  }
+
+  async function scegliIdeaFrigo(titolo, ingredienti, porzioni, metodo) {
+    document.getElementById("frigo-results").innerHTML = "";
+    const richiesta = `Prepara "${titolo}" usando principalmente questi ingredienti che ho in frigo: ${ingredienti}`;
+    await eseguiGenerazione(richiesta, porzioni, metodo, "frigo-status", "modal-frigo");
+  }
+
+  // GIALLOZAFFERANO
+  async function cercaGZ() {
+    const query = document.getElementById("gz-input").value.trim();
+    const status = document.getElementById("gz-status");
+    const box = document.getElementById("gz-results");
+
+    if (!query) {
+      status.textContent = "Scrivi il nome di una ricetta da cercare.";
+      return;
+    }
+    const btn = document.getElementById("btn-gz-go");
+    btn.disabled = true;
+    box.innerHTML = "";
+    status.textContent = "⏳ Cerco su GialloZafferano...";
+
+    try {
+      const res = await fetch("/api/cerca-gz", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        status.textContent = "❌ " + (data.errore || "Errore");
+      } else if (!data.length) {
+        status.textContent = "Nessuna ricetta trovata su GialloZafferano per questa ricerca.";
+      } else {
+        status.textContent = "Tocca una ricetta per importarla e convertirla:";
+        box.innerHTML = data.map(r => `
+          <div class="res-item" onclick="importaGZ('${r.url}')">
+            ${r.img ? `<img src="${r.img}" alt="">` : ""}
+            <div class="res-info">
+              <h4>${r.titolo}</h4>
+              <p>Tocca per convertire e salvare</p>
+            </div>
+          </div>
+        `).join("");
+      }
+    } catch (e) {
+      status.textContent = "❌ Errore di connessione.";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function importaGZ(url) {
+    const porzioni = document.getElementById("gz-porzioni").value;
+    const metodo = document.getElementById("gz-metodo").value;
+    document.getElementById("gz-results").innerHTML = "";
+    await eseguiGenerazione(url, porzioni, metodo, "gz-status", "modal-gz");
   }
 
   init();
