@@ -1,5 +1,78 @@
 [
   {
+    "id": "pasta-al-forno-palermitana-14",
+    "titolo": "Pasta al forno palermitana",
+    "categoria": "Primi",
+    "tempo_totale": "1 ora",
+    "porzioni": 2,
+    "ingredienti": [
+      "180 g di anelletti",
+      "200 g di carne macinata di vitello",
+      "100 g di piselli surgelati",
+      "1/2 cipolla",
+      "200 g di passata di pomodoro",
+      "30 g di caciocavallo grattugiato",
+      "50 g di pangrattato",
+      "1 uovo sodo",
+      "50 g di provola affumicata",
+      "Olio extravergine d'oliva q.b.",
+      "Sale q.b.",
+      "Pepe q.b."
+    ],
+    "step": [
+      {
+        "titolo": "Tritare la cipolla",
+        "descrizione": "Inserire la cipolla nella caraffa del Mambo. Tritare.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "10 sec",
+        "velocita": "6",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Soffritto e carne",
+        "descrizione": "Aggiungere un filo d'olio e rosolare la cipolla, poi unire la carne macinata.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "5 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Cuocere il sugo",
+        "descrizione": "Unire la passata di pomodoro, i piselli, il sale e continuare la cottura.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "20 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "5"
+      },
+      {
+        "titolo": "Condire la pasta",
+        "descrizione": "Lessare gli anelletti in acqua salata scolandoli al dente, quindi mescolarli in una ciotola con il sugo preparato, l'uovo sodo a pezzi, la provola a cubetti e metà del caciocavallo.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "5 min",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Infornare",
+        "descrizione": "Spolverizzare una pirofila con pangrattato, versare la pasta, coprire con pangrattato e caciocavallo rimanente. Cuocere in forno statico a 200°C per 20 minuti fino a doratura.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "20 min",
+        "velocita": "--",
+        "temperatura": "200°C",
+        "pc": "--"
+      }
+    ]
+  },
+  {
     "id": "polpette-patate",
     "titolo": "Polpette e Patate in Umido",
     "categoria": "Secondi",
