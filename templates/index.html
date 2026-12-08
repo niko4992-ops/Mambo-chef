@@ -46,12 +46,14 @@
     .cat.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-    .card { background: var(--card); border-radius: 16px; padding: 16px; border: 1px solid #2b303a; cursor: pointer; transition: transform 0.15s; }
+    .card { background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid #2b303a; cursor: pointer; transition: transform 0.15s; display: flex; flex-direction: column; }
     .card:active { transform: scale(0.98); }
-    .card-cat { font-size: 0.8rem; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    .card-img { width: 100%; height: 145px; object-fit: cover; background: #14171c; display: block; }
+    .card-body { padding: 14px 16px; }
+    .card-cat { font-size: 0.78rem; text-transform: uppercase; color: var(--accent); font-weight: 700; }
     .card.is-trad .card-cat { color: var(--trad); }
-    .card h3 { font-size: 1.25rem; margin: 6px 0 8px; }
-    .card-meta { color: var(--muted); font-size: 0.92rem; }
+    .card h3 { font-size: 1.18rem; margin: 5px 0 7px; }
+    .card-meta { color: var(--muted); font-size: 0.9rem; }
 
     .hidden { display: none !important; }
     .ing-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 16px 0 22px; }
@@ -105,7 +107,7 @@
 
   <div id="view-home">
     <div class="topbar">
-    <div class="logo">👨‍🍳 MamboChef</div>
+      <div class="logo">👨‍🍳 MamboChef</div>
       <div class="search-wrap">
         <input type="text" id="search" class="search" placeholder="Cerca in archivio...">
         <button class="btn-mic" title="Detta" onclick="avviaDettatura('search', this)">🎤</button>
@@ -298,6 +300,11 @@
     return r.tipo === "tradizionale" ? "tradizionale" : "mambo";
   }
 
+  function getFotoUrl(r) {
+    if (r.img) return r.img;
+    return `https://image.pollinations.ai/prompt/${encodeURIComponent(r.titolo + ", italian food photography, appetizing")}?width=600&height=400&nologo=true`;
+  }
+
   function setModo(m) {
     modoAttivo = m;
     categoriaAttiva = "Tutte";
@@ -334,9 +341,12 @@
     }
     document.getElementById("grid").innerHTML = filtrate.map(r => `
       <div class="card ${getTipo(r) === 'tradizionale' ? 'is-trad' : ''}" onclick="apriRicetta('${r.id}')">
-        <div class="card-cat">${r.categoria}</div>
-        <h3>${r.titolo}</h3>
-        <div class="card-meta">⏱ ${r.tempo_totale} &nbsp;•&nbsp; 👤 ${r.porzioni} porzioni</div>
+        <img class="card-img" src="${getFotoUrl(r)}" loading="lazy" alt="${r.titolo}">
+        <div class="card-body">
+          <div class="card-cat">${r.categoria}</div>
+          <h3>${r.titolo}</h3>
+          <div class="card-meta">⏱ ${r.tempo_totale} &nbsp;•&nbsp; 👤 ${r.porzioni} porzioni</div>
+        </div>
       </div>
     `).join("");
   }
@@ -471,14 +481,14 @@
     rec.start();
   }
 
-  async function eseguiGenerazione(richiesta, porzioni, metodo, statusElId, modalId) {
+  async function eseguiGenerazione(richiesta, porzioni, metodo, statusElId, modalId, img = "") {
     const status = document.getElementById(statusElId);
-    status.textContent = "⏳ Sto creando la ricetta con le dosi in ogni passaggio...";
+    status.textContent = "⏳ Sto creando la ricetta con foto e dosi in ogni passaggio...";
     try {
       const res = await fetch("/api/genera", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ richiesta, porzioni, metodo })
+        body: JSON.stringify({ richiesta, porzioni, metodo, img })
       });
       const data = await res.json();
       if (!res.ok) {
@@ -586,7 +596,7 @@
       } else {
         status.textContent = "Tocca una ricetta per importarla e convertirla:";
         box.innerHTML = data.map(r => `
-          <div class="res-item" onclick="importaGZ('${r.url}')">
+          <div class="res-item" onclick="importaGZ('${r.url}', '${(r.img || "").replace(/'/g, "\\'")}')">
             ${r.img ? `<img src="${r.img}" alt="">` : ""}
             <div class="res-info">
               <h4>${r.titolo}</h4>
@@ -602,11 +612,11 @@
     }
   }
 
-  async function importaGZ(url) {
+  async function importaGZ(url, img) {
     const porzioni = document.getElementById("gz-porzioni").value;
     const metodo = document.getElementById("gz-metodo").value;
     document.getElementById("gz-results").innerHTML = "";
-    await eseguiGenerazione(url, porzioni, metodo, "gz-status", "modal-gz");
+    await eseguiGenerazione(url, porzioni, metodo, "gz-status", "modal-gz", img);
   }
 
   init();
