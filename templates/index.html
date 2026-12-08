@@ -138,7 +138,7 @@
 
     <div class="mode-switch">
       <div id="tab-mambo" class="mode-btn active-mambo" onclick="setModo('mambo')">🤖 Mambo Touch</div>
-      <div id="tab-trad" class="mode-btn" onclick="setModo('tradizionale')">🍳 Induzione / Forno / Airfryer</div>
+      <div id="tab-trad" class="mode-btn" onclick="setModo('tradizionale')">🍳 Induzione / Forno / Airfryer / A freddo</div>
     </div>
 
     <div class="cats" id="cats"></div>
@@ -207,8 +207,9 @@
       </div>
       <div class="modal-row">
         <div>
-          <label style="color:var(--muted); font-size:0.85rem;">Dove cucini?</label>
-          <select id="idee-metodo">
+          <label style="color:var(--muted); font-size:0.85rem;">Dove prepari?</label>
+          <select id="idee-metodo" onchange="resetIdeeViste()">
+            <option value="Senza cottura (A freddo)">🥗 Senza cottura (A freddo)</option>
             <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
             <option value="Piano a Induzione">🔥 Piano a Induzione</option>
             <option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
@@ -244,12 +245,13 @@
       </div>
       <div class="modal-row">
         <div>
-          <label style="color:var(--muted); font-size:0.85rem;">Dove cucini?</label>
+          <label style="color:var(--muted); font-size:0.85rem;">Dove prepari?</label>
           <select id="ai-metodo">
             <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
             <option value="Piano a Induzione">🔥 Piano a Induzione</option>
             <option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
             <option value="Forno">♨️ Forno</option>
+            <option value="Senza cottura (A freddo)">🥗 Senza cottura (A freddo)</option>
           </select>
         </div>
         <div>
@@ -280,12 +282,13 @@
       </div>
       <div class="modal-row">
         <div>
-          <label style="color:var(--muted); font-size:0.85rem;">Dove cucini?</label>
+          <label style="color:var(--muted); font-size:0.85rem;">Dove prepari?</label>
           <select id="frigo-metodo">
             <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
             <option value="Piano a Induzione">🔥 Piano a Induzione</option>
             <option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
             <option value="Forno">♨️ Forno</option>
+            <option value="Senza cottura (A freddo)">🥗 Senza cottura (A freddo)</option>
           </select>
         </div>
         <div>
@@ -354,6 +357,7 @@
   let pastoIdee = "Pranzo";
   let stileIdee = "normale";
   let veloceIdee = false;
+  let ideeViste = [];
 
   async function init() {
     const res = await fetch("/api/ricette");
@@ -521,21 +525,35 @@
     renderStep();
   }
 
+  function resetIdeeViste() {
+    ideeViste = [];
+    document.getElementById("btn-idee-go").textContent = "💡 Dammi 5 Idee";
+  }
+
   function setPastoIdee(p) {
     pastoIdee = p;
+    resetIdeeViste();
     ["Colazione", "Merenda", "Pranzo", "Cena"].forEach(x => {
       document.getElementById("pasto-" + x).className = "chip" + (x === p ? " active" : "");
     });
+    const selMetodo = document.getElementById("idee-metodo");
+    if (p === "Colazione" || p === "Merenda") {
+      selMetodo.value = "Senza cottura (A freddo)";
+    } else if (selMetodo.value === "Senza cottura (A freddo)") {
+      selMetodo.value = modoAttivo === "mambo" ? "mambo" : "Piano a Induzione";
+    }
   }
 
   function setStileIdee(s) {
     stileIdee = s;
+    resetIdeeViste();
     document.getElementById("stile-normale").className = "chip" + (s === "normale" ? " active" : "");
     document.getElementById("stile-fit").className = "chip" + (s === "fit" ? " active-fit" : "");
   }
 
   function toggleVeloceIdee() {
     veloceIdee = !veloceIdee;
+    resetIdeeViste();
     document.getElementById("filtro-veloce").className = "chip" + (veloceIdee ? " active-fast" : "");
   }
 
@@ -543,6 +561,7 @@
     const defaultMetodo = modoAttivo === "mambo" ? "mambo" : "Piano a Induzione";
     if (id === "modal-idee") {
       document.getElementById("idee-status").textContent = "";
+      document.getElementById("idee-results").innerHTML = "";
       document.getElementById("idee-metodo").value = defaultMetodo;
       const ora = new Date().getHours();
       if (ora >= 5 && ora < 11) setPastoIdee("Colazione");
@@ -628,20 +647,31 @@
 
     btn.disabled = true;
     box.innerHTML = "";
-    status.textContent = `⏳ Cerco 5 idee per ${pastoIdee.toLowerCase()}...`;
+    status.textContent = `⏳ Cerco 5 idee nuove per ${pastoIdee.toLowerCase()}...`;
 
     try {
       const res = await fetch("/api/idee", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pasto: pastoIdee, stile: stileIdee, veloce: veloceIdee, metodo })
+        body: JSON.stringify({
+          pasto: pastoIdee,
+          stile: stileIdee,
+          veloce: veloceIdee,
+          metodo,
+          escludi: ideeViste
+        })
       });
       const data = await res.json();
       if (!res.ok) {
         status.textContent = "❌ " + (data.errore || "Errore");
       } else {
+        data.forEach(p => {
+          if (p.titolo && !ideeViste.includes(p.titolo)) {
+            ideeViste.push(p.titolo);
+          }
+        });
         status.textContent = "Tocca l'idea che ti ispira per creare la ricetta:";
-        btn.textContent = "🔄 Altre 5 Idee";
+        btn.textContent = "🔄 Altre 5 Idee Diverse";
         box.innerHTML = data.map(p => `
           <div class="res-item" onclick="scegliIdea('${p.titolo.replace(/'/g, "\\'")}', '${porzioni}', '${metodo}')">
             <div class="res-info">
