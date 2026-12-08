@@ -61,8 +61,8 @@ def _trova_prima_foto_gz(query):
             img_tag = card.select_one("img")
             if img_tag:
                 img = (img_tag.get("data-src") or img_tag.get("src") or "").strip()
-                if img.startswith("http"):
-                    return img
+              if img.startswith("http") and any(ext in img.lower() for ext in (".jpg", ".jpeg", ".png", ".webp")):
+    return img
     except Exception as e:
         print("Errore foto GZ:", e)
     return ""
