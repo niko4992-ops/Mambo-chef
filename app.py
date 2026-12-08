@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import re
@@ -14,9 +15,38 @@ def carica_ricette():
     with open(RICETTE_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
-def salva_ricette(lista):
+def salva_su_github(contenuto_json, titolo_ricetta):
+    token = os.environ.get("GITHUB_TOKEN")
+    repo = os.environ.get("GITHUB_REPO")
+    if not token or not repo:
+        return
+
+    url = f"https://api.github.com/repos/{repo}/contents/{RICETTE_FILE}"
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json"
+    }
+    try:
+        # Recupera lo SHA attuale del file
+        r_get = requests.get(url, headers=headers, timeout=10)
+        sha = r_get.json().get("sha") if r_get.status_code == 200 else None
+
+        payload = {
+            "message": f"Aggiunta ricetta AI: {titolo_ricetta}",
+            "content": base64.b64encode(contenuto_json.encode("utf-8")).decode("utf-8"),
+        }
+        if sha:
+            payload["sha"] = sha
+
+        requests.put(url, headers=headers, json=payload, timeout=10)
+    except Exception as e:
+        print("Errore salvataggio GitHub:", e)
+
+def salva_ricette(lista, titolo_ricetta="Aggiornamento"):
+    contenuto = json.dumps(lista, ensure_ascii=False, indent=2)
     with open(RICETTE_FILE, "w", encoding="utf-8") as f:
-        json.dump(lista, f, ensure_ascii=False, indent=2)
+        f.write(contenuto)
+    salva_su_github(contenuto, titolo_ricetta)
 
 def estrai_testo_url(url):
     headers = {"User-Agent": "Mozilla/5.0"}
@@ -103,12 +133,11 @@ Restituisci ESCLUSIVAMENTE un oggetto JSON valido con questa struttura esatta:
             ),
         )
         nuova_ricetta = json.loads(response.text)
-        # Rende l'ID sicuro e univoco
         slug = re.sub(r"[^a-z0-9]+", "-", nuova_ricetta.get("titolo", "ricetta").lower()).strip("-")
         ricette = carica_ricette()
         nuova_ricetta["id"] = f"{slug}-{len(ricette) + 1}"
         ricette.insert(0, nuova_ricetta)
-        salva_ricette(ricette)
+        salva_ricette(ricette, nuova_ricetta.get("titolo", "Nuova ricetta"))
         return jsonify(nuova_ricetta)
     except Exception as e:
         return jsonify({"errore": f"Errore generazione AI: {str(e)}"}), 500
