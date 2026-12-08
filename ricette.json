@@ -1,5 +1,52 @@
 [
   {
+    "id": "granita-di-pesca-25",
+    "tipo": "mambo",
+    "titolo": "Granita di pesca",
+    "categoria": "Veloci",
+    "tempo_totale": "10 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Pesche mature 400 g",
+      "Cubetti di ghiaccio 200 g",
+      "Zucchero di canna 40 g",
+      "Succo di limone 15 ml"
+    ],
+    "step": [
+      {
+        "titolo": "Inserisci ingredienti",
+        "descrizione": "Nel boccale inserisci le pesche mature (400 g) precedentemente sbucciate e tagliate a pezzi, lo zucchero di canna (40 g), il succo di limone (15 ml) e i cubetti di ghiaccio (200 g).",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "1 min",
+        "velocita": "10",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Mantecatura",
+        "descrizione": "Verifica la consistenza della granita di pesche (400 g) e, se necessario, aziona nuovamente per renderla ancora più cremosa.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "30 sec",
+        "velocita": "8",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Servire",
+        "descrizione": "Versa la granita di pesca (450 g totali) nei bicchieri freddi e servi subito.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "Senza",
+        "tempo": "--",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/213-21358/Granita-al-limone-e-basilico-con-pesche-caramellate_360x300.jpg"
+  },
+  {
     "id": "pollo-al-limone-24",
     "tipo": "tradizionale",
     "titolo": "Pollo al Limone",
