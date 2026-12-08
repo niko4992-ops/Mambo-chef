@@ -1,5 +1,40 @@
 [
   {
+    "id": "fette-biscottate-con-crema-di-nocciole-27",
+    "tipo": "tradizionale",
+    "titolo": "Fette biscottate con crema di nocciole",
+    "categoria": "Dolci",
+    "tempo_totale": "5 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Fette biscottate 6 pezzi",
+      "Crema di nocciole 40 g"
+    ],
+    "step": [
+      {
+        "titolo": "Disponi le fette",
+        "descrizione": "Prendi il piatto e disponi ordinatamente le fette biscottate (6 pezzi) sulla superficie.",
+        "accessorio": "Piatto",
+        "misurino": "A freddo",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Assembla"
+      },
+      {
+        "titolo": "Spalma la crema",
+        "descrizione": "Prendi la crema di nocciole (40 g) con il cucchiaio e spalmala uniformemente sopra le fette biscottate (6 pezzi).",
+        "accessorio": "Cucchiaio",
+        "misurino": "--",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Condisci"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/366-36683/Dolce-con-fette-biscottate-e-yogurt_360x300.jpg"
+  },
+  {
     "id": "tortilla-dolce-arrotolata-con-mascarpone-e-gocce-di-cioccolato-26",
     "tipo": "tradizionale",
     "titolo": "Tortilla dolce arrotolata con mascarpone e gocce di cioccolato",
