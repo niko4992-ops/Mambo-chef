@@ -1,0 +1,198 @@
+[
+  {
+    "id": "polpette-patate",
+    "titolo": "Polpette e Patate in Umido",
+    "categoria": "Secondi",
+    "tempo_totale": "40 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "250-300 g carne macinata",
+      "1 uovo + 30 g pangrattato + 20 g Grana",
+      "Farina q.b. per infarinare",
+      "350-400 g patate a cubetti (2-3 cm)",
+      "1/2 cipolla",
+      "25 g olio EVO",
+      "250 g passata di pomodoro",
+      "150 ml acqua calda",
+      "Sale, pepe, prezzemolo, alloro"
+    ],
+    "step": [
+      {
+        "titolo": "Prepara le polpette",
+        "descrizione": "Mescola in ciotola macinato, uovo, pangrattato, formaggio, prezzemolo, sale e pepe. Forma polpette da 25-30 g e infarina leggermente.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "--",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Trita il soffritto",
+        "descrizione": "Inserisci le lame e metti la cipolla a pezzi. Al termine abbassa con la spatola.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "5 sec",
+        "velocita": "6",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Soffriggi",
+        "descrizione": "Togli le lame, monta il cucchiaio MamboMix e aggiungi 25 g di olio EVO.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "5 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Avvia patate e sugo",
+        "descrizione": "Aggiungi patate a cubetti, passata, acqua calda, sale, pepe e alloro.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "15 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "6"
+      },
+      {
+        "titolo": "Cuoci le polpette",
+        "descrizione": "Adagia le polpette sopra le patate affondandole leggermente. Velocità 0 per non romperle. A metà cottura mescola a mano con la spatola.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "15 min",
+        "velocita": "0",
+        "temperatura": "100°C",
+        "pc": "5"
+      }
+    ]
+  },
+  {
+    "id": "risotto-zafferano",
+    "titolo": "Risotto allo Zafferano",
+    "categoria": "Primi",
+    "tempo_totale": "25 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "180 g riso Carnaroli",
+      "1/2 scalogno o cipolla",
+      "20 g burro + 20 g per mantecare",
+      "40 ml vino bianco secco",
+      "500 ml brodo caldo",
+      "1 bustina di zafferano",
+      "30 g Parmigiano grattugiato"
+    ],
+    "step": [
+      {
+        "titolo": "Trita lo scalogno",
+        "descrizione": "Metti lo scalogno nella caraffa con le lame.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "5 sec",
+        "velocita": "6",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Soffriggi con burro",
+        "descrizione": "Monta il cucchiaio MamboMix e aggiungi 20 g di burro.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "3 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "6"
+      },
+      {
+        "titolo": "Tosta e sfuma il riso",
+        "descrizione": "Aggiungi il riso e il vino bianco. Cuoci senza misurino per far evaporare l'alcol.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "3 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Cottura risotto",
+        "descrizione": "Versa il brodo caldo con lo zafferano sciolto e un pizzico di sale.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "15 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "6"
+      },
+      {
+        "titolo": "Mantecatura",
+        "descrizione": "Aggiungi 20 g di burro freddo e il Parmigiano, poi lascia riposare 2 minuti.",
+        "accessorio": "MamboMix",
+        "misurino": "Chiuso",
+        "tempo": "1 min",
+        "velocita": "1",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ]
+  },
+  {
+    "id": "ragu-bolognese",
+    "titolo": "Ragù alla Bolognese",
+    "categoria": "Sughi & Salse",
+    "tempo_totale": "55 min",
+    "porzioni": 4,
+    "ingredienti": [
+      "1 cipolla, 1 carota, 1 costa di sedano",
+      "30 g olio EVO",
+      "400 g carne macinata mista",
+      "60 ml vino rosso",
+      "400 g passata di pomodoro",
+      "100 ml acqua o brodo",
+      "Sale e pepe q.b."
+    ],
+    "step": [
+      {
+        "titolo": "Trita odori",
+        "descrizione": "Inserisci cipolla, carota e sedano a pezzi con le lame.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "6 sec",
+        "velocita": "6",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Soffriggi",
+        "descrizione": "Cambia con il cucchiaio MamboMix e aggiungi l'olio EVO.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "6 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Rosola la carne",
+        "descrizione": "Aggiungi la carne macinata sgranandola bene e il vino rosso.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "8 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "8"
+      },
+      {
+        "titolo": "Cottura lenta",
+        "descrizione": "Aggiungi passata, acqua, sale e pepe.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "35 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "5"
+      }
+    ]
+  }
+]
