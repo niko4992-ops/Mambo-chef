@@ -1,5 +1,73 @@
 [
   {
+    "id": "brownies-al-cioccolato-15",
+    "tipo": "mambo",
+    "titolo": "Brownies al Cioccolato",
+    "categoria": "Dolci",
+    "tempo_totale": "40 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Cioccolato fondente 100 g",
+      "Burro 80 g",
+      "Zucchero 100 g",
+      "Uova 2",
+      "Farina 00 60 g",
+      "Sale 1 pizzico"
+    ],
+    "step": [
+      {
+        "titolo": "Tritare il cioccolato",
+        "descrizione": "Inserisci le lame nella caraffa, aggiungi il cioccolato fondente (100 g) e tritato azionando a velocità 8 per 10 secondi.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "10 sec",
+        "velocita": "8",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Sciogliere burro e cioccolato",
+        "descrizione": "Aggiungi il burro (80 g) e fai sciogliere azionando a velocità 2, 50°C per 4 minuti.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "4 min",
+        "velocita": "2",
+        "temperatura": "50°C",
+        "pc": "5"
+      },
+      {
+        "titolo": "Aggiungere zucchero e uova",
+        "descrizione": "Aggiungi lo zucchero (100 g) e le uova (2) e mescola azionando a velocità 4 per 1 minuto senza temperatura.",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "1 min",
+        "velocita": "4",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Unire farina e sale",
+        "descrizione": "Aggiungi la farina 00 (60 g) e un pizzico di sale (1 g), quindi amalgama a velocità 3 per 30 secondi.",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "30 sec",
+        "velocita": "3",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura",
+        "descrizione": "Versa l'impasto ottenuto in una teglia imburrata e cuoci in forno statico preriscaldato a 180°C per 20 minuti.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "20 min",
+        "velocita": "0",
+        "temperatura": "180°C",
+        "pc": "--"
+      }
+    ]
+  },
+  {
     "id": "pasta-al-forno-palermitana-14",
     "titolo": "Pasta al forno palermitana",
     "categoria": "Primi",
