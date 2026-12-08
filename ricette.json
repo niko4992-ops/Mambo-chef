@@ -1,5 +1,41 @@
 [
   {
+    "id": "pane-burro-e-marmellata-casalinga-24",
+    "tipo": "tradizionale",
+    "titolo": "Pane, burro e marmellata casalinga",
+    "categoria": "Veloci",
+    "tempo_totale": "10 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Pane casereccio 2 fette",
+      "Burro 30 g",
+      "Marmellata di frutta 40 g"
+    ],
+    "step": [
+      {
+        "titolo": "Tostatura del pane",
+        "descrizione": "Prendi le fette di pane casereccio (2 fette) e mettile a tostare nella padella antiaderente senza aggiungere grassi per renderle croccanti.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "3 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 6",
+        "pc": "Gira a metà"
+      },
+      {
+        "titolo": "Spalmatura burro e marmellata",
+        "descrizione": "Sposta le fette di pane tostato su un piatto, spalma uniformemente il burro (30 g) ancora leggermente freddo e completa aggiungendo la marmellata di frutta (40 g) sopra.",
+        "accessorio": "Coltello da cucina",
+        "misurino": "--",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/221-22182/Biscottini-al-burro-con-marmellata_360x300.jpg"
+  },
+  {
     "id": "pancake-allo-yogurt-greco-23",
     "tipo": "mambo",
     "titolo": "Pancake allo yogurt greco",
