@@ -58,7 +58,6 @@
     .ing-item { background: var(--card); padding: 14px 16px; border-radius: 12px; font-size: 1.08rem; cursor: pointer; display: flex; align-items: center; gap: 10px; }
     .ing-item.done { opacity: 0.45; text-decoration: line-through; }
 
-    /* CRUSCOTTO */
     .cook-wrap { display: flex; flex-direction: column; height: calc(100vh - 32px); justify-content: space-between; gap: 14px; }
     .cook-head { display: flex; justify-content: space-between; align-items: center; }
     .step-badge { background: #262b33; padding: 8px 14px; border-radius: 10px; font-weight: 700; color: var(--accent); }
@@ -80,7 +79,6 @@
     .nav-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; }
     .nav-btns button { padding: 18px; font-size: 1.25rem; border-radius: 16px; }
 
-    /* MODALI */
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 99; overflow-y: auto; }
     .modal { background: var(--card); border: 1px solid #333; border-radius: 20px; padding: 20px; width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto; }
     .modal h2 { font-size: 1.3rem; }
@@ -90,7 +88,6 @@
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
     .status { color: var(--tempo); font-size: 0.95rem; font-weight: 600; min-height: 20px; }
 
-    /* PROPOSTE FRIGO & RISULTATI GZ */
     .results-list { display: flex; flex-direction: column; gap: 10px; }
     .res-item { background: #14171c; border: 1px solid #2f3540; border-radius: 14px; padding: 12px; display: flex; gap: 12px; align-items: center; cursor: pointer; }
     .res-item:active { transform: scale(0.98); }
@@ -106,7 +103,6 @@
 </head>
 <body>
 
-  <!-- HOME -->
   <div id="view-home">
     <div class="topbar">
       <div class="logo">MamboChef</div>
@@ -131,7 +127,6 @@
     <div class="grid" id="grid"></div>
   </div>
 
-  <!-- INGREDIENTI -->
   <div id="view-ing" class="hidden">
     <div class="topbar">
       <button class="btn btn-sec" onclick="mostraHome()">◀ Archivio</button>
@@ -143,7 +138,6 @@
     <button class="btn" style="width:100%; padding:18px; font-size:1.3rem;" onclick="iniziaCottura()">▶ INIZIA COTTURA</button>
   </div>
 
-  <!-- CRUSCOTTO COTTURA -->
   <div id="view-cook" class="hidden cook-wrap">
     <div class="cook-head">
       <button class="btn btn-sec" onclick="mostraIngredienti()">◀ Ingredienti</button>
@@ -173,7 +167,6 @@
     </div>
   </div>
 
-  <!-- MODALE 1: CREA AI -->
   <div id="modal-ai" class="modal-bg hidden">
     <div class="modal">
       <h2>✨ Crea o Importa Ricetta AI</h2>
@@ -210,7 +203,6 @@
     </div>
   </div>
 
-  <!-- MODALE 2: SVUOTA FRIGO -->
   <div id="modal-frigo" class="modal-bg hidden">
     <div class="modal">
       <h2>🧊 Svuota Frigo</h2>
@@ -248,7 +240,6 @@
     </div>
   </div>
 
-  <!-- MODALE 3: CERCA SU GIALLOZAFFERANO -->
   <div id="modal-gz" class="modal-bg hidden">
     <div class="modal">
       <h2>🔎 Cerca su GialloZafferano</h2>
@@ -432,7 +423,6 @@
     renderStep();
   }
 
-  // GESTIONE MODALI
   function apriModale(id) {
     const defaultMetodo = modoAttivo === "mambo" ? "mambo" : "Piano a Induzione";
     if (id === "modal-ai") {
@@ -454,11 +444,10 @@
     document.getElementById(id).classList.add("hidden");
   }
 
-  // DETTATURA VOCALE (WEB SPEECH API)
   function avviaDettatura(inputId, btnEl) {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      alert("Questo browser non supporta la dettatura vocale diretta (su smartphone/PC funziona, su Echo Show Silk Amazon potrebbe bloccarla).");
+      alert("Questo browser non supporta la dettatura vocale diretta.");
       return;
     }
     const rec = new SpeechRecognition();
@@ -475,14 +464,13 @@
     };
     rec.onerror = (e) => {
       if (e.error === "not-allowed") {
-        alert("Microfono bloccato dal browser. Consenti l'accesso al microfono nelle impostazioni del sito.");
+        alert("Microfono bloccato dal browser.");
       }
     };
     rec.onend = () => btnEl.classList.remove("listening");
     rec.start();
   }
 
-  // FUNZIONE COMUNE GENERA RICETTA
   async function eseguiGenerazione(richiesta, porzioni, metodo, statusElId, modalId) {
     const status = document.getElementById(statusElId);
     status.textContent = "⏳ Sto creando la ricetta con le dosi in ogni passaggio...";
@@ -521,7 +509,6 @@
     btn.disabled = false;
   }
 
-  // SVUOTA FRIGO
   async function cercaIdeeFrigo() {
     const ingredienti = document.getElementById("frigo-input").value.trim();
     const metodo = document.getElementById("frigo-metodo").value;
@@ -571,7 +558,6 @@
     await eseguiGenerazione(richiesta, porzioni, metodo, "frigo-status", "modal-frigo");
   }
 
-  // GIALLOZAFFERANO
   async function cercaGZ() {
     const query = document.getElementById("gz-input").value.trim();
     const status = document.getElementById("gz-status");
