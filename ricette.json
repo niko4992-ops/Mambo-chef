@@ -194,5 +194,445 @@
         "pc": "5"
       }
     ]
-  }
+  },
 ]
+{
+    "id": "caponata-siciliana",
+    "titolo": "Caponata Siciliana",
+    "categoria": "Siciliane",
+    "tempo_totale": "35 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "350 g melanzane a cubetti",
+      "1 cipolla a fettine",
+      "1 costa di sedano a pezzetti",
+      "30 g olio EVO",
+      "150 g passata di pomodoro",
+      "40 g olive verdi snocciolate + 1 cucchiaio capperi",
+      "25 ml aceto di vino bianco",
+      "15 g zucchero, sale, basilico"
+    ],
+    "step": [
+      {
+        "titolo": "Soffriggi cipolla e sedano",
+        "descrizione": "Monta MamboMix, inserisci olio EVO, cipolla e sedano.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "6 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Cuoci le melanzane",
+        "descrizione": "Aggiungi le melanzane a cubetti e un pizzico di sale.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "12 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Unisci pomodoro e olive",
+        "descrizione": "Aggiungi passata di pomodoro, olive e capperi dissalati.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "10 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "6"
+      },
+      {
+        "titolo": "Sfuma in agrodolce",
+        "descrizione": "Versa aceto e zucchero senza misurino per far evaporare l'aceto. Lascia intiepidire prima di servire.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "4 min",
+        "velocita": "1",
+        "temperatura": "110°C",
+        "pc": "6"
+      }
+    ]
+  },
+  {
+    "id": "sugo-norma",
+    "titolo": "Sugo alla Norma (per Pasta)",
+    "categoria": "Siciliane",
+    "tempo_totale": "25 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "300 g melanzane a cubetti",
+      "1 spicchio d'aglio",
+      "30 g olio EVO",
+      "300 g passata di pomodoro",
+      "Foglie di basilico fresco, sale",
+      "Ricotta salata grattugiata per servire"
+    ],
+    "step": [
+      {
+        "titolo": "Rosola aglio e melanzane",
+        "descrizione": "Monta MamboMix, inserisci olio EVO, aglio e melanzane a cubetti.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "10 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "8"
+      },
+      {
+        "titolo": "Cuoci il sugo",
+        "descrizione": "Aggiungi passata di pomodoro, sale e basilico.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "15 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "6"
+      }
+    ]
+  },
+  {
+    "id": "pesto-ricotta-noci",
+    "titolo": "Pesto di Ricotta e Noci",
+    "categoria": "Sughi & Salse",
+    "tempo_totale": "5 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "150 g ricotta fresca",
+      "40 g gherigli di noci",
+      "20 g Grana o Parmigiano",
+      "20 g olio EVO",
+      "30 ml acqua di cottura della pasta (o latte)",
+      "Sale e pepe q.b."
+    ],
+    "step": [
+      {
+        "titolo": "Trita le noci",
+        "descrizione": "Inserisci le noci e il formaggio con le lame.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "10 sec",
+        "velocita": "7",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Crea la crema",
+        "descrizione": "Aggiungi ricotta, olio EVO, acqua calda, sale e pepe fino a ottenere una crema liscia.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "20 sec",
+        "velocita": "5",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ]
+  },
+  {
+    "id": "risotto-zucchine-gamberetti",
+    "titolo": "Risotto Zucchine e Gamberetti",
+    "categoria": "Primi",
+    "tempo_totale": "25 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "180 g riso Carnaroli",
+      "1 zucchina media a cubetti piccoli",
+      "150 g gamberetti sgusciati",
+      "1/2 scalogno",
+      "20 g olio EVO",
+      "40 ml vino bianco",
+      "500 ml brodo caldo, sale, prezzemolo"
+    ],
+    "step": [
+      {
+        "titolo": "Trita lo scalogno",
+        "descrizione": "Inserisci lo scalogno con le lame.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "5 sec",
+        "velocita": "6",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Soffriggi le zucchine",
+        "descrizione": "Monta MamboMix, aggiungi olio EVO e zucchine a cubetti.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "5 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Tosta e sfuma il riso",
+        "descrizione": "Aggiungi riso e vino bianco senza misurino.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "3 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Cottura risotto",
+        "descrizione": "Versa il brodo caldo e un pizzico di sale.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "12 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "6"
+      },
+      {
+        "titolo": "Aggiungi i gamberetti",
+        "descrizione": "Unisci i gamberetti sgusciati e completa la cottura.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "3 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "5"
+      }
+    ]
+  },
+  {
+    "id": "pollo-zucchine-fit",
+    "titolo": "Bocconcini di Pollo e Zucchine Light",
+    "categoria": "Fit & Proteici",
+    "tempo_totale": "20 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "350 g petto di pollo a cubetti",
+      "2 zucchine a rondelle o cubetti",
+      "1/2 cipolla",
+      "15 g olio EVO",
+      "50 ml acqua o brodo",
+      "Curcuma o paprika, sale, pepe, succo di limone"
+    ],
+    "step": [
+      {
+        "titolo": "Trita cipolla",
+        "descrizione": "Inserisci la cipolla con le lame.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "5 sec",
+        "velocita": "6",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Rosola il pollo",
+        "descrizione": "Monta MamboMix, aggiungi olio EVO, pollo, sale e spezie.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "6 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Cuoci con le zucchine",
+        "descrizione": "Aggiungi zucchine e acqua calda. A fine cottura spruzza con limone.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "10 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "6"
+      }
+    ]
+  },
+  {
+    "id": "vellutata-piselli-menta",
+    "titolo": "Vellutata Proteica di Piselli",
+    "categoria": "Fit & Proteici",
+    "tempo_totale": "20 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "350 g piselli surgelati",
+      "1/2 cipolla",
+      "15 g olio EVO",
+      "300 ml acqua o brodo vegetale",
+      "2 cucchiai di skyr o ricotta per servire",
+      "Sale, pepe, menta fresca"
+    ],
+    "step": [
+      {
+        "titolo": "Trita e soffriggi",
+        "descrizione": "Inserisci cipolla con le lame, trita 5 sec a Vel 6, poi aggiungi olio EVO.",
+        "accessorio": "Lame",
+        "misurino": "Senza",
+        "tempo": "3 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Cuoci i piselli",
+        "descrizione": "Aggiungi piselli, brodo, sale e pepe.",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "14 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "6"
+      },
+      {
+        "titolo": "Frulla in crema",
+        "descrizione": "Chiudi il misurino e frulla fino a ottenere una vellutata liscia. Servi con un cucchiaio di skyr o ricotta.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "1 min",
+        "velocita": "8",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ]
+  },
+  {
+    "id": "crepes-proteiche",
+    "titolo": "Pastella per Crepes Proteiche",
+    "categoria": "Fit & Proteici",
+    "tempo_totale": "5 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "200 ml albume d'uovo (o 2 uova + 100 ml albume)",
+      "60 g farina d'avena o farina 0",
+      "100 ml latte o bevanda vegetale",
+      "1 pizzico di sale (o cannella/vaniglia per dolci)"
+    ],
+    "step": [
+      {
+        "titolo": "Frulla la pastella",
+        "descrizione": "Inserisci tutti gli ingredienti nella caraffa con le lame.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "25 sec",
+        "velocita": "6",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cuoci in padella",
+        "descrizione": "Versa un mestolo alla volta in padella antiaderente calda e cuoci 1 minuto per lato.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "--",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ]
+  },
+  {
+    "id": "hummus-ceci",
+    "titolo": "Hummus di Ceci Cremoso",
+    "categoria": "Fit & Proteici",
+    "tempo_totale": "5 min",
+    "porzioni": 4,
+    "ingredienti": [
+      "250 g ceci cotti scolati",
+      "2 cucchiai tahina (o 20 g olio EVO extra)",
+      "30 g olio EVO",
+      "Succo di 1/2 limone",
+      "40 ml acqua fredda",
+      "Sale, paprika, cumino q.b."
+    ],
+    "step": [
+      {
+        "titolo": "Frulla tutto",
+        "descrizione": "Inserisci tutti gli ingredienti con le lame e frulla. Se serve, abbassa con la spatola e ripeti 15 secondi.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "40 sec",
+        "velocita": "8",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ]
+  },
+  {
+    "id": "impasto-burger-buns",
+    "titolo": "Impasto Burger Buns Soffici",
+    "categoria": "Impasti",
+    "tempo_totale": "10 min (+ lievitazione)",
+    "porzioni": 4,
+    "ingredienti": [
+      "300 g farina Manitoba o tipo 0",
+      "130 ml latte tiepido",
+      "1 uovo medio",
+      "25 g burro morbido",
+      "15 g zucchero + 6 g sale",
+      "6 g lievito di birra fresco (o 2 g secco)"
+    ],
+    "step": [
+      {
+        "titolo": "Attiva il lievito",
+        "descrizione": "Monta MamboMix, inserisci latte, lievito e zucchero.",
+        "accessorio": "MamboMix",
+        "misurino": "Chiuso",
+        "tempo": "2 min",
+        "velocita": "2",
+        "temperatura": "37°C",
+        "pc": "2"
+      },
+      {
+        "titolo": "Impasta",
+        "descrizione": "Aggiungi farina, uovo e sale.",
+        "accessorio": "MamboMix",
+        "misurino": "Chiuso",
+        "tempo": "3 min",
+        "velocita": "3",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Incorpora il burro",
+        "descrizione": "Aggiungi il burro morbido a pezzetti e impasta fino a incordatura.",
+        "accessorio": "MamboMix",
+        "misurino": "Chiuso",
+        "tempo": "3 min",
+        "velocita": "3",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ]
+  },
+  {
+    "id": "pasta-frolla",
+    "titolo": "Pasta Frolla Classica",
+    "categoria": "Dolci",
+    "tempo_totale": "5 min (+ riposo)",
+    "porzioni": 6,
+    "ingredienti": [
+      "300 g farina 00",
+      "150 g burro freddo a cubetti",
+      "120 g zucchero",
+      "1 uovo intero + 1 tuorlo",
+      "Scorza di limone, 1 pizzico di sale"
+    ],
+    "step": [
+      {
+        "titolo": "Impasta velocemente",
+        "descrizione": "Inserisci tutti gli ingredienti nella caraffa con le lame.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "25 sec",
+        "velocita": "5",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Riposo in frigo",
+        "descrizione": "Compatta il panetto a mano, avvolgi nella pellicola e fai riposare in frigo almeno 30 minuti.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "--",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ]
+  }
