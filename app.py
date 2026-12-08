@@ -95,20 +95,21 @@ def estrai_testo_url(url):
     testo = " ".join(soup.get_text(separator=" ").split())
     return testo[:8000]
 
-def chiama_gemini_json(prompt):
+def chiama_gemini_json(prompt, temperature=None):
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY non configurata su Render.")
     client = genai.Client(api_key=api_key)
+    cfg_args = {"response_mime_type": "application/json"}
+    if temperature is not None:
+        cfg_args["temperature"] = temperature
     ultimo_errore = ""
     for tentativo in range(3):
         try:
             response = client.models.generate_content(
                 model="gemini-3.5-flash-lite",
                 contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json"
-                ),
+                config=types.GenerateContentConfig(**cfg_args),
             )
             return json.loads(response.text)
         except Exception as e:
@@ -148,8 +149,15 @@ def api_idee():
     stile = (data.get("stile") or "normale").strip()
     veloce = bool(data.get("veloce"))
     metodo = (data.get("metodo") or "mambo").strip()
+    escludi = data.get("escludi") or []
 
-    strumento_txt = "Cecotec Mambo Touch (anche Vaporiera)" if metodo == "mambo" else metodo
+    if metodo == "mambo":
+        strumento_txt = "Cecotec Mambo Touch (anche Vaporiera)"
+    elif "Senza cottura" in metodo:
+        strumento_txt = "SENZA COTTURA / A FREDDO (nessun fornello, forno o robot: solo assemblaggio manuale, es. ciotole di yogurt, panini, wrap, toast freddi, insalatone, spuntini pronti)"
+    else:
+        strumento_txt = metodo
+
     stile_txt = (
         "FIT e bilanciato (più proteico, leggero, pochi grassi aggiunti, adatto a chi si allena ma comunque gustoso)"
         if stile == "fit"
@@ -160,16 +168,25 @@ def api_idee():
         if veloce
         else "Tempi realistici per la cucina di tutti i giorni."
     )
+    escludi_txt = ""
+    if escludi:
+        elenco = "; ".join(escludi[-25:])
+        escludi_txt = f"""
+LISTA NERA (DIVIETO ASSOLUTO):
+- NON proporre nessuno di questi piatti già mostrati: {elenco}.
+- NON proporre varianti simili usando lo stesso ingrediente principale dei piatti in lista nera: cambia completamente ingredienti principali e tipologia di piatto!
+"""
 
     prompt = f"""
-Sei uno chef italiano pratico. Proponi ESATTAMENTE 5 idee diverse per: {pasto}.
+Sei uno chef italiano pratico. Proponi ESATTAMENTE 5 idee COMPLETAMENTE DIVERSE tra loro per: {pasto}.
 Stile richiesto: {stile_txt}.
-Strumento di cottura: {strumento_txt}.
+Modalità / Strumento: {strumento_txt}.
 {tempo_txt}
+{escludi_txt}
 
 REGOLE FONDAMENTALI:
 - Usa SOLO ingredienti comuni che si trovano in qualsiasi supermercato italiano di tutti i giorni (zero ingredienti esotici, costosi o introvabili).
-- Piatti concreti, realistici e vari tra loro.
+- Le 5 proposte devono avere 5 ingredienti principali diversi tra loro (es. non mettere due piatti col tonno o due piatti col pollo nella stessa lista).
 
 Restituisci ESCLUSIVAMENTE un array JSON valido di 5 oggetti con questa struttura:
 [
@@ -181,7 +198,7 @@ Restituisci ESCLUSIVAMENTE un array JSON valido di 5 oggetti con questa struttur
 ]
 """
     try:
-        proposte = chiama_gemini_json(prompt)
+        proposte = chiama_gemini_json(prompt, temperature=1.0)
         return jsonify(proposte)
     except Exception as e:
         return jsonify({"errore": f"Errore generazione idee: {str(e)}"}), 500
@@ -304,6 +321,29 @@ Regole Mambo Touch:
       "velocita": "1",
       "temperatura": "120°C",
       "pc": "7"
+    }"""
+    elif "Senza cottura" in metodo:
+        tipo_ricetta = "tradizionale"
+        regole = """
+Sei uno chef italiano esperto di preparazioni veloci SENZA COTTURA (a freddo).
+Regole Senza Cottura:
+- Nessun uso di fornelli, forno o robot: solo preparazione manuale a freddo.
+- Nel campo "accessorio" indica l'utensile (es. "Ciotola", "Tagliere e coltello", "Piatto", "Cucchiaio").
+- Nel campo "misurino" indica un dettaglio utile (es. "A freddo", "In frigo 5 min", "--").
+- Nel campo "velocita" scrivi sempre "Manuale".
+- Nel campo "temperatura" scrivi sempre "--".
+- Nel campo "pc" indica l'azione chiave (es. "Assembla", "Mescola", "Taglia", "Condisci").
+"""
+        esempio_step = """
+    {
+      "titolo": "Componi la ciotola",
+      "descrizione": "Versa lo yogurt greco (170 g) nella ciotola, aggiungi i fiocchi d'avena (40 g), il miele (10 g) e le noci (15 g).",
+      "accessorio": "Ciotola",
+      "misurino": "A freddo",
+      "tempo": "3 min",
+      "velocita": "Manuale",
+      "temperatura": "--",
+      "pc": "Assembla"
     }"""
     else:
         tipo_ricetta = "tradizionale"
