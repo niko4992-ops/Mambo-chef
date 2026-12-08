@@ -1,5 +1,74 @@
 [
   {
+    "id": "tiramis-con-crema-mascarpone-alla-nutella-a-forma-di-salsiccia-25",
+    "tipo": "tradizionale",
+    "titolo": "Tiramisù con crema mascarpone alla nutella a forma di salsiccia",
+    "categoria": "Dolci",
+    "tempo_totale": "20 min",
+    "porzioni": 6,
+    "ingredienti": [
+      "Mascarpone (500 g)",
+      "Nutella (200 g)",
+      "Savoiardi (250 g)",
+      "Caffè amaro freddo (150 ml)",
+      "Cacao amaro in polvere (20 g)",
+      "Cioccolato fondente (50 g)"
+    ],
+    "step": [
+      {
+        "titolo": "Prepara la crema",
+        "descrizione": "In una capiente ciotola unisci il mascarpone (500 g) e la nutella (200 g), poi mescola energicamente con un cucchiaio fino ad ottenere una crema omogenea.",
+        "accessorio": "Ciotola",
+        "misurino": "A freddo",
+        "tempo": "5 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Taglia il cioccolato",
+        "descrizione": "Su un tagliere, riduci il cioccolato fondente (50 g) in piccoli pezzi con l'ausilio di un coltello per simulare i grassi della salsiccia.",
+        "accessorio": "Tagliere e coltello",
+        "misurino": "--",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Taglia"
+      },
+      {
+        "titolo": "Inzuppa i savoiardi",
+        "descrizione": "In un piatto fondo bagna velocemente i savoiardi (250 g) nel caffè amaro freddo (150 ml) senza inzupparli troppo.",
+        "accessorio": "Piatto",
+        "misurino": "A freddo",
+        "tempo": "4 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Assembla"
+      },
+      {
+        "titolo": "Modella la salsiccia",
+        "descrizione": "Disponi la carta da forno sul piano di lavoro, crea un salsicciotto alternando strati di savoiardi bagnati (250 g), la crema al mascarpone e nutella e i pezzetti di cioccolato fondente (50 g), quindi stringi la carta da forno dandogli la classica forma cilindrica.",
+        "accessorio": "Carta da forno",
+        "misurino": "In frigo 10 min",
+        "tempo": "5 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Modella"
+      },
+      {
+        "titolo": "Rifinisci il salame dolce",
+        "descrizione": "Elimina la carta da forno e spolvera la superficie con il cacao amaro in polvere (20 g) per completare l'effetto estetico della salsiccia.",
+        "accessorio": "Piatto",
+        "misurino": "--",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Condisci"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/237-23742/Tiramisu_360x300.jpg"
+  },
+  {
     "id": "pane-burro-e-marmellata-casalinga-24",
     "tipo": "tradizionale",
     "titolo": "Pane, burro e marmellata casalinga",
