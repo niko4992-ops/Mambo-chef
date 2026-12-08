@@ -311,8 +311,8 @@
   }
 
   function getFotoUrl(r) {
-    if (r.img) return r.img;
-    return `https://image.pollinations.ai/prompt/${encodeURIComponent(r.titolo + ", italian food photography, appetizing")}?width=600&height=400&nologo=true`;
+    if (r.img && !r.img.includes("pollinations.ai")) return r.img;
+    return "";
   }
 
   function setModo(m) {
