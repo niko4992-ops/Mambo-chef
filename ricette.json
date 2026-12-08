@@ -1,5 +1,83 @@
 [
   {
+    "id": "pasta-alla-carbonara-16",
+    "tipo": "tradizionale",
+    "titolo": "Pasta alla Carbonara",
+    "categoria": "Primi",
+    "tempo_totale": "20 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Spaghetti (160 g)",
+      "Guanciale (100 g)",
+      "Tuorli d'uovo (3)",
+      "Pecorino Romano DOP (50 g)",
+      "Sale fino (10 g)",
+      "Pepe nero in grani (3 g)"
+    ],
+    "step": [
+      {
+        "titolo": "Bollitura dell'acqua",
+        "descrizione": "Riempi la pentola con l'acqua (1,5 l) e porta a ebollizione sul piano a induzione. Aggiungi il sale fino (10 g).",
+        "accessorio": "Pentola",
+        "misurino": "Con coperchio",
+        "tempo": "10 min",
+        "velocita": "Induzione",
+        "temperatura": "Potenza 9/9",
+        "pc": "Porta a bollore"
+      },
+      {
+        "titolo": "Preparazione della crema",
+        "descrizione": "In una ciotola unisci i tuorli d'uovo (3) e il Pecorino Romano DOP (40 g, tenendo il resto da parte). Sbatti bene con una frusta a mano e aggiungi metà del pepe nero in grani (1,5 g) macinato fresco.",
+        "accessorio": "Ciotola",
+        "misurino": "--",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Monta leggermente"
+      },
+      {
+        "titolo": "Rosolatura del guanciale",
+        "descrizione": "Taglia a listine il guanciale (100 g) e mettilo nella padella antiaderente. Accendi l'induzione a fuoco medio per farlo diventare croccante e sciogliere il grasso.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "7 min",
+        "velocita": "Induzione",
+        "temperatura": "Potenza 5/9",
+        "pc": "Rosola dorando"
+      },
+      {
+        "titolo": "Cottura della pasta",
+        "descrizione": "Butta gli spaghetti (160 g) nell'acqua bollente salata e cuocili al dente.",
+        "accessorio": "Pentola",
+        "misurino": "Senza coperchio",
+        "tempo": "9 min",
+        "velocita": "Induzione",
+        "temperatura": "Potenza 8/9",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Mantecatura fuori fuoco",
+        "descrizione": "Scola gli spaghetti (160 g) conservando un poco di acqua di cottura. Mettili direttamente nella padella con il guanciale, spegni l'induzione, unisci la crema di uova e pecorino e un cucchiaio di acqua di cottura della pasta, mescolando energicamente.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "2 min",
+        "velocita": "Induzione",
+        "temperatura": "Spento",
+        "pc": "Mantecatura rapida"
+      },
+      {
+        "titolo": "Impiattamento",
+        "descrizione": "Impiatta la pasta alla carbonara ben cremosa e completa con il Pecorino Romano DOP rimanente (10 g) e il resto del pepe nero in grani (1,5 g).",
+        "accessorio": "Piatto piano",
+        "misurino": "--",
+        "tempo": "1 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Servi caldo"
+      }
+    ]
+  },
+  {
     "id": "brownies-al-cioccolato-15",
     "tipo": "mambo",
     "titolo": "Brownies al Cioccolato",
