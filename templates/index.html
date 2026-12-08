@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MamboChef</title>
+  <style>
+    :root {
+      --bg: #111315;
+      --card: #1c1f24;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --tempo: #38bdf8;
+      --vel: #f59e0b;
+      --temp: #ef4444;
+      --pc: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
+
+    /* HEADER & FILTRI */
+    .topbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; }
+    .logo { font-size: 1.6rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
+    .search { flex: 1; max-width: 360px; padding: 12px 16px; border-radius: 12px; border: 1px solid #333; background: var(--card); color: #fff; font-size: 1rem; }
+    .btn { padding: 12px 18px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #052e16; }
+    .btn-sec { background: #2d323b; color: #fff; }
+
+    .cats { display: flex; gap: 10px; overflow-x: auto; margin-bottom: 18px; padding-bottom: 4px; }
+    .cat { padding: 10px 18px; border-radius: 999px; background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer; border: 1px solid #2d323b; white-space: nowrap; }
+    .cat.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+
+    /* GRIGLIA RICETTE */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border-radius: 16px; padding: 18px; border: 1px solid #2b303a; cursor: pointer; transition: transform 0.15s; }
+    .card:active { transform: scale(0.98); }
+    .card-cat { font-size: 0.8rem; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    .card h3 { font-size: 1.3rem; margin: 6px 0 10px; }
+    .card-meta { color: var(--muted); font-size: 0.95rem; }
+
+    /* VISTA INGREDIENTI */
+    .hidden { display: none !important; }
+    .ing-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 18px 0 24px; }
+    .ing-item { background: var(--card); padding: 14px 16px; border-radius: 12px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .ing-item.done { opacity: 0.45; text-decoration: line-through; }
+
+    /* VISTA COTTURA CRUSCOTTO (ECHO SHOW 8) */
+    .cook-wrap { display: flex; flex-direction: column; height: calc(100vh - 32px); justify-content: space-between; gap: 14px; }
+    .cook-head { display: flex; justify-content: space-between; align-items: center; }
+    .step-badge { background: #262b33; padding: 8px 14px; border-radius: 10px; font-weight: 700; color: var(--accent); }
+    .cook-desc { background: var(--card); padding: 16px 20px; border-radius: 16px; border-left: 5px solid var(--accent); }
+    .cook-desc h2 { font-size: 1.4rem; margin-bottom: 6px; }
+    .cook-desc p { font-size: 1.15rem; line-height: 1.4; color: #e5e7eb; }
+    .badges { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+    .pill { background: #2a303c; padding: 6px 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; }
+
+    /* 4 QUADRANTI MAMBO */
+    .dials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .dial { background: var(--card); border-radius: 20px; padding: 16px 10px; text-align: center; border: 2px solid #2b303a; }
+    .dial-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+    .dial-val { font-size: 2.1rem; font-weight: 900; margin-top: 6px; }
+    .d-tempo { border-color: var(--tempo); } .d-tempo .dial-val { color: var(--tempo); }
+    .d-vel { border-color: var(--vel); } .d-vel .dial-val { color: var(--vel); }
+    .d-temp { border-color: var(--temp); } .d-temp .dial-val { color: var(--temp); }
+    .d-pc { border-color: var(--pc); } .d-pc .dial-val { color: var(--pc); }
+
+    /* PULSANTI NAVIGAZIONE GIGANTI */
+    .nav-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; }
+    .nav-btns button { padding: 18px; font-size: 1.25rem; border-radius: 16px; }
+
+    @media (max-width: 700px) {
+      .dials { grid-template-columns: repeat(2, 1fr); }
+      .cook-wrap { height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HOME -->
+  <div id="view-home">
+    <div class="topbar">
+      <div class="logo">MamboChef</div>
+      <input type="text" id="search" class="search" placeholder="Cerca ricetta o ingrediente...">
+      <button class="btn" onclick="sorpresa()">🎲 Cosa cucino oggi?</button>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- INGREDIENTI -->
+  <div id="view-ing" class="hidden">
+    <div class="topbar">
+      <button class="btn btn-sec" onclick="mostraHome()">◀ Archivio</button>
+      <h2 id="ing-titolo"></h2>
+      <span id="ing-meta" style="color:var(--muted)"></span>
+    </div>
+    <p style="color:var(--muted)">Tocca gli ingredienti per spuntarli mentre li prepari:</p>
+    <ul class="ing-list" id="ing-list"></ul>
+    <button class="btn" style="width:100%; padding:18px; font-size:1.3rem;" onclick="iniziaCottura()">▶ INIZIA COTTURA</button>
+  </div>
+
+  <!-- CRUSCOTTO COTTURA -->
+  <div id="view-cook" class="hidden cook-wrap">
+    <div class="cook-head">
+      <button class="btn btn-sec" onclick="mostraIngredienti()">◀ Ingredienti</button>
+      <div id="cook-titolo" style="font-weight:700; font-size:1.1rem;"></div>
+      <div class="step-badge" id="step-counter"></div>
+    </div>
+
+    <div class="cook-desc">
+      <h2 id="step-titolo"></h2>
+      <p id="step-desc"></p>
+      <div class="badges">
+        <span class="pill" id="badge-acc"></span>
+        <span class="pill" id="badge-mis"></span>
+      </div>
+    </div>
+
+    <div class="dials">
+      <div class="dial d-tempo"><div class="dial-label">Tempo</div><div class="dial-val" id="v-tempo">--</div></div>
+      <div class="dial d-vel"><div class="dial-label">Velocità</div><div class="dial-val" id="v-vel">--</div></div>
+      <div class="dial d-temp"><div class="dial-label">Temperatura</div><div class="dial-val" id="v-temp">--</div></div>
+      <div class="dial d-pc"><div class="dial-label">Potenza (PC)</div><div class="dial-val" id="v-pc">--</div></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-sec" onclick="cambiaStep(-1)">◀ INDIETRO</button>
+      <button class="btn" id="btn-avanti" onclick="cambiaStep(1)">AVANTI ▶</button>
+    </div>
+  </div>
+
+<script>
+  let ricette = [];
+  let categoriaAttiva = "Tutte";
+  let ricettaCorrente = null;
+  let stepIndex = 0;
+
+  async function init() {
+    const res = await fetch("/api/ricette");
+    ricette = await res.json();
+    renderCategorie();
+    renderGriglia();
+    // Prova a mantenere attivo lo schermo durante l'uso
+    if ('wakeLock' in navigator) {
+      try { await navigator.wakeLock.request('screen'); } catch (e) {}
+    }
+  }
+
+  function renderCategorie() {
+    const cats = ["Tutte", ...new Set(ricette.map(r => r.categoria))];
+    document.getElementById("cats").innerHTML = cats.map(c =>
+      `<div class="cat ${c === categoriaAttiva ? 'active' : ''}" onclick="setCat('${c}')">${c}</div>`
+    ).join("");
+  }
+
+  function setCat(c) {
+    categoriaAttiva = c;
+    renderCategorie();
+    renderGriglia();
+  }
+
+  function renderGriglia() {
+    const q = document.getElementById("search").value.toLowerCase();
+    const filtrate = ricette.filter(r =>
+      (categoriaAttiva === "Tutte" || r.categoria === categoriaAttiva) &&
+      (r.titolo.toLowerCase().includes(q) || r.ingredienti.join(" ").toLowerCase().includes(q))
+    );
+    document.getElementById("grid").innerHTML = filtrate.map(r => `
+      <div class="card" onclick="apriRicetta('${r.id}')">
+        <div class="card-cat">${r.categoria}</div>
+        <h3>${r.titolo}</h3>
+        <div class="card-meta">⏱ ${r.tempo_totale} &nbsp;•&nbsp; 👤 ${r.porzioni} porzioni</div>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("search").addEventListener("input", renderGriglia);
+
+  function sorpresa() {
+    if (!ricette.length) return;
+    const rand = ricette[Math.floor(Math.random() * ricette.length)];
+    apriRicetta(rand.id);
+  }
+
+  function apriRicetta(id) {
+    ricettaCorrente = ricette.find(r => r.id === id);
+    document.getElementById("ing-titolo").textContent = ricettaCorrente.titolo;
+    document.getElementById("ing-meta").textContent = `${ricettaCorrente.tempo_totale} • ${ricettaCorrente.porzioni} porzioni`;
+    document.getElementById("ing-list").innerHTML = ricettaCorrente.ingredienti.map(i =>
+      `<li class="ing-item" onclick="this.classList.toggle('done')">⬜ ${i}</li>`
+    ).join("");
+    mostraIngredienti();
+  }
+
+  function mostraHome() {
+    document.getElementById("view-home").classList.remove("hidden");
+    document.getElementById("view-ing").classList.add("hidden");
+    document.getElementById("view-cook").classList.add("hidden");
+  }
+
+  function mostraIngredienti() {
+    document.getElementById("view-home").classList.add("hidden");
+    document.getElementById("view-ing").classList.remove("hidden");
+    document.getElementById("view-cook").classList.add("hidden");
+  }
+
+  function iniziaCottura() {
+    stepIndex = 0;
+    document.getElementById("view-ing").classList.add("hidden");
+    document.getElementById("view-cook").classList.remove("hidden");
+    renderStep();
+  }
+
+  function renderStep() {
+    const s = ricettaCorrente.step[stepIndex];
+    const tot = ricettaCorrente.step.length;
+    document.getElementById("cook-titolo").textContent = ricettaCorrente.titolo;
+    document.getElementById("step-counter").textContent = `Step ${stepIndex + 1} di ${tot}`;
+    document.getElementById("step-titolo").textContent = s.titolo;
+    document.getElementById("step-desc").textContent = s.descrizione;
+    document.getElementById("badge-acc").textContent = `🔧 Accessorio: ${s.accessorio}`;
+    document.getElementById("badge-mis").textContent = `🥣 Misurino: ${s.misurino}`;
+    document.getElementById("v-tempo").textContent = s.tempo;
+    document.getElementById("v-vel").textContent = s.velocita;
+    document.getElementById("v-temp").textContent = s.temperatura;
+    document.getElementById("v-pc").textContent = s.pc;
+    document.getElementById("btn-avanti").textContent = stepIndex === tot - 1 ? "✔ FINE RICETTA" : "AVANTI ▶";
+  }
+
+  function cambiaStep(delta) {
+    const next = stepIndex + delta;
+    if (next < 0) return;
+    if (next >= ricettaCorrente.step.length) {
+      mostraHome();
+      return;
+    }
+    stepIndex = next;
+    renderStep();
+  }
+
+  init();
+</script>
+</body>
+</html>
