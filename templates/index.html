@@ -13,6 +13,7 @@
       --accent: #10b981;
       --trad: #f97316;
       --ai: #6366f1;
+      --idee: #ec4899;
       --frigo: #0ea5e9;
       --gz: #eab308;
       --tempo: #38bdf8;
@@ -25,10 +26,11 @@
 
     .topbar { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; }
     .logo { font-size: 1.5rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
-    .search-wrap { flex: 1; min-width: 180px; max-width: 320px; display: flex; gap: 6px; }
+    .search-wrap { flex: 1; min-width: 170px; max-width: 280px; display: flex; gap: 6px; }
     .search { flex: 1; padding: 10px 14px; border-radius: 12px; border: 1px solid #333; background: var(--card); color: #fff; font-size: 0.98rem; }
     .btn { padding: 10px 14px; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #052e16; white-space: nowrap; }
     .btn-ai { background: var(--ai); color: #fff; }
+    .btn-idee { background: var(--idee); color: #fff; }
     .btn-frigo { background: var(--frigo); color: #082f49; }
     .btn-gz { background: var(--gz); color: #422006; }
     .btn-sec { background: #2d323b; color: #fff; }
@@ -84,13 +86,20 @@
     .nav-btns button { padding: 18px; font-size: 1.25rem; border-radius: 16px; }
 
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 99; overflow-y: auto; }
-    .modal { background: var(--card); border: 1px solid #333; border-radius: 20px; padding: 20px; width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto; }
+    .modal { background: var(--card); border: 1px solid #333; border-radius: 20px; padding: 20px; width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto; }
     .modal h2 { font-size: 1.3rem; }
     .input-row { display: flex; gap: 8px; align-items: flex-start; }
     .modal textarea, .modal input[type="text"], .modal select { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid #3f4550; background: #111315; color: #fff; font-size: 1rem; }
     .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; flex-wrap: wrap; }
     .status { color: var(--tempo); font-size: 0.95rem; font-weight: 600; min-height: 20px; }
+
+    .chip-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .chip-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .chip { padding: 10px 8px; border-radius: 12px; border: 2px solid #2f3540; background: #14171c; color: var(--muted); font-weight: 700; font-size: 0.92rem; cursor: pointer; text-align: center; }
+    .chip.active { border-color: var(--idee); color: #fff; background: rgba(236,72,153,0.18); }
+    .chip.active-fit { border-color: var(--accent); color: var(--accent); background: rgba(16,185,129,0.16); }
+    .chip.active-fast { border-color: var(--vel); color: var(--vel); background: rgba(245,158,11,0.16); }
 
     .results-list { display: flex; flex-direction: column; gap: 10px; }
     .res-item { background: #14171c; border: 1px solid #2f3540; border-radius: 14px; padding: 12px; display: flex; gap: 12px; align-items: center; cursor: pointer; }
@@ -104,6 +113,8 @@
       .cook-wrap { height: auto; }
       .cook-desc { flex-direction: column; align-items: flex-start; }
       .cook-thumb { width: 100%; height: 150px; }
+      .chip-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .chip-grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -117,6 +128,7 @@
         <button class="btn-mic" title="Detta" onclick="avviaDettatura('search', this)">🎤</button>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-idee" onclick="apriModale('modal-idee')">💡 Idee</button>
         <button class="btn btn-ai" onclick="apriModale('modal-ai')">✨ Crea AI</button>
         <button class="btn btn-frigo" onclick="apriModale('modal-frigo')">🧊 Svuota Frigo</button>
         <button class="btn btn-gz" onclick="apriModale('modal-gz')">🔎 GialloZafferano</button>
@@ -137,7 +149,7 @@
     <div class="topbar">
       <button class="btn btn-sec" onclick="mostraHome()">◀ Archivio</button>
       <div style="display:flex; align-items:center; gap:12px;">
-        <img id="ing-img" class="ing-thumb hidden" src="" alt="">
+        <img id="ing-img" class="ing-thumb hidden" src="" alt="" onerror="this.classList.add('hidden')">
         <h2 id="ing-titolo"></h2>
       </div>
       <span id="ing-meta" style="color:var(--muted)"></span>
@@ -155,7 +167,7 @@
     </div>
 
     <div class="cook-desc">
-      <img id="cook-img" class="cook-thumb hidden" src="" alt="">
+      <img id="cook-img" class="cook-thumb hidden" src="" alt="" onerror="this.classList.add('hidden')">
       <div>
         <h2 id="step-titolo"></h2>
         <p id="step-desc"></p>
@@ -176,6 +188,49 @@
     <div class="nav-btns">
       <button class="btn btn-sec" onclick="cambiaStep(-1)">◀ INDIETRO</button>
       <button class="btn" id="btn-avanti" onclick="cambiaStep(1)">AVANTI ▶</button>
+    </div>
+  </div>
+
+  <div id="modal-idee" class="modal-bg hidden">
+    <div class="modal">
+      <h2>💡 Idee Veloci di Tutti i Giorni</h2>
+      <div class="chip-grid-4">
+        <div id="pasto-Colazione" class="chip" onclick="setPastoIdee('Colazione')">☕ Colazione</div>
+        <div id="pasto-Merenda" class="chip" onclick="setPastoIdee('Merenda')">🍎 Merenda</div>
+        <div id="pasto-Pranzo" class="chip" onclick="setPastoIdee('Pranzo')">🍝 Pranzo</div>
+        <div id="pasto-Cena" class="chip" onclick="setPastoIdee('Cena')">🍽️ Cena</div>
+      </div>
+      <div class="chip-grid-3">
+        <div id="stile-normale" class="chip active" onclick="setStileIdee('normale')">🏠 Tutti i giorni</div>
+        <div id="stile-fit" class="chip" onclick="setStileIdee('fit')">💪 Idee Fit</div>
+        <div id="filtro-veloce" class="chip" onclick="toggleVeloceIdee()">⚡ Sotto i 20 min</div>
+      </div>
+      <div class="modal-row">
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Dove cucini?</label>
+          <select id="idee-metodo">
+            <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
+            <option value="Piano a Induzione">🔥 Piano a Induzione</option>
+            <option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
+            <option value="Forno">♨️ Forno</option>
+          </select>
+        </div>
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <select id="idee-porzioni">
+            <option value="1">1 persona</option>
+            <option value="2" selected>2 persone</option>
+            <option value="4">4 persone</option>
+            <option value="6">6 persone</option>
+          </select>
+        </div>
+      </div>
+      <div id="idee-status" class="status"></div>
+      <div id="idee-results" class="results-list"></div>
+      <div class="modal-actions">
+        <button class="btn btn-sec" onclick="chiudiModale('modal-idee')">Chiudi</button>
+        <button class="btn btn-idee" id="btn-idee-go" onclick="cercaIdee()">💡 Dammi 5 Idee</button>
+      </div>
     </div>
   </div>
 
@@ -296,6 +351,10 @@
   let ricettaCorrente = null;
   let stepIndex = 0;
 
+  let pastoIdee = "Pranzo";
+  let stileIdee = "normale";
+  let veloceIdee = false;
+
   async function init() {
     const res = await fetch("/api/ricette");
     ricette = await res.json();
@@ -346,14 +405,14 @@
       (r.titolo.toLowerCase().includes(q) || r.ingredienti.join(" ").toLowerCase().includes(q))
     );
     if (!filtrate.length) {
-      document.getElementById("grid").innerHTML = `<p style="color:var(--muted); padding:20px;">Nessuna ricetta in questa sezione. Usa "✨ Crea AI", "🧊 Svuota Frigo" o "🔎 GialloZafferano"!</p>`;
+      document.getElementById("grid").innerHTML = `<p style="color:var(--muted); padding:20px;">Nessuna ricetta in questa sezione. Usa "💡 Idee", "✨ Crea AI", "🧊 Svuota Frigo" o "🔎 GialloZafferano"!</p>`;
       return;
     }
     document.getElementById("grid").innerHTML = filtrate.map(r => {
       const foto = getFotoUrl(r);
       return `
         <div class="card ${getTipo(r) === 'tradizionale' ? 'is-trad' : ''}" onclick="apriRicetta('${r.id}')">
-          ${foto ? `<img class="card-img" src="${foto}" loading="lazy" alt="${r.titolo}">` : ""}
+          ${foto ? `<img class="card-img" src="${foto}" loading="lazy" alt="${r.titolo}" onerror="this.style.display='none'">` : ""}
           <div class="card-body">
             <div class="card-cat">${r.categoria}</div>
             <h3>${r.titolo}</h3>
@@ -424,7 +483,6 @@
     } else {
       cookImg.classList.add("hidden");
     }
-
     document.getElementById("step-counter").textContent = `Step ${stepIndex + 1} di ${tot}`;
     document.getElementById("step-titolo").textContent = s.titolo;
     document.getElementById("step-desc").textContent = s.descrizione;
@@ -463,8 +521,35 @@
     renderStep();
   }
 
+  function setPastoIdee(p) {
+    pastoIdee = p;
+    ["Colazione", "Merenda", "Pranzo", "Cena"].forEach(x => {
+      document.getElementById("pasto-" + x).className = "chip" + (x === p ? " active" : "");
+    });
+  }
+
+  function setStileIdee(s) {
+    stileIdee = s;
+    document.getElementById("stile-normale").className = "chip" + (s === "normale" ? " active" : "");
+    document.getElementById("stile-fit").className = "chip" + (s === "fit" ? " active-fit" : "");
+  }
+
+  function toggleVeloceIdee() {
+    veloceIdee = !veloceIdee;
+    document.getElementById("filtro-veloce").className = "chip" + (veloceIdee ? " active-fast" : "");
+  }
+
   function apriModale(id) {
     const defaultMetodo = modoAttivo === "mambo" ? "mambo" : "Piano a Induzione";
+    if (id === "modal-idee") {
+      document.getElementById("idee-status").textContent = "";
+      document.getElementById("idee-metodo").value = defaultMetodo;
+      const ora = new Date().getHours();
+      if (ora >= 5 && ora < 11) setPastoIdee("Colazione");
+      else if (ora >= 11 && ora < 15) setPastoIdee("Pranzo");
+      else if (ora >= 15 && ora < 18) setPastoIdee("Merenda");
+      else setPastoIdee("Cena");
+    }
     if (id === "modal-ai") {
       document.getElementById("ai-status").textContent = "";
       document.getElementById("ai-metodo").value = defaultMetodo;
@@ -532,6 +617,53 @@
     } catch (e) {
       status.textContent = "❌ Errore di connessione.";
     }
+  }
+
+  async function cercaIdee() {
+    const metodo = document.getElementById("idee-metodo").value;
+    const porzioni = document.getElementById("idee-porzioni").value;
+    const status = document.getElementById("idee-status");
+    const box = document.getElementById("idee-results");
+    const btn = document.getElementById("btn-idee-go");
+
+    btn.disabled = true;
+    box.innerHTML = "";
+    status.textContent = `⏳ Cerco 5 idee per ${pastoIdee.toLowerCase()}...`;
+
+    try {
+      const res = await fetch("/api/idee", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pasto: pastoIdee, stile: stileIdee, veloce: veloceIdee, metodo })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        status.textContent = "❌ " + (data.errore || "Errore");
+      } else {
+        status.textContent = "Tocca l'idea che ti ispira per creare la ricetta:";
+        btn.textContent = "🔄 Altre 5 Idee";
+        box.innerHTML = data.map(p => `
+          <div class="res-item" onclick="scegliIdea('${p.titolo.replace(/'/g, "\\'")}', '${porzioni}', '${metodo}')">
+            <div class="res-info">
+              <h4>🍽 ${p.titolo} <span style="color:var(--accent); font-size:0.85rem;">(⏱ ${p.tempo})</span></h4>
+              <p>${p.ingredienti_chiave || ""}</p>
+            </div>
+          </div>
+        `).join("");
+      }
+    } catch (e) {
+      status.textContent = "❌ Errore di connessione.";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function scegliIdea(titolo, porzioni, metodo) {
+    document.getElementById("idee-results").innerHTML = "";
+    const extraFit = stileIdee === "fit" ? " in versione fit, bilanciata e proteica" : "";
+    const extraFast = veloceIdee ? " (massimo 20 minuti totali)" : "";
+    const richiesta = `Prepara "${titolo}" per ${pastoIdee}${extraFit}${extraFast} con ingredienti semplici di tutti i giorni.`;
+    await eseguiGenerazione(richiesta, porzioni, metodo, "idee-status", "modal-idee");
   }
 
   async function generaRicettaAI() {
