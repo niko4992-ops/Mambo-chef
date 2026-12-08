@@ -1,12 +1,32 @@
 import json
 import os
-from flask import Flask, jsonify, render_template
+import re
+import requests
+from bs4 import BeautifulSoup
+from flask import Flask, jsonify, render_template, request
+from google import genai
+from google.genai import types
 
 app = Flask(__name__)
+RICETTE_FILE = "ricette.json"
 
 def carica_ricette():
-    with open("ricette.json", "r", encoding="utf-8") as f:
+    with open(RICETTE_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
+
+def salva_ricette(lista):
+    with open(RICETTE_FILE, "w", encoding="utf-8") as f:
+        json.dump(lista, f, ensure_ascii=False, indent=2)
+
+def estrai_testo_url(url):
+    headers = {"User-Agent": "Mozilla/5.0"}
+    resp = requests.get(url, headers=headers, timeout=10)
+    resp.raise_for_status()
+    soup = BeautifulSoup(resp.text, "html.parser")
+    for tag in soup(["script", "style", "nav", "footer", "header"]):
+        tag.decompose()
+    testo = " ".join(soup.get_text(separator=" ").split())
+    return testo[:8000]
 
 @app.route("/")
 def index():
@@ -15,6 +35,83 @@ def index():
 @app.route("/api/ricette")
 def api_ricette():
     return jsonify(carica_ricette())
+
+@app.route("/api/genera", methods=["POST"])
+def api_genera():
+    data = request.json or {}
+    richiesta = (data.get("richiesta") or "").strip()
+    porzioni = int(data.get("porzioni") or 2)
+
+    if not richiesta:
+        return jsonify({"errore": "Inserisci un piatto, degli ingredienti o un link."}), 400
+
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        return jsonify({"errore": "GEMINI_API_KEY non configurata su Render."}), 500
+
+    contenuto_sorgente = richiesta
+    if richiesta.startswith("http://") or richiesta.startswith("https://"):
+        try:
+            testo_pagina = estrai_testo_url(richiesta)
+            contenuto_sorgente = f"Traduci e adatta per Mambo Touch la seguente ricetta presa dal web:\n{testo_pagina}"
+        except Exception as e:
+            return jsonify({"errore": f"Impossibile leggere il link: {str(e)}"}), 400
+
+    prompt = f"""
+Sei uno chef esperto del robot da cucina Cecotec Mambo Touch.
+Crea o converti la seguente richiesta in una ricetta strutturata per {porzioni} porzioni, in italiano.
+Richiesta: {contenuto_sorgente}
+
+Regole Mambo Touch:
+- Accessori possibili: "Lame", "MamboMix", "Farfalla", "Vaporiera", "Nessuno (ciotola)".
+- Usa "MamboMix" per soffritti, risotti, sughi, spezzatini e tutto ciò che non va tritato.
+- Usa "Velocità 0" se bisogna cuocere senza rompere ingredienti delicati (es. polpette).
+- Misurino: "Chiuso", "Appoggiato", "Senza", oppure "--".
+- Potenza calorifica (pc): da "1" a "10" se c'è temperatura, altrimenti "--".
+- Categoria: scegli una tra "Primi", "Secondi", "Contorni", "Sughi & Salse", "Impasti", "Dolci", "Veloci".
+
+Restituisci ESCLUSIVAMENTE un oggetto JSON valido con questa struttura esatta:
+{{
+  "id": "slug-univoco-senza-spazi",
+  "titolo": "Titolo Ricetta",
+  "categoria": "Primi",
+  "tempo_totale": "30 min",
+  "porzioni": {porzioni},
+  "ingredienti": ["ingrediente 1", "ingrediente 2"],
+  "step": [
+    {{
+      "titolo": "Titolo breve step",
+      "descrizione": "Spiegazione chiara e pratica.",
+      "accessorio": "MamboMix",
+      "misurino": "Senza",
+      "tempo": "5 min",
+      "velocita": "1",
+      "temperatura": "120°C",
+      "pc": "7"
+    }}
+  ]
+}}
+"""
+
+    try:
+        client = genai.Client(api_key=api_key)
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json"
+            ),
+        )
+        nuova_ricetta = json.loads(response.text)
+        # Rende l'ID sicuro e univoco
+        slug = re.sub(r"[^a-z0-9]+", "-", nuova_ricetta.get("titolo", "ricetta").lower()).strip("-")
+        ricette = carica_ricette()
+        nuova_ricetta["id"] = f"{slug}-{len(ricette) + 1}"
+        ricette.insert(0, nuova_ricetta)
+        salva_ricette(ricette)
+        return jsonify(nuova_ricetta)
+    except Exception as e:
+        return jsonify({"errore": f"Errore generazione AI: {str(e)}"}), 500
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
