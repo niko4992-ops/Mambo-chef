@@ -105,7 +105,7 @@
 
   <div id="view-home">
     <div class="topbar">
-      <div class="logo">MamboChef</div>
+    <div class="logo">👨‍🍳 MamboChef</div>
       <div class="search-wrap">
         <input type="text" id="search" class="search" placeholder="Cerca in archivio...">
         <button class="btn-mic" title="Detta" onclick="avviaDettatura('search', this)">🎤</button>
@@ -394,7 +394,7 @@
       document.getElementById("badge-mis").textContent = `📝 Dettaglio: ${s.misurino}`;
       document.getElementById("lbl-1").textContent = "Tempo";
       document.getElementById("lbl-2").textContent = "Strumento";
-      document.getElementById("lbl-3").textContent = "Temp / Fuoco";
+      document.getElementById("lbl-3").textContent = (s.velocita || "").toLowerCase().includes("induz") ? "Livello (1-Boost)" : "Temperatura";
       document.getElementById("lbl-4").textContent = "Modalità";
     } else {
       document.getElementById("badge-acc").textContent = `🔧 Accessorio: ${s.accessorio}`;
