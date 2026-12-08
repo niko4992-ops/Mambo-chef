@@ -151,20 +151,32 @@ def api_idee():
     metodo = (data.get("metodo") or "mambo").strip()
     escludi = data.get("escludi") or []
 
+    if pasto in ("Colazione", "Merenda"):
+        regole_pasto = """
+TIPO DI PASTO (VINCOLO ASSOLUTO):
+- Deve essere una vera COLAZIONE o MERENDA all'italiana: PREVALENTEMENTE DOLCE, leggera e con ingredienti semplicissimi di tutti i giorni (es. yogurt, skyr, latte, fette biscottate, pane e marmellata, miele, frutta fresca, fiocchi d'avena, biscotti, ricotta, cacao, crema di nocciole/arachidi, pancake o crepes se prevista cottura).
+- DIVIETO ASSOLUTO di proporre piatti da pranzo o cena (niente pasta, riso salato, tonno, carne, pesce, insalatone, legumi o verdure salate). Al massimo 1 proposta su 5 può essere uno spuntino salato leggero da bar/merenda (es. toast semplice o pane e formaggio), le altre 4 devono essere DOLCI.
+"""
+    else:
+        regole_pasto = f"""
+TIPO DI PASTO:
+- Vero {pasto.upper()} italiano (piatti salati, completi o unici, adatti a un pasto principale).
+"""
+
     if metodo == "mambo":
         strumento_txt = "Cecotec Mambo Touch (anche Vaporiera)"
     elif "Senza cottura" in metodo:
-        strumento_txt = "SENZA COTTURA / A FREDDO (nessun fornello, forno o robot: solo assemblaggio manuale, es. ciotole di yogurt, panini, wrap, toast freddi, insalatone, spuntini pronti)"
+        strumento_txt = "SENZA COTTURA / A FREDDO (nessun fornello, forno o robot: solo assemblaggio manuale a freddo)"
     else:
         strumento_txt = metodo
 
     stile_txt = (
-        "FIT e bilanciato (più proteico, leggero, pochi grassi aggiunti, adatto a chi si allena ma comunque gustoso)"
+        "FIT e bilanciato (più proteico, leggero, pochi zuccheri/grassi aggiunti, adatto a chi si allena ma comunque gustoso)"
         if stile == "fit"
-        else "di tutti i giorni (cucina italiana casalinga, saporita e pratica)"
+        else "di tutti i giorni (semplice, goloso/saporito e pratico)"
     )
     tempo_txt = (
-        "VINCOLO RIGIDO DI TEMPO: OGNI ricetta deve richiedere AL MASSIMO 20 minuti totali (preparazione + cottura)."
+        "VINCOLO RIGIDO DI TEMPO: OGNI ricetta deve richiedere AL MASSIMO 20 minuti totali."
         if veloce
         else "Tempi realistici per la cucina di tutti i giorni."
     )
@@ -174,11 +186,12 @@ def api_idee():
         escludi_txt = f"""
 LISTA NERA (DIVIETO ASSOLUTO):
 - NON proporre nessuno di questi piatti già mostrati: {elenco}.
-- NON proporre varianti simili usando lo stesso ingrediente principale dei piatti in lista nera: cambia completamente ingredienti principali e tipologia di piatto!
+- Cambia completamente ingredienti principali e combinazioni rispetto alla lista nera!
 """
 
     prompt = f"""
 Sei uno chef italiano pratico. Proponi ESATTAMENTE 5 idee COMPLETAMENTE DIVERSE tra loro per: {pasto}.
+{regole_pasto}
 Stile richiesto: {stile_txt}.
 Modalità / Strumento: {strumento_txt}.
 {tempo_txt}
@@ -186,13 +199,13 @@ Modalità / Strumento: {strumento_txt}.
 
 REGOLE FONDAMENTALI:
 - Usa SOLO ingredienti comuni che si trovano in qualsiasi supermercato italiano di tutti i giorni (zero ingredienti esotici, costosi o introvabili).
-- Le 5 proposte devono avere 5 ingredienti principali diversi tra loro (es. non mettere due piatti col tonno o due piatti col pollo nella stessa lista).
+- Le 5 proposte devono essere ben varie tra loro (non ripetere lo stesso ingrediente protagonista in due proposte).
 
 Restituisci ESCLUSIVAMENTE un array JSON valido di 5 oggetti con questa struttura:
 [
   {{
     "titolo": "Nome del piatto",
-    "tempo": "15 min",
+    "tempo": "5 min",
     "ingredienti_chiave": "Ingrediente 1, ingrediente 2, ingrediente 3, ingrediente 4"
   }}
 ]
