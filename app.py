@@ -33,7 +33,7 @@ def salva_su_github(contenuto_json, titolo_ricetta):
         sha = r_get.json().get("sha") if r_get.status_code == 200 else None
 
         payload = {
-            "message": f"Aggiunta ricetta AI: {titolo_ricetta}",
+            "message": f"Aggiornamento ricette: {titolo_ricetta}",
             "content": base64.b64encode(contenuto_json.encode("utf-8")).decode("utf-8"),
         }
         if sha:
@@ -48,6 +48,43 @@ def salva_ricette(lista, titolo_ricetta="Aggiornamento"):
     with open(RICETTE_FILE, "w", encoding="utf-8") as f:
         f.write(contenuto)
     salva_su_github(contenuto, titolo_ricetta)
+
+def _trova_prima_foto_gz(query):
+    url_ricerca = f"https://www.giallozafferano.it/ricerca-ricette/{urllib.parse.quote(query)}/"
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+    try:
+        resp = requests.get(url_ricerca, headers=headers, timeout=8)
+        if resp.status_code != 200:
+            return ""
+        soup = BeautifulSoup(resp.text, "html.parser")
+        for card in soup.select("article.gz-card"):
+            img_tag = card.select_one("img")
+            if img_tag:
+                img = (img_tag.get("data-src") or img_tag.get("src") or "").strip()
+                if img.startswith("http"):
+                    return img
+    except Exception as e:
+        print("Errore foto GZ:", e)
+    return ""
+
+def cerca_foto_gz(query):
+    query = (query or "").strip()
+    if not query:
+        return ""
+    foto = _trova_prima_foto_gz(query)
+    if foto:
+        return foto
+
+    # Fallback con le 2 parole principali se il titolo è lungo o particolare
+    stop = {"di", "da", "in", "con", "su", "per", "a", "e", "o", "al", "allo", "alla", "ai", "agli", "alle", "del", "della", "dei", "delle", "il", "lo", "la", "i", "gli", "le", "un", "una", "light", "fit", "proteici", "proteiche", "veloce", "veloci"}
+    parole = [p for p in re.findall(r"[a-zA-ZàèéìòùÀÈÉÌÒÙ]+", query.lower()) if p not in stop and len(p) > 2]
+    if len(parole) >= 2:
+        foto = _trova_prima_foto_gz(" ".join(parole[:2]))
+        if foto:
+            return foto
+    if parole:
+        return _trova_prima_foto_gz(parole[0])
+    return ""
 
 def estrai_testo_url(url):
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
@@ -89,7 +126,21 @@ def index():
 
 @app.route("/api/ricette")
 def api_ricette():
-    return jsonify(carica_ricette())
+    ricette = carica_ricette()
+    modificato = False
+    for r in ricette:
+        img = r.get("img") or ""
+        if not img or "pollinations.ai" in img:
+            foto = cerca_foto_gz(r.get("titolo", ""))
+            if foto:
+                r["img"] = foto
+                modificato = True
+            elif "pollinations.ai" in img:
+                r["img"] = ""
+                modificato = True
+    if modificato:
+        salva_ricette(ricette, "Aggiornamento foto reali GialloZafferano")
+    return jsonify(ricette)
 
 @app.route("/api/frigo", methods=["POST"])
 def api_frigo():
@@ -242,7 +293,7 @@ Richiesta: {contenuto_sorgente}
 REGOLA FONDAMENTALE:
 - In OGNI step, nella "descrizione", scrivi SEMPRE la grammatura o quantità esatta di ogni ingrediente tra parentesi nel momento in cui va aggiunto (es. "Aggiungi la passata (250 g), le patate (350 g) e l'acqua calda (150 ml)"), così chi cucina non deve mai tornare indietro alla lista ingredienti.
 - Categoria: scegli una tra "Primi", "Secondi", "Contorni", "Sughi & Salse", "Impasti", "Dolci", "Siciliane", "Fit & Proteici", "Veloci".
-- Aggiungi un campo "img_prompt" in inglese (max 12 parole) che descriva il piatto finito per una foto appetitosa (es. "creamy chicken with zucchini in a pan, italian food photography").
+- Aggiungi un campo "img_query" in italiano con 2 parole semplici per cercare una foto simile su GialloZafferano (es. "pollo zucchine", "risotto zafferano", "pancake yogurt").
 
 Restituisci ESCLUSIVAMENTE un oggetto JSON valido con questa struttura esatta:
 {{
@@ -252,7 +303,7 @@ Restituisci ESCLUSIVAMENTE un oggetto JSON valido con questa struttura esatta:
   "categoria": "Primi",
   "tempo_totale": "30 min",
   "porzioni": {porzioni},
-  "img_prompt": "short english food photo description",
+  "img_query": "2 parole in italiano",
   "ingredienti": ["ingrediente 1", "ingrediente 2"],
   "step": [{esempio_step}
   ]
@@ -262,14 +313,13 @@ Restituisci ESCLUSIVAMENTE un oggetto JSON valido con questa struttura esatta:
     try:
         nuova_ricetta = chiama_gemini_json(prompt)
         nuova_ricetta["tipo"] = tipo_ricetta
+        img_query = nuova_ricetta.pop("img_query", "")
 
         if img_fornita:
             nuova_ricetta["img"] = img_fornita
         else:
-            desc_foto = nuova_ricetta.pop("img_prompt", "") or f"{nuova_ricetta.get('titolo', 'italian food')}, food photography"
-            nuova_ricetta["img"] = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(desc_foto)}?width=600&height=400&nologo=true"
+            nuova_ricetta["img"] = cerca_foto_gz(img_query) or cerca_foto_gz(nuova_ricetta.get("titolo", ""))
 
-        nuova_ricetta.pop("img_prompt", None)
         slug = re.sub(r"[^a-z0-9]+", "-", nuova_ricetta.get("titolo", "ricetta").lower()).strip("-")
         ricette = carica_ricette()
         nuova_ricetta["id"] = f"{slug}-{len(ricette) + 1}"
