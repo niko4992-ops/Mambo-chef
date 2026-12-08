@@ -195,8 +195,7 @@
       }
     ]
   },
-]
-{
+  {
     "id": "caponata-siciliana",
     "titolo": "Caponata Siciliana",
     "categoria": "Siciliane",
@@ -636,3 +635,4 @@
       }
     ]
   }
+]
