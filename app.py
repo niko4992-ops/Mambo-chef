@@ -61,8 +61,8 @@ def _trova_prima_foto_gz(query):
             img_tag = card.select_one("img")
             if img_tag:
                 img = (img_tag.get("data-src") or img_tag.get("src") or "").strip()
-              if img.startswith("http") and any(ext in img.lower() for ext in (".jpg", ".jpeg", ".png", ".webp")):
-    return img
+                if img.startswith("http") and any(ext in img.lower() for ext in (".jpg", ".jpeg", ".png", ".webp")):
+                    return img
     except Exception as e:
         print("Errore foto GZ:", e)
     return ""
@@ -75,7 +75,6 @@ def cerca_foto_gz(query):
     if foto:
         return foto
 
-    # Fallback con le 2 parole principali se il titolo è lungo o particolare
     stop = {"di", "da", "in", "con", "su", "per", "a", "e", "o", "al", "allo", "alla", "ai", "agli", "alle", "del", "della", "dei", "delle", "il", "lo", "la", "i", "gli", "le", "un", "una", "light", "fit", "proteici", "proteiche", "veloce", "veloci"}
     parole = [p for p in re.findall(r"[a-zA-ZàèéìòùÀÈÉÌÒÙ]+", query.lower()) if p not in stop and len(p) > 2]
     if len(parole) >= 2:
@@ -141,6 +140,51 @@ def api_ricette():
     if modificato:
         salva_ricette(ricette, "Aggiornamento foto reali GialloZafferano")
     return jsonify(ricette)
+
+@app.route("/api/idee", methods=["POST"])
+def api_idee():
+    data = request.json or {}
+    pasto = (data.get("pasto") or "Pranzo").strip()
+    stile = (data.get("stile") or "normale").strip()
+    veloce = bool(data.get("veloce"))
+    metodo = (data.get("metodo") or "mambo").strip()
+
+    strumento_txt = "Cecotec Mambo Touch (anche Vaporiera)" if metodo == "mambo" else metodo
+    stile_txt = (
+        "FIT e bilanciato (più proteico, leggero, pochi grassi aggiunti, adatto a chi si allena ma comunque gustoso)"
+        if stile == "fit"
+        else "di tutti i giorni (cucina italiana casalinga, saporita e pratica)"
+    )
+    tempo_txt = (
+        "VINCOLO RIGIDO DI TEMPO: OGNI ricetta deve richiedere AL MASSIMO 20 minuti totali (preparazione + cottura)."
+        if veloce
+        else "Tempi realistici per la cucina di tutti i giorni."
+    )
+
+    prompt = f"""
+Sei uno chef italiano pratico. Proponi ESATTAMENTE 5 idee diverse per: {pasto}.
+Stile richiesto: {stile_txt}.
+Strumento di cottura: {strumento_txt}.
+{tempo_txt}
+
+REGOLE FONDAMENTALI:
+- Usa SOLO ingredienti comuni che si trovano in qualsiasi supermercato italiano di tutti i giorni (zero ingredienti esotici, costosi o introvabili).
+- Piatti concreti, realistici e vari tra loro.
+
+Restituisci ESCLUSIVAMENTE un array JSON valido di 5 oggetti con questa struttura:
+[
+  {{
+    "titolo": "Nome del piatto",
+    "tempo": "15 min",
+    "ingredienti_chiave": "Ingrediente 1, ingrediente 2, ingrediente 3, ingrediente 4"
+  }}
+]
+"""
+    try:
+        proposte = chiama_gemini_json(prompt)
+        return jsonify(proposte)
+    except Exception as e:
+        return jsonify({"errore": f"Errore generazione idee: {str(e)}"}), 500
 
 @app.route("/api/frigo", methods=["POST"])
 def api_frigo():
