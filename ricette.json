@@ -1,5 +1,76 @@
 [
   {
+    "id": "pancake-allo-yogurt-greco-23",
+    "tipo": "mambo",
+    "titolo": "Pancake allo yogurt greco",
+    "categoria": "Dolci",
+    "tempo_totale": "20 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Yogurt greco (100 g)",
+      "Farina 00 (66 g)",
+      "Gocce di cioccolato fondente (50 g)",
+      "Zucchero (16 g)",
+      "Uova medio (1 uovo)",
+      "Latte intero (50 ml)",
+      "Lievito in polvere per dolci (5 g)",
+      "Estratto di vaniglia (2 ml)",
+      "Burro (q.b. per la padella)"
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione polveri",
+        "descrizione": "Inserisci le lame nel boccale del Mambo. Aggiungi la farina 00 (66 g), il lievito in polvere per dolci (5 g) e lo zucchero (16 g). Aziona a velocità 4 per 10 secondi per setacciare e miscelare le polveri. Trasferisci il composto in una ciotola e metti da parte.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "10 sec",
+        "velocita": "4",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Preparazione liquidi",
+        "descrizione": "Nel boccale pulito con le lame, inserisci lo yogurt greco (100 g), il latte intero (50 ml), l'uovo medio (1) e l'estratto di vaniglia (2 ml). Aziona a velocità 3 per 20 secondi per emulsionare il tutto.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "20 sec",
+        "velocita": "3",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Unione degli ingredienti",
+        "descrizione": "Aggiungi nel boccale il mix di farine e lievito precedentemente messo da parte. Aziona il Mambo a velocità 4 per 30 secondi fino ad ottenere un impasto liscio e senza grumi.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "30 sec",
+        "velocita": "4",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Aggiunta gocce di cioccolato",
+        "descrizione": "Aggiungi all'impasto le gocce di cioccolato fondente (50 g) e amalgamele con l'ausilio della spatola o azionando il Mambo a velocità 2 per 5 secondi.",
+        "accessorio": "Lame",
+        "misurino": "Senza",
+        "tempo": "5 sec",
+        "velocita": "2",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura dei pancake",
+        "descrizione": "Scalda una padella antiaderente a fuoco medio e ungetela con un velo di burro. Versa piccole quantità di impasto al centro e cuoci per 1-2 minuti per lato, girandoli quando compaiono le prime bollicine in superficie, fino a doratura.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "5 min",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ]
+  },
+  {
     "id": "merluzzo-in-crosta-di-grana-su-letto-di-spinaci-saltati-22",
     "tipo": "tradizionale",
     "titolo": "Merluzzo in crosta di Grana su letto di spinaci saltati",
