@@ -11,6 +11,7 @@
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #10b981;
+      --trad: #f97316;
       --ai: #6366f1;
       --tempo: #38bdf8;
       --vel: #f59e0b;
@@ -20,27 +21,34 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
 
-    .topbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; }
-    .logo { font-size: 1.6rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
-    .search { flex: 1; min-width: 180px; max-width: 340px; padding: 12px 16px; border-radius: 12px; border: 1px solid #333; background: var(--card); color: #fff; font-size: 1rem; }
-    .btn { padding: 12px 16px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #052e16; }
+    .topbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
+    .search { flex: 1; min-width: 170px; max-width: 320px; padding: 11px 15px; border-radius: 12px; border: 1px solid #333; background: var(--card); color: #fff; font-size: 1rem; }
+    .btn { padding: 11px 16px; border: none; border-radius: 12px; font-size: 0.98rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #052e16; }
     .btn-ai { background: var(--ai); color: #fff; }
     .btn-sec { background: #2d323b; color: #fff; }
 
-    .cats { display: flex; gap: 10px; overflow-x: auto; margin-bottom: 18px; padding-bottom: 4px; }
-    .cat { padding: 10px 18px; border-radius: 999px; background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer; border: 1px solid #2d323b; white-space: nowrap; }
+    /* SELETTORE MAMBO / TRADIZIONALE */
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .mode-btn { padding: 13px; border-radius: 14px; border: 2px solid #2b303a; background: var(--card); color: var(--muted); font-size: 1.05rem; font-weight: 800; cursor: pointer; text-align: center; }
+    .mode-btn.active-mambo { border-color: var(--accent); color: var(--accent); background: rgba(16,185,129,0.12); }
+    .mode-btn.active-trad { border-color: var(--trad); color: var(--trad); background: rgba(249,115,22,0.12); }
+
+    .cats { display: flex; gap: 10px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 4px; }
+    .cat { padding: 9px 16px; border-radius: 999px; background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer; border: 1px solid #2d323b; white-space: nowrap; }
     .cat.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border-radius: 16px; padding: 18px; border: 1px solid #2b303a; cursor: pointer; transition: transform 0.15s; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border-radius: 16px; padding: 16px; border: 1px solid #2b303a; cursor: pointer; transition: transform 0.15s; }
     .card:active { transform: scale(0.98); }
     .card-cat { font-size: 0.8rem; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-    .card h3 { font-size: 1.3rem; margin: 6px 0 10px; }
-    .card-meta { color: var(--muted); font-size: 0.95rem; }
+    .card.is-trad .card-cat { color: var(--trad); }
+    .card h3 { font-size: 1.25rem; margin: 6px 0 8px; }
+    .card-meta { color: var(--muted); font-size: 0.92rem; }
 
     .hidden { display: none !important; }
-    .ing-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 18px 0 24px; }
-    .ing-item { background: var(--card); padding: 14px 16px; border-radius: 12px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .ing-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 16px 0 22px; }
+    .ing-item { background: var(--card); padding: 14px 16px; border-radius: 12px; font-size: 1.08rem; cursor: pointer; display: flex; align-items: center; gap: 10px; }
     .ing-item.done { opacity: 0.45; text-decoration: line-through; }
 
     /* CRUSCOTTO */
@@ -48,15 +56,15 @@
     .cook-head { display: flex; justify-content: space-between; align-items: center; }
     .step-badge { background: #262b33; padding: 8px 14px; border-radius: 10px; font-weight: 700; color: var(--accent); }
     .cook-desc { background: var(--card); padding: 16px 20px; border-radius: 16px; border-left: 5px solid var(--accent); }
-    .cook-desc h2 { font-size: 1.4rem; margin-bottom: 6px; }
-    .cook-desc p { font-size: 1.15rem; line-height: 1.4; color: #e5e7eb; }
+    .cook-desc h2 { font-size: 1.35rem; margin-bottom: 6px; }
+    .cook-desc p { font-size: 1.15rem; line-height: 1.45; color: #e5e7eb; }
     .badges { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
     .pill { background: #2a303c; padding: 6px 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; }
 
-    .dials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .dials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .dial { background: var(--card); border-radius: 20px; padding: 16px 10px; text-align: center; border: 2px solid #2b303a; }
-    .dial-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
-    .dial-val { font-size: 2.1rem; font-weight: 900; margin-top: 6px; }
+    .dial-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+    .dial-val { font-size: 1.85rem; font-weight: 900; margin-top: 6px; word-break: break-word; }
     .d-tempo { border-color: var(--tempo); } .d-tempo .dial-val { color: var(--tempo); }
     .d-vel { border-color: var(--vel); } .d-vel .dial-val { color: var(--vel); }
     .d-temp { border-color: var(--temp); } .d-temp .dial-val { color: var(--temp); }
@@ -67,10 +75,11 @@
 
     /* MODALE AI */
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 99; }
-    .modal { background: var(--card); border: 1px solid #333; border-radius: 20px; padding: 24px; width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 14px; }
-    .modal h2 { font-size: 1.4rem; }
-    .modal textarea, .modal select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #3f4550; background: #111315; color: #fff; font-size: 1rem; }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .modal { background: var(--card); border: 1px solid #333; border-radius: 20px; padding: 22px; width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 12px; }
+    .modal h2 { font-size: 1.35rem; }
+    .modal textarea, .modal select { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid #3f4550; background: #111315; color: #fff; font-size: 1rem; }
+    .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
     .status { color: var(--tempo); font-size: 0.95rem; font-weight: 600; }
 
     @media (max-width: 700px) {
@@ -91,6 +100,12 @@
         <button class="btn" onclick="sorpresa()">🎲 Sorpresa</button>
       </div>
     </div>
+
+    <div class="mode-switch">
+      <div id="tab-mambo" class="mode-btn active-mambo" onclick="setModo('mambo')">🤖 Mambo Touch</div>
+      <div id="tab-trad" class="mode-btn" onclick="setModo('tradizionale')">🍳 Induzione / Forno / Airfryer</div>
+    </div>
+
     <div class="cats" id="cats"></div>
     <div class="grid" id="grid"></div>
   </div>
@@ -125,10 +140,10 @@
     </div>
 
     <div class="dials">
-      <div class="dial d-tempo"><div class="dial-label">Tempo</div><div class="dial-val" id="v-tempo">--</div></div>
-      <div class="dial d-vel"><div class="dial-label">Velocità</div><div class="dial-val" id="v-vel">--</div></div>
-      <div class="dial d-temp"><div class="dial-label">Temperatura</div><div class="dial-val" id="v-temp">--</div></div>
-      <div class="dial d-pc"><div class="dial-label">Potenza (PC)</div><div class="dial-val" id="v-pc">--</div></div>
+      <div class="dial d-tempo"><div class="dial-label" id="lbl-1">Tempo</div><div class="dial-val" id="v-tempo">--</div></div>
+      <div class="dial d-vel"><div class="dial-label" id="lbl-2">Velocità</div><div class="dial-val" id="v-vel">--</div></div>
+      <div class="dial d-temp"><div class="dial-label" id="lbl-3">Temperatura</div><div class="dial-val" id="v-temp">--</div></div>
+      <div class="dial d-pc"><div class="dial-label" id="lbl-4">Potenza (PC)</div><div class="dial-val" id="v-pc">--</div></div>
     </div>
 
     <div class="nav-btns">
@@ -140,17 +155,28 @@
   <!-- MODALE CREA / IMPORTA AI -->
   <div id="modal-ai" class="modal-bg hidden">
     <div class="modal">
-      <h2>✨ Crea o Importa per Mambo Touch</h2>
-      <p style="color:var(--muted); font-size:0.95rem;">Scrivi il nome di un piatto, gli ingredienti che hai in frigo oppure incolla un link (es. GialloZafferano o Bimby).</p>
-      <textarea id="ai-input" rows="3" placeholder="Es: Pasta alla norma... oppure https://ricette.giallozafferano.it/..."></textarea>
-      <div style="display:flex; align-items:center; gap:12px;">
-        <label for="ai-porzioni" style="color:var(--muted); white-space:nowrap;">Porzioni:</label>
-        <select id="ai-porzioni">
-          <option value="1">1 persona</option>
-          <option value="2" selected>2 persone</option>
-          <option value="4">4 persone</option>
-          <option value="6">6 persone</option>
-        </select>
+      <h2>✨ Crea o Importa Ricetta AI</h2>
+      <p style="color:var(--muted); font-size:0.92rem;">Scrivi un piatto, gli ingredienti che hai in frigo oppure incolla un link.</p>
+      <textarea id="ai-input" rows="3" placeholder="Es: Pollo e patate croccanti... oppure https://ricette.giallozafferano.it/..."></textarea>
+      <div class="modal-row">
+        <div>
+          <label for="ai-metodo" style="color:var(--muted); font-size:0.85rem;">Dove cucini?</label>
+          <select id="ai-metodo">
+            <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
+            <option value="Piano a Induzione">🔥 Piano a Induzione</option>
+            <option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
+            <option value="Forno">♨️ Forno</option>
+          </select>
+        </div>
+        <div>
+          <label for="ai-porzioni" style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <select id="ai-porzioni">
+            <option value="1">1 persona</option>
+            <option value="2" selected>2 persone</option>
+            <option value="4">4 persone</option>
+            <option value="6">6 persone</option>
+          </select>
+        </div>
       </div>
       <div id="ai-status" class="status"></div>
       <div class="modal-actions">
@@ -162,6 +188,7 @@
 
 <script>
   let ricette = [];
+  let modoAttivo = "mambo";
   let categoriaAttiva = "Tutte";
   let ricettaCorrente = null;
   let stepIndex = 0;
@@ -176,8 +203,22 @@
     }
   }
 
+  function getTipo(r) {
+    return r.tipo === "tradizionale" ? "tradizionale" : "mambo";
+  }
+
+  function setModo(m) {
+    modoAttivo = m;
+    categoriaAttiva = "Tutte";
+    document.getElementById("tab-mambo").className = "mode-btn " + (m === "mambo" ? "active-mambo" : "");
+    document.getElementById("tab-trad").className = "mode-btn " + (m === "tradizionale" ? "active-trad" : "");
+    renderCategorie();
+    renderGriglia();
+  }
+
   function renderCategorie() {
-    const cats = ["Tutte", ...new Set(ricette.map(r => r.categoria))];
+    const delModo = ricette.filter(r => getTipo(r) === modoAttivo);
+    const cats = ["Tutte", ...new Set(delModo.map(r => r.categoria))];
     document.getElementById("cats").innerHTML = cats.map(c =>
       `<div class="cat ${c === categoriaAttiva ? 'active' : ''}" onclick="setCat('${c}')">${c}</div>`
     ).join("");
@@ -192,11 +233,16 @@
   function renderGriglia() {
     const q = document.getElementById("search").value.toLowerCase();
     const filtrate = ricette.filter(r =>
+      getTipo(r) === modoAttivo &&
       (categoriaAttiva === "Tutte" || r.categoria === categoriaAttiva) &&
       (r.titolo.toLowerCase().includes(q) || r.ingredienti.join(" ").toLowerCase().includes(q))
     );
+    if (!filtrate.length) {
+      document.getElementById("grid").innerHTML = `<p style="color:var(--muted); padding:20px;">Nessuna ricetta in questa sezione. Usa "✨ Crea / Link AI" per aggiungerla!</p>`;
+      return;
+    }
     document.getElementById("grid").innerHTML = filtrate.map(r => `
-      <div class="card" onclick="apriRicetta('${r.id}')">
+      <div class="card ${getTipo(r) === 'tradizionale' ? 'is-trad' : ''}" onclick="apriRicetta('${r.id}')">
         <div class="card-cat">${r.categoria}</div>
         <h3>${r.titolo}</h3>
         <div class="card-meta">⏱ ${r.tempo_totale} &nbsp;•&nbsp; 👤 ${r.porzioni} porzioni</div>
@@ -207,8 +253,9 @@
   document.getElementById("search").addEventListener("input", renderGriglia);
 
   function sorpresa() {
-    if (!ricette.length) return;
-    const rand = ricette[Math.floor(Math.random() * ricette.length)];
+    const delModo = ricette.filter(r => getTipo(r) === modoAttivo);
+    if (!delModo.length) return;
+    const rand = delModo[Math.floor(Math.random() * delModo.length)];
     apriRicetta(rand.id);
   }
 
@@ -244,12 +291,29 @@
   function renderStep() {
     const s = ricettaCorrente.step[stepIndex];
     const tot = ricettaCorrente.step.length;
+    const isTrad = getTipo(ricettaCorrente) === "tradizionale";
+
     document.getElementById("cook-titolo").textContent = ricettaCorrente.titolo;
     document.getElementById("step-counter").textContent = `Step ${stepIndex + 1} di ${tot}`;
     document.getElementById("step-titolo").textContent = s.titolo;
     document.getElementById("step-desc").textContent = s.descrizione;
-    document.getElementById("badge-acc").textContent = `🔧 Accessorio: ${s.accessorio}`;
-    document.getElementById("badge-mis").textContent = `🥣 Misurino: ${s.misurino}`;
+
+    if (isTrad) {
+      document.getElementById("badge-acc").textContent = `🍳 Utensile: ${s.accessorio}`;
+      document.getElementById("badge-mis").textContent = `📝 Dettaglio: ${s.misurino}`;
+      document.getElementById("lbl-1").textContent = "Tempo";
+      document.getElementById("lbl-2").textContent = "Strumento";
+      document.getElementById("lbl-3").textContent = "Temp / Fuoco";
+      document.getElementById("lbl-4").textContent = "Modalità";
+    } else {
+      document.getElementById("badge-acc").textContent = `🔧 Accessorio: ${s.accessorio}`;
+      document.getElementById("badge-mis").textContent = `🥣 Misurino: ${s.misurino}`;
+      document.getElementById("lbl-1").textContent = "Tempo";
+      document.getElementById("lbl-2").textContent = "Velocità";
+      document.getElementById("lbl-3").textContent = "Temperatura";
+      document.getElementById("lbl-4").textContent = "Potenza (PC)";
+    }
+
     document.getElementById("v-tempo").textContent = s.tempo;
     document.getElementById("v-vel").textContent = s.velocita;
     document.getElementById("v-temp").textContent = s.temperatura;
@@ -270,6 +334,7 @@
 
   function apriModaleAI() {
     document.getElementById("ai-status").textContent = "";
+    document.getElementById("ai-metodo").value = modoAttivo === "mambo" ? "mambo" : "Piano a Induzione";
     document.getElementById("modal-ai").classList.remove("hidden");
   }
 
@@ -280,6 +345,7 @@
   async function generaRicettaAI() {
     const richiesta = document.getElementById("ai-input").value.trim();
     const porzioni = document.getElementById("ai-porzioni").value;
+    const metodo = document.getElementById("ai-metodo").value;
     const status = document.getElementById("ai-status");
     const btn = document.getElementById("btn-gen");
 
@@ -289,21 +355,20 @@
     }
 
     btn.disabled = true;
-    status.textContent = "⏳ Sto creando la ricetta per il Mambo Touch...";
+    status.textContent = "⏳ Sto creando la ricetta con le dosi in ogni passaggio...";
 
     try {
       const res = await fetch("/api/genera", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ richiesta, porzioni })
+        body: JSON.stringify({ richiesta, porzioni, metodo })
       });
       const data = await res.json();
       if (!res.ok) {
         status.textContent = "❌ " + (data.errore || "Errore sconosciuto");
       } else {
         ricette.unshift(data);
-        renderCategorie();
-        renderGriglia();
+        setModo(getTipo(data));
         document.getElementById("ai-input").value = "";
         chiudiModaleAI();
         apriRicetta(data.id);
