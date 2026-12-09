@@ -1,5 +1,65 @@
 [
   {
+    "id": "pasta-alla-checca-con-mozzarella-28",
+    "tipo": "tradizionale",
+    "titolo": "Pasta alla Checca con Mozzarella",
+    "categoria": "Veloci",
+    "tempo_totale": "18 min",
+    "porzioni": 1,
+    "ingredienti": [
+      "Penne o altra pasta (80 g)",
+      "Pomodori ciliegino (100 g)",
+      "Mozzarella di bufala (80 g)",
+      "Olio extravergine d'oliva (15 g)",
+      "Basilico fresco (5 foglie)",
+      "Sale fino (5 g)",
+      "Acqua per la pasta (1000 ml)"
+    ],
+    "step": [
+      {
+        "titolo": "Bollitura dell'acqua",
+        "descrizione": "Riempi la pentola con l'acqua per la pasta (1000 ml) e porta a bollore ad alta potenza sul piano a induzione.",
+        "accessorio": "Pentola",
+        "misurino": "Con coperchio",
+        "tempo": "8 min",
+        "velocita": "Induzione",
+        "temperatura": "Boost",
+        "pc": "Porta a bollore"
+      },
+      {
+        "titolo": "Preparazione del condimento a freddo",
+        "descrizione": "Taglia i pomodori ciliegino (100 g) a cubetti e la mozzarella di bufala (80 g) a pezzetti, poi raccoglili in una terrina insieme all'olio extravergine d'oliva (15 g), il sale fino (5 g) e le foglie di basilico fresco (5 foglie) spezzettate a mano.",
+        "accessorio": "Ciotola",
+        "misurino": "--",
+        "tempo": "5 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Cottura della pasta",
+        "descrizione": "Butta le penne o altra pasta (80 g) nell'acqua bollente salata e cuoci per il tempo indicato sulla confezione.",
+        "accessorio": "Pentola",
+        "misurino": "Senza coperchio",
+        "tempo": "10 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 7",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Mantecatura finale",
+        "descrizione": "Scola la pasta tenendo da parte un cucchiaio di acqua di cottura, uniscila direttamente nella ciotola con il condimento a freddo di pomodori e mozzarella, mescola energicamente e servi subito.",
+        "accessorio": "Ciotola",
+        "misurino": "--",
+        "tempo": "1 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Manteca"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/18-1803/Pasta-alla-checca_360x300.jpg"
+  },
+  {
     "id": "fette-biscottate-con-crema-di-nocciole-27",
     "tipo": "tradizionale",
     "titolo": "Fette biscottate con crema di nocciole",
