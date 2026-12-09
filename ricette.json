@@ -1,5 +1,67 @@
 [
   {
+    "id": "parmigiana-di-melanzane-41",
+    "tipo": "mambo",
+    "titolo": "Parmigiana di melanzane",
+    "categoria": "Secondi",
+    "tempo_totale": "50 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Melanzane (400 g)",
+      "Passata di pomodoro (250 g)",
+      "Cipolla (1/2)",
+      "Olio EVO (30 g)",
+      "Basilico fresco (5 foglie)",
+      "Mozzarella (150 g)",
+      "Parmigiano reggiano grattugiato (40 g)",
+      "Sale fino (q.b.)",
+      "Acqua (500 ml)"
+    ],
+    "step": [
+      {
+        "titolo": "Preparare il sugo",
+        "descrizione": "Aggiungi la cipolla (1/2) e l'olio EVO (30 g) nella caraffa. Posiziona le Lame, chiudi il coperchio con il misurino Appoggiato e trita per 5 sec a velocità 6. Successivamente, rimuovi il misurino e soffriggi per 3 min a 120°C, velocità 1, pc 7.",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "3 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Cuocere il pomodoro",
+        "descrizione": "Aggiungi la passata di pomodoro (250 g), il sale fino (q.b.) e le foglie di basilico fresco (3 foglie) nella caraffa. Posiziona il coperchio con il misurino Appoggiato e cuoci per 12 min a 100°C, velocità 2, pc 5.",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "12 min",
+        "velocita": "2",
+        "temperatura": "100°C",
+        "pc": "5"
+      },
+      {
+        "titolo": "Cuocere le melanzane a vapore",
+        "descrizione": "Rimuovi il sugo dalla caraffa e tienilo da parte. Versa l'acqua (500 ml) nella caraffa pulita. Taglia le melanzane (400 g) a fette di circa 1 cm e disponile all'interno della Vaporiera a 2 livelli. Posiziona la Vaporiera sul coperchio della caraffa senza misurino e cuoci per 20 min a 120°C, velocità 0, pc 10.",
+        "accessorio": "Vaporiera",
+        "misurino": "--",
+        "tempo": "20 min",
+        "velocita": "0",
+        "temperatura": "120°C",
+        "pc": "10"
+      },
+      {
+        "titolo": "Comporre e gratinare",
+        "descrizione": "Prendi una pirofila adatta per 2 porzioni e crea gli strati alternando le melanzane cotte a vapore, il sugo di pomodoro preparato, la mozzarella (150 g) tagliata a cubetti, il parmigiano reggiano grattugiato (40 g) e qualche foglia di basilico fresco (2 foglie). Ripeti fino a esaurimento degli ingredienti. Cuoci in forno statico preriscaldato a 200°C per 15 minuti fino a doratura.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "15 min",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/234-23446/Parmigiana-di-melanzane_360x300.jpg"
+  },
+  {
     "id": "spaghetti-alle-vongole-40",
     "tipo": "tradizionale",
     "titolo": "Spaghetti alle vongole",
