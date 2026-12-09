@@ -1,5 +1,67 @@
 [
   {
+    "id": "pasta-e-zuppa-di-lenticchie-con-dado-vegetale-38",
+    "tipo": "mambo",
+    "titolo": "Pasta e zuppa di lenticchie con dado vegetale",
+    "categoria": "Primi",
+    "tempo_totale": "35 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Lenticchie secche (120 g)",
+      "Pasta corta (120 g)",
+      "Olio extravergine d'oliva (20 g)",
+      "Cipolla (1/2)",
+      "Carota (1)",
+      "Sedano (1 costa)",
+      "Dado vegetale (1 cucchiaino)",
+      "Acqua calda (600 ml)",
+      "Sale fino (q.b.)"
+    ],
+    "step": [
+      {
+        "titolo": "Tritare le verdure",
+        "descrizione": "Metti nel boccale la cipolla (1/2), la carota (1) e il sedano (1 costa). Tritare per 10 secondi a velocità 6 con le lame.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "10 sec",
+        "velocita": "6",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Soffritto",
+        "descrizione": "Riunisci sul fondo con la spatola, aggiungi l'olio extravergine d'oliva (20 g) e avvia il soffritto senza misurino.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "3 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Cottura lenticchie",
+        "descrizione": "Aggiungi le lenticchie secche (120 g), il dado vegetale (1 cucchiaino) e l'acqua calda (600 ml). Cuoci con il misurino appoggiato.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "20 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "8"
+      },
+      {
+        "titolo": "Cottura della pasta",
+        "descrizione": "Aggiungi la pasta corta (120 g) e un pizzico di sale fino (q.b.) se necessario. Cuoci per il tempo indicato sulla confezione della pasta.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "10 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "8"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/240-24038/Zuppa-di-lenticchie_360x300.jpg"
+  },
+  {
     "id": "zuppa-di-lenticchie-37",
     "tipo": "mambo",
     "titolo": "Zuppa di lenticchie",
