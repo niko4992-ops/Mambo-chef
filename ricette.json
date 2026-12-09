@@ -1,5 +1,75 @@
 [
   {
+    "id": "panini-cinesi-al-vapore-36",
+    "tipo": "mambo",
+    "titolo": "Panini cinesi al vapore",
+    "categoria": "Impasti",
+    "tempo_totale": "1 ora e 30 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Farina tipo 0 (150 g)",
+      "Acqua tiepida (80 ml)",
+      "Zucchero (10 g)",
+      "Lievito di birra secco (3 g)",
+      "Olio di semi (5 ml)",
+      "Sale (1 g)",
+      "Acqua per la caraffa (500 ml)"
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione dell'impasto",
+        "descrizione": "Versa nella caraffa l'acqua tiepida (80 ml), lo zucchero (10 g) e il lievito di birra secco (3 g), quindi aziona il robot.",
+        "accessorio": "MamboMix",
+        "misurino": "Chiuso",
+        "tempo": "2 min",
+        "velocita": "2",
+        "temperatura": "37°C",
+        "pc": "3"
+      },
+      {
+        "titolo": "Aggiunta delle polveri",
+        "descrizione": "Aggiungi la farina tipo 0 (150 g), l'olio di semi (5 ml) e il sale (1 g). Avvia l'impasto.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "3 min",
+        "velocita": "3",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Lievitazione iniziale",
+        "descrizione": "Togli l'impasto dalla caraffa, forma una palla liscia e lasciala lievitare in una ciotola coperta per circa 1 ora o fino al raddoppio del volume.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "1 ora",
+        "velocita": "0",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Formatura dei panini",
+        "descrizione": "Riprendi l'impasto lievitato, dividilo in 4 parti uguali e forma delle palline lisce. Posizionale sulla vaporiera rivestita con carta forno forata.",
+        "accessorio": "Vaporiera",
+        "misurino": "--",
+        "tempo": "0 min",
+        "velocita": "0",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura al vapore",
+        "descrizione": "Versa l'acqua per la caraffa (500 ml) pulita nella caraffa, posiziona la vaporiera sopra e cuoci.",
+        "accessorio": "Vaporiera",
+        "misurino": "Chiuso",
+        "tempo": "20 min",
+        "velocita": "0",
+        "temperatura": "120°C",
+        "pc": "10"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/232-23218/Panini-cinesi-al-vapore-mantou_360x300.jpg"
+  },
+  {
     "id": "pesce-spada-con-verdure-al-vapore-35",
     "tipo": "mambo",
     "titolo": "Pesce spada con verdure al vapore",
