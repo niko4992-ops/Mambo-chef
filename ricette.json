@@ -1,5 +1,76 @@
 [
   {
+    "id": "pasta-funghi-pancetta-e-philadelphia-34",
+    "tipo": "tradizionale",
+    "titolo": "Pasta funghi pancetta e philadelphia",
+    "categoria": "Primi",
+    "tempo_totale": "20 min",
+    "porzioni": 1,
+    "ingredienti": [
+      "Pasta (80 g)",
+      "Funghi champignon (70 g)",
+      "Pancetta affumicata (40 g)",
+      "Philadelphia (40 g)",
+      "Olio extravergine d'oliva (10 g)",
+      "Aglio (1 spicchio)",
+      "Sale fino (q.b.)",
+      "Acqua bollente per pasta (1 l)"
+    ],
+    "step": [
+      {
+        "titolo": "Bollitura acqua",
+        "descrizione": "Riempi una pentola con l'acqua (1 l), porta a bollore e salala con il sale fino (5 g).",
+        "accessorio": "Pentola",
+        "misurino": "Con coperchio",
+        "tempo": "8 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 9",
+        "pc": "Porta a bollore"
+      },
+      {
+        "titolo": "Cottura pasta",
+        "descrizione": "Versa la pasta (80 g) nell'acqua bollente e cuocila per il tempo indicato sulla confezione.",
+        "accessorio": "Pentola",
+        "misurino": "Senza coperchio",
+        "tempo": "10 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 7",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Rosolatura pancetta e funghi",
+        "descrizione": "In una padella scalda l'olio extravergine d'oliva (10 g) con l'aglio (1 spicchio), poi unisci la pancetta affumicata (40 g) e i funghi champignon (70 g) puliti e tagliati.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "6 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 6",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Crema di philadelphia",
+        "descrizione": "Aggiungi nella padella con i funghi e la pancetta la Philadelphia (40 g) e un mestolo di acqua di cottura della pasta per scioglierla.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "3 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 4",
+        "pc": "Cremoso"
+      },
+      {
+        "titolo": "Mantecatura finale",
+        "descrizione": "Scola la pasta e saltala direttamente nella padella con il condimento.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "2 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 5",
+        "pc": "Salta"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/224-22489/Trofie-salsiccia-e-funghi_360x300.jpg"
+  },
+  {
     "id": "pasta-con-i-funghi-33",
     "tipo": "tradizionale",
     "titolo": "Pasta con i Funghi",
