@@ -1,5 +1,64 @@
 [
   {
+    "id": "frittata-prosciutto-e-fontal-32",
+    "tipo": "tradizionale",
+    "titolo": "Frittata prosciutto e fontal",
+    "categoria": "Secondi",
+    "tempo_totale": "15 min",
+    "porzioni": 1,
+    "ingredienti": [
+      "Uova 2",
+      "Prosciutto cotto 40 g",
+      "Fontal 40 g",
+      "Olio extravergine d'oliva 10 g",
+      "Sale fino q.b.",
+      "Pepe nero q.b."
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione della miscela",
+        "descrizione": "In una ciotola rompi le uova (2 pz), aggiungi il sale fino (1 g) e il pepe nero (1 g), poi sbatti bene con una frusta a mano.",
+        "accessorio": "Ciotola",
+        "misurino": "--",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Sbatti"
+      },
+      {
+        "titolo": "Taglio degli ingredienti",
+        "descrizione": "Taglia a cubetti il prosciutto cotto (40 g) e il formaggio fontal (40 g).",
+        "accessorio": "Tagliere",
+        "misurino": "--",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura della frittata",
+        "descrizione": "Scalda l'olio extravergine d'oliva (10 g) nella padella, versa le uova sbattute e unisci il prosciutto cotto (40 g) e il fontal (40 g).",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Con coperchio",
+        "tempo": "6 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 5",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Girare la frittata",
+        "descrizione": "Gira la frittata aiutandoti con un piatto e cuoci dall'altro lato.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "3 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 5",
+        "pc": "Gira a metà"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/2-250/Rotolo-di-frittata-con-prosciutto-e-scamorza_360x300.jpg"
+  },
+  {
     "id": "tortino-al-cioccolato-dal-cuore-tenero-31",
     "tipo": "mambo",
     "titolo": "Tortino al Cioccolato dal Cuore Tenero",
