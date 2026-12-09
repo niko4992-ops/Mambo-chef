@@ -1,5 +1,88 @@
 [
   {
+    "id": "risotto-funghi-e-pancetta-29",
+    "tipo": "mambo",
+    "titolo": "Risotto funghi e pancetta",
+    "categoria": "Primi",
+    "tempo_totale": "30 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Riso Carnaroli (160 g)",
+      "Funghi champignon (150 g)",
+      "Pancetta affumicata a cubetti (80 g)",
+      "Cipolla (1/2)",
+      "Olio extravergine d'oliva (30 g)",
+      "Vino bianco (50 ml)",
+      "Brodo vegetale (500 ml)",
+      "Burro (20 g)",
+      "Parmigiano reggiano grattugiato (30 g)",
+      "Sale fino (q.b.)"
+    ],
+    "step": [
+      {
+        "titolo": "Tritare la cipolla",
+        "descrizione": "Inserisci nella caraffa la cipolla (1/2). Chiudi e trita per 5 secondi a velocità 6 con le Lame.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "5 sec",
+        "velocita": "6",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Soffritto con pancetta e funghi",
+        "descrizione": "Sostituisci le lame con il MamboMix. Aggiungi l'olio extravergine d'oliva (30 g) e la pancetta affumicata a cubetti (80 g). Avvia il soffritto.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "3 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "8"
+      },
+      {
+        "titolo": "Aggiungere i funghi",
+        "descrizione": "Aggiungi i funghi champignon (150 g) puliti e tagliati a fettine. Cuoci per insaporire.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "3 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Tostare il riso e sfumare",
+        "descrizione": "Aggiungi il Riso Carnaroli (160 g) e tosta per 2 minuti. Successivamente versa il vino bianco (50 ml) senza misurino per farlo sfumare.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "4 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "9"
+      },
+      {
+        "titolo": "Cottura del risotto",
+        "descrizione": "Versa il brodo vegetale caldo (500 ml) e regola di sale fino (q.b.). Cuoci il riso per il tempo indicato sulla confezione.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "15 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Mantecatura",
+        "descrizione": "A fine cottura, aggiungi il burro (20 g) e il parmigiano reggiano grattugiato (30 g). Manteca senza calore per amalgamare perfettamente.",
+        "accessorio": "MamboMix",
+        "misurino": "Chiuso",
+        "tempo": "1 min",
+        "velocita": "2",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/170-17085/Risotto-ai-funghi_360x300.jpg"
+  },
+  {
     "id": "pasta-alla-checca-con-mozzarella-28",
     "tipo": "tradizionale",
     "titolo": "Pasta alla Checca con Mozzarella",
