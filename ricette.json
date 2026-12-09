@@ -1,5 +1,54 @@
 [
   {
+    "id": "panini-dolci-cinesi-al-vapore-39",
+    "tipo": "mambo",
+    "titolo": "Panini dolci cinesi al vapore",
+    "categoria": "Dolci",
+    "tempo_totale": "2 ore",
+    "porzioni": 2,
+    "ingredienti": [
+      "Farina 00 (200 g)",
+      "Latte tiepido (100 ml)",
+      "Zucchero (30 g)",
+      "Lievito di birra secco (3 g)",
+      "Olio di semi (10 ml)",
+      "Acqua per la caraffa (500 ml)"
+    ],
+    "step": [
+      {
+        "titolo": "Impasto",
+        "descrizione": "Nel baccello inserisci il latte tiepido (100 ml), lo zucchero (30 g) e il lievito di birra secco (3 g). Mescola. Aggiungi la farina 00 (200 g) e l'olio di semi (10 ml). Impasta.",
+        "accessorio": "MamboMix",
+        "misurino": "Chiuso",
+        "tempo": "3 min",
+        "velocita": "3",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Lievitazione",
+        "descrizione": "Togli l'impasto dalla caraffa, forma una palla, metti in una ciotola coperta e fai lievitare fino al raddoppio (circa 1 ora e mezza). Dividi l'impasto lievitato in 4 palline uguali.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "90 min",
+        "velocita": "0",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura al vapore",
+        "descrizione": "Versa l'acqua per la caraffa (500 ml) nella caraffa e posiziona la vaporiera. Disponi i panini sulla vaporiera rivestita di carta forno. Cuoci.",
+        "accessorio": "Vaporiera",
+        "misurino": "Chiuso",
+        "tempo": "20 min",
+        "velocita": "0",
+        "temperatura": "120°C",
+        "pc": "10"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/232-23218/Panini-cinesi-al-vapore-mantou_360x300.jpg"
+  },
+  {
     "id": "pasta-e-zuppa-di-lenticchie-con-dado-vegetale-38",
     "tipo": "mambo",
     "titolo": "Pasta e zuppa di lenticchie con dado vegetale",
