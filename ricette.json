@@ -1,5 +1,86 @@
 [
   {
+    "id": "spaghetti-alle-vongole-40",
+    "tipo": "tradizionale",
+    "titolo": "Spaghetti alle vongole",
+    "categoria": "Primi",
+    "tempo_totale": "25 min",
+    "porzioni": 1,
+    "ingredienti": [
+      "Spaghetti (80 g)",
+      "Vongole veraci (300 g)",
+      "Olio extravergine d'oliva (20 g)",
+      "Spicchio d'aglio (1 pz)",
+      "Vino bianco secco (30 ml)",
+      "Peperoncino fresco (1 pz)",
+      "Prezzemolo fresco (5 g)",
+      "Sale grosso (10 g)"
+    ],
+    "step": [
+      {
+        "titolo": "Spurgare le vongole",
+        "descrizione": "Metti le vongole veraci (300 g) in una ciotola con acqua fredda e sale grosso per almeno 30 minuti per eliminare la sabbia, poi sciacquale.",
+        "accessorio": "Ciotola",
+        "misurino": "Con acqua",
+        "tempo": "30 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Riposo"
+      },
+      {
+        "titolo": "Bollitura acqua",
+        "descrizione": "Riempi la pentola con l'acqua (1,5 l) e porta a ebollizione, poi aggiungi il sale grosso (10 g).",
+        "accessorio": "Pentola",
+        "misurino": "Con coperchio",
+        "tempo": "10 min",
+        "velocita": "Induzione",
+        "temperatura": "Boost",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura della pasta",
+        "descrizione": "Tuffa gli spaghetti (80 g) nell'acqua bollente e cuocili per il tempo indicato sulla confezione.",
+        "accessorio": "Pentola",
+        "misurino": "Senza coperchio",
+        "tempo": "9 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 7",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Soffritto",
+        "descrizione": "Nella padella scalda l'olio extravergine d'oliva (20 g) con lo spicchio d'aglio (1 pz) e il peperoncino fresco (1 pz).",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "2 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 5",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Apertura vongole",
+        "descrizione": "Aggiungi le vongole veraci (300 g) sciacquate, sfuma con il vino bianco secco (30 ml) e copri con coperchio fino a quando si saranno aperte.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Con coperchio",
+        "tempo": "5 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 8",
+        "pc": "Attendi apertura"
+      },
+      {
+        "titolo": "Mantecatura finale",
+        "descrizione": "Scola gli spaghetti (80 g) al dente direttamente nella padella con le vongole, unisci il prezzemolo fresco (5 g) tritato e salta il tutto.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "2 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 8",
+        "pc": "Salta"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/242-24236/Spaghetti-alle-vongole_360x300.jpg"
+  },
+  {
     "id": "panini-dolci-cinesi-al-vapore-39",
     "tipo": "mambo",
     "titolo": "Panini dolci cinesi al vapore",
