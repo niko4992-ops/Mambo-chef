@@ -1,5 +1,57 @@
 [
   {
+    "id": "zuppa-di-lenticchie-37",
+    "tipo": "mambo",
+    "titolo": "Zuppa di lenticchie",
+    "categoria": "Primi",
+    "tempo_totale": "40 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "150 g di lenticchie secche",
+      "1 carota (50 g)",
+      "1 costa di sedano (40 g)",
+      "1 cipolla piccola (50 g)",
+      "30 g di olio extravergine d'oliva",
+      "400 ml di acqua o brodo vegetale",
+      "150 g di passata di pomodoro",
+      "Sale q.b.",
+      "Pepe q.b."
+    ],
+    "step": [
+      {
+        "titolo": "Tritare le verdure",
+        "descrizione": "Inserisci nella caraffa la carota (50 g), il sedano (40 g) e la cipolla (50 g). Chiudi e trita.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "10 sec",
+        "velocita": "6",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Soffritto",
+        "descrizione": "Riunisci sul fondo con la spatola, rimuovi le lame e inserisci il MamboMix. Aggiungi l'olio extravergine d'oliva (30 g) e avvia il soffritto.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "5 min",
+        "velocita": "1",
+        "temperatura": "120°C",
+        "pc": "7"
+      },
+      {
+        "titolo": "Aggiungere gli ingredienti",
+        "descrizione": "Aggiungi le lenticchie secche (150 g), la passata di pomodoro (150 g), l'acqua o brodo vegetale (400 ml), un pizzico di sale q.b. e pepe q.b. Mescola bene.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "30 min",
+        "velocita": "1",
+        "temperatura": "100°C",
+        "pc": "5"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/240-24038/Zuppa-di-lenticchie_360x300.jpg"
+  },
+  {
     "id": "panini-cinesi-al-vapore-36",
     "tipo": "mambo",
     "titolo": "Panini cinesi al vapore",
