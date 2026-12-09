@@ -1,5 +1,66 @@
 [
   {
+    "id": "pasta-con-i-funghi-33",
+    "tipo": "tradizionale",
+    "titolo": "Pasta con i Funghi",
+    "categoria": "Primi",
+    "tempo_totale": "20 min",
+    "porzioni": 1,
+    "ingredienti": [
+      "Pasta (80 g)",
+      "Funghi champignon o porcini (100 g)",
+      "Olio extravergine d'oliva (15 g)",
+      "Aglio (1 spicchio)",
+      "Prezzemolo fresco (5 g)",
+      "Sale fino (q.b.)",
+      "Pepe nero (q.b.)",
+      "Acqua bollente (1000 ml)"
+    ],
+    "step": [
+      {
+        "titolo": "Bollitura dell'acqua",
+        "descrizione": "Riempi la pentola con l'acqua bollente (1000 ml), porta a bollore e aggiungi il sale fino (8 g).",
+        "accessorio": "Pentola",
+        "misurino": "Con coperchio",
+        "tempo": "8 min",
+        "velocita": "Induzione",
+        "temperatura": "Boost",
+        "pc": "Coperto"
+      },
+      {
+        "titolo": "Preparazione dei funghi",
+        "descrizione": "Scalda l'olio extravergine d'oliva (15 g) e l'aglio (1 spicchio) nella padella, poi unisci i funghi champignon o porcini (100 g) puliti e tagliati a fettine.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "5 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 6",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Cottura della pasta",
+        "descrizione": "Togli l'aglio e versa la pasta (80 g) nell'acqua bollente salata, cuocendo per il tempo indicato sulla confezione.",
+        "accessorio": "Pentola",
+        "misurino": "Senza coperchio",
+        "tempo": "10 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 8",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Mantecatura finale",
+        "descrizione": "Scola la pasta (80 g) al dente direttamente nella padella con i funghi, unisci un mestolo di acqua di cottura e salta unendo il prezzemolo fresco (5 g) e il pepe nero (q.b.).",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "2 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 7",
+        "pc": "Salta"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/224-22489/Trofie-salsiccia-e-funghi_360x300.jpg"
+  },
+  {
     "id": "frittata-prosciutto-e-fontal-32",
     "tipo": "tradizionale",
     "titolo": "Frittata prosciutto e fontal",
