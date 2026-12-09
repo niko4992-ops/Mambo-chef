@@ -1,5 +1,86 @@
 [
   {
+    "id": "tortino-al-cioccolato-dal-cuore-tenero-31",
+    "tipo": "mambo",
+    "titolo": "Tortino al Cioccolato dal Cuore Tenero",
+    "categoria": "Dolci",
+    "tempo_totale": "25 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Cioccolato fondente 100 g",
+      "Burro 80 g",
+      "Uova 2",
+      "Zucchero 60 g",
+      "Farina 00 30 g",
+      "Cacao amaro q.b. per stampini",
+      "Burro q.b. per stampini",
+      "Acqua 500 ml per vaporiera"
+    ],
+    "step": [
+      {
+        "titolo": "Tritare il cioccolato",
+        "descrizione": "Posiziona le lame nella caraffa. Aggiungi il cioccolato fondente (100 g) e trita per 15 secondi a velocità 7.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "15 sec",
+        "velocita": "7",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Sciogliere cioccolato e burro",
+        "descrizione": "Aggiungi il burro (80 g) e fai sciogliere per 3 minuti a velocità 2, impostando 50°C e potenza calorifica 4.",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "3 min",
+        "velocita": "2",
+        "temperatura": "50°C",
+        "pc": "4"
+      },
+      {
+        "titolo": "Aggiungere uova e zucchero",
+        "descrizione": "Inserisci le uova (2) e lo zucchero (60 g) nel composto sciolto e mescola per 1 minuto a velocità 4.",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "1 min",
+        "velocita": "4",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Unire la farina",
+        "descrizione": "Aggiungi la farina 00 (30 g) e amalgama per 30 secondi a velocità 3.",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "30 sec",
+        "velocita": "3",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Preparazione stampini",
+        "descrizione": "Imburra e cospargi di cacao amaro (q.b.) due stampini monoporzione in alluminio e versa l'impasto ottenuto al loro interno.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "--",
+        "velocita": "0",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura a vapore",
+        "descrizione": "Versa l'acqua (500 ml) nella caraffa pulita, posiziona la vaporiera con dentro i due stampini coperti con carta alluminio, e cuoci per 12 minuti a velocità 0, 120°C e potenza calorifica 10.",
+        "accessorio": "Vaporiera",
+        "misurino": "Chiuso",
+        "tempo": "12 min",
+        "velocita": "0",
+        "temperatura": "120°C",
+        "pc": "10"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/235-23566/Tortino-di-cioccolato-con-cuore-fondente_360x300.jpg"
+  },
+  {
     "id": "pasta-alla-carbonara-30",
     "tipo": "tradizionale",
     "titolo": "Pasta alla carbonara",
