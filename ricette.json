@@ -1,5 +1,76 @@
 [
   {
+    "id": "pesce-spada-con-verdure-al-vapore-35",
+    "tipo": "mambo",
+    "titolo": "Pesce spada con verdure al vapore",
+    "categoria": "Secondi",
+    "tempo_totale": "25 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Acqua 800 ml",
+      "Tranci di pesce spada 2 (circa 300 g)",
+      "Zucchine 1 (circa 150 g)",
+      "Carote 1 (circa 100 g)",
+      "Olio extravergine d'oliva 2 cucchiai",
+      "Succo di limone 1",
+      "Sale fino q.b.",
+      "Prezzemolo tritato q.b."
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione acqua",
+        "descrizione": "Versa l'acqua (800 ml) nella caraffa del Mambo.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "Chiuso",
+        "tempo": "--",
+        "velocita": "0",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Disposizione verdure",
+        "descrizione": "Taglia le zucchine (1) a rondelle e le carote (1) a bastoncini, quindi sistemale nel recipiente della vaporiera.",
+        "accessorio": "Vaporiera",
+        "misurino": "--",
+        "tempo": "--",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Disposizione pesce",
+        "descrizione": "Condisci i tranci di pesce spada (2) con un pizzico di sale fino (q.b.) e disponili sul vassoio della vaporiera insieme alle verdure.",
+        "accessorio": "Vaporiera",
+        "misurino": "--",
+        "tempo": "--",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura al vapore",
+        "descrizione": "Posiziona la vaporiera completa sopra la caraffa e cuoci.",
+        "accessorio": "Vaporiera",
+        "misurino": "Senza",
+        "tempo": "20 min",
+        "velocita": "0",
+        "temperatura": "120°C",
+        "pc": "10"
+      },
+      {
+        "titolo": "Impiattamento",
+        "descrizione": "Trasferisci il pesce spada (2) e le verdure nei piatti, condisci con l'olio extravergine d'oliva (2 cucchiai), il succo di limone (1) e il prezzemolo tritato (q.b.).",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "--",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/168-16867/Pasta-con-pesce-spada_360x300.jpg"
+  },
+  {
     "id": "pasta-funghi-pancetta-e-philadelphia-34",
     "tipo": "tradizionale",
     "titolo": "Pasta funghi pancetta e philadelphia",
