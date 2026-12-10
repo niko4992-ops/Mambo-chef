@@ -1,5 +1,65 @@
 [
   {
+    "id": "frittata-al-forno-con-patate-e-pancetta-43",
+    "tipo": "tradizionale",
+    "titolo": "Frittata al forno con patate e pancetta",
+    "categoria": "Secondi",
+    "tempo_totale": "40 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "4 uova medie",
+      "200 g di patate",
+      "80 g di pancetta affumicata a cubetti",
+      "30 g di Parmigiano Reggiano grattugiato",
+      "2 cucchiai di olio extravergine d'oliva",
+      "Sale fino q.b.",
+      "Pepe nero q.b."
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione delle patate",
+        "descrizione": "Pelate le patate (200 g), lavatele e tagliatele a dadini molto piccoli.",
+        "accessorio": "Tagliere",
+        "misurino": "--",
+        "tempo": "5 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Taglia a cubetti"
+      },
+      {
+        "titolo": "Cottura di patate e pancetta",
+        "descrizione": "Scalda l'olio extravergine d'oliva (20 g) nella padella e unisci le patate a dadini (200 g) e la pancetta a cubetti (80 g). Fai rosolare mescolando spesso fino a renderle dorate.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "10 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 6",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Preparazione del composto",
+        "descrizione": "In una ciotola sbatti le uova (4 pezzi) con il Parmigiano Reggiano grattugiato (30 g), un pizzico di sale fino (2 g) e un pizzico di pepe nero (1 g). Aggiungi poi le patate e la pancetta cotte.",
+        "accessorio": "Ciotola",
+        "misurino": "--",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Sbatti"
+      },
+      {
+        "titolo": "Cottura in forno",
+        "descrizione": "Versa il composto di uova, patate e pancetta nella teglia rivestita con carta forno. Inforna e cuoci fino a doratura.",
+        "accessorio": "Teglia forno",
+        "misurino": "Carta forno",
+        "tempo": "15 min",
+        "velocita": "Forno",
+        "temperatura": "180°C",
+        "pc": "Statico"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/268-26885/Frittata-di-patate-e-cipolle_360x300.jpg"
+  },
+  {
     "id": "salsiccia-e-finocchi-gratinati-al-forno-ad-aria-42",
     "tipo": "tradizionale",
     "titolo": "Salsiccia e finocchi gratinati al forno ad aria",
