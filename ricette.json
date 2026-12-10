@@ -1,5 +1,75 @@
 [
   {
+    "id": "salsiccia-e-finocchi-gratinati-al-forno-ad-aria-42",
+    "tipo": "tradizionale",
+    "titolo": "Salsiccia e finocchi gratinati al forno ad aria",
+    "categoria": "Secondi",
+    "tempo_totale": "30 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Salsiccia di maiale (300 g)",
+      "Finocchi (350 g)",
+      "Olio extravergine d'oliva (15 g)",
+      "Pangrattato (20 g)",
+      "Parmigiano reggiano grattugiato (20 g)",
+      "Sale fino (3 g)",
+      "Pepe nero (1 g)"
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione dei finocchi",
+        "descrizione": "Lava accuratamente i finocchi (350 g), elimina le foglie esterne più dure e tagliali a spicchi non troppo spessi.",
+        "accessorio": "Tagliere",
+        "misurino": "--",
+        "tempo": "5 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Taglia a spicchi"
+      },
+      {
+        "titolo": "Condimento in ciotola",
+        "descrizione": "Metti i finocchi a spicchi (350 g) in una ciotola capiente, unisci l'olio extravergine d'oliva (15 g), il sale fino (3 g) e il pepe nero (1 g), quindi mescola bene.",
+        "accessorio": "Ciotola",
+        "misurino": "Senza coperchio",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Composizione nel cestello",
+        "descrizione": "Rivesti il cestello della friggitrice ad aria con la carta forno, adagia i finocchi conditi (350 g) e aggiungi la salsiccia di maiale (300 g) tagliata a pezzi o bucherellata.",
+        "accessorio": "Cestello Airfryer",
+        "misurino": "Carta forno",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Prima cottura",
+        "descrizione": "Inserisci il cestello nella friggitrice ad aria e cuoci i finocchi (350 g) e la salsiccia (300 g).",
+        "accessorio": "Cestello Airfryer",
+        "misurino": "Carta forno",
+        "tempo": "12 min",
+        "velocita": "Airfryer",
+        "temperatura": "180°C",
+        "pc": "Ventilato"
+      },
+      {
+        "titolo": "Gratinatura finale",
+        "descrizione": "Apri il cestello, cospargi la superficie con il pangrattato (20 g) e il parmigiano reggiano grattugiato (20 g) sopra i finocchi (350 g) e la salsiccia (300 g), poi riavvia.",
+        "accessorio": "Cestello Airfryer",
+        "misurino": "Carta forno",
+        "tempo": "8 min",
+        "velocita": "Airfryer",
+        "temperatura": "200°C",
+        "pc": "Gira a metà"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/240-24065/Salsiccia-e-fagioli_360x300.jpg"
+  },
+  {
     "id": "parmigiana-di-melanzane-41",
     "tipo": "mambo",
     "titolo": "Parmigiana di melanzane",
