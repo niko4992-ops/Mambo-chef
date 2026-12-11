@@ -1,5 +1,64 @@
 [
   {
+    "id": "budino-di-dolce-natalizio-45",
+    "tipo": "mambo",
+    "titolo": "Budino di Dolce Natalizio",
+    "categoria": "Dolci",
+    "tempo_totale": "45 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "avanzi di dolce natalizio (panettone o pandoro) (200 g)",
+      "latte intero (300 ml)",
+      "zucchero semolato (40 g)",
+      "uova (2)",
+      "estratto di vaniglia (1 cucchiaino)",
+      "acqua per la caraffa (500 ml)"
+    ],
+    "step": [
+      {
+        "titolo": "Sminuzzare il dolce",
+        "descrizione": "Inserisci le lame nella caraffa e trita gli avanzi di dolce natalizio (200 g) azionando a velocità 7 per 10 secondi.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "10 sec",
+        "velocita": "7",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Preparare il composto",
+        "descrizione": "Aggiungi il latte intero (300 ml), lo zucchero semolato (40 g), le uova (2) e l'estratto di vaniglia (1 cucchiaino). Mescola azionando a velocità 4 per 30 secondi.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "30 sec",
+        "velocita": "4",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Versare negli stampini",
+        "descrizione": "Versa il composto ottenuto in due stampini monoporzione adatti alla cottura in vaporiera.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "--",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura a vapore",
+        "descrizione": "Versa l'acqua per la caraffa (500 ml) nella caraffa pulita, posiziona la vaporiera a 2 livelli con gli stampini all'interno, chiudi con il coperchio e avvia la cottura.",
+        "accessorio": "Vaporiera",
+        "misurino": "Senza",
+        "tempo": "30 min",
+        "velocita": "0",
+        "temperatura": "120°C",
+        "pc": "10"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/238-23899/Budino-al-cioccolato_360x300.jpg"
+  },
+  {
     "id": "cosce-di-pollo-al-vapore-con-crema-di-verdure-46",
     "tipo": "mambo",
     "titolo": "Cosce di pollo al vapore con crema di verdure",
