@@ -1,5 +1,86 @@
 [
   {
+    "id": "dolce-pane-di-coniglio-cinese-con-crema-45",
+    "tipo": "mambo",
+    "titolo": "Dolce pane di coniglio cinese con crema",
+    "categoria": "Dolci",
+    "tempo_totale": "90 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Farina 00 (200 g)",
+      "Latte tiepido (100 ml)",
+      "Zucchero semolato (30 g)",
+      "Lievito di birra fresco (4 g)",
+      "Olio di semi (10 ml)",
+      "Tuorli d'uovo (2)",
+      "Amido di mais (20 g)",
+      "Estratto di vaniglia (1 cucchiaino)"
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione impasto",
+        "descrizione": "Inserisci nella caraffa il latte tiepido (100 ml), il lievito di birra fresco (4 g) e lo zucchero semolato (20 g). Aziona per 1 min, velocità 2, 37°C, pc 3.",
+        "accessorio": "MamboMix",
+        "misurino": "Appoggiato",
+        "tempo": "1 min",
+        "velocita": "2",
+        "temperatura": "37°C",
+        "pc": "3"
+      },
+      {
+        "titolo": "Aggiunta farina",
+        "descrizione": "Aggiungi la farina 00 (200 g), lo zucchero rimanente (10 g) e l'olio di semi (10 ml). Impasta per 3 min, velocità 3.",
+        "accessorio": "MamboMix",
+        "misurino": "Senza",
+        "tempo": "3 min",
+        "velocita": "3",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Lievitazione",
+        "descrizione": "Togli l'impasto, forma una palla e lasciala lievitare in una ciotola coperta fino al raddoppio del volume (circa 1 ora). Nel frattempo, pulisci la caraffa.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "60 min",
+        "velocita": "0",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Preparazione crema",
+        "descrizione": "Inserisci nella caraffa le lame, i tuorli d'uovo (2), lo zucchero (30 g), l'amido di mais (20 g), il latte (200 ml) e l'estratto di vaniglia (1 cucchiaino). Cuoci per 7 min, 90°C, velocità 4, pc 5.",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "7 min",
+        "velocita": "4",
+        "temperatura": "90°C",
+        "pc": "5"
+      },
+      {
+        "titolo": "Formatura panini",
+        "descrizione": "Riprendi l'impasto lievitato, dividilo in panetti a forma di coniglietto e farciscine una parte con la crema ormai fredda.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "15 min",
+        "velocita": "0",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura al vapore",
+        "descrizione": "Versa acqua (500 ml) nella caraffa, posiziona la vaporiera a 2 livelli con i panini di coniglio all'interno. Cuoci per 20 min, 120°C, velocità 0, pc 10.",
+        "accessorio": "Vaporiera",
+        "misurino": "Chiuso",
+        "tempo": "20 min",
+        "velocita": "0",
+        "temperatura": "120°C",
+        "pc": "10"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/232-23218/Panini-cinesi-al-vapore-mantou_360x300.jpg"
+  },
+  {
     "id": "pan-coniglio-cinese-con-crema-44",
     "tipo": "mambo",
     "titolo": "Pan Coniglio Cinese con Crema",
