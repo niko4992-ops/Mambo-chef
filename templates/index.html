@@ -1,839 +1,951 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MamboChef</title>
-<style>
-:root {
---bg: #111315;
---card: #1c1f24;
---text: #f3f4f6;
---muted: #9ca3af;
---accent: #10b981;
---trad: #f97316;
---ai: #6366f1;
---idee: #ec4899;
---frigo: #0ea5e9;
---gz: #eab308;
---tempo: #38bdf8;
---vel: #f59e0b;
---temp: #ef4444;
---pc: #a855f7;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
-​.topbar { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; }
-.logo { font-size: 1.5rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
-.search-wrap { flex: 1; min-width: 170px; max-width: 280px; display: flex; gap: 6px; }
-.search { flex: 1; padding: 10px 14px; border-radius: 12px; border: 1px solid #333; background: var(--card); color: #fff; font-size: 0.98rem; }
-.btn { padding: 10px 14px; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #052e16; white-space: nowrap; }
-.btn-ai { background: var(--ai); color: #fff; }
-.btn-idee { background: var(--idee); color: #fff; }
-.btn-frigo { background: var(--frigo); color: #082f49; }
-.btn-gz { background: var(--gz); color: #422006; }
-.btn-sec { background: #2d323b; color: #fff; }
-.btn-mic { background: #2d323b; color: #fff; padding: 10px 13px; border-radius: 12px; border: 1px solid #444; font-size: 1.05rem; cursor: pointer; }
-.btn-mic.listening { background: #ef4444; border-color: #ef4444; animation: pulse 1s infinite; }
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
-​.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-.mode-btn { padding: 12px; border-radius: 14px; border: 2px solid #2b303a; background: var(--card); color: var(--muted); font-size: 1.02rem; font-weight: 800; cursor: pointer; text-align: center; }
-.mode-btn.active-mambo { border-color: var(--accent); color: var(--accent); background: rgba(16,185,129,0.12); }
-.mode-btn.active-trad { border-color: var(--trad); color: var(--trad); background: rgba(249,115,22,0.12); }
-​.cats { display: flex; gap: 10px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 4px; }
-.cat { padding: 9px 16px; border-radius: 999px; background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer; border: 1px solid #2d323b; white-space: nowrap; }
-.cat.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
-​.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-.card { position: relative; background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid #2b303a; cursor: pointer; transition: transform 0.15s; display: flex; flex-direction: column; }
-.card:active { transform: scale(0.98); }
-.btn-del { position: absolute; top: 8px; right: 8px; background: rgba(17, 19, 21, 0.82); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.45); border-radius: 10px; padding: 6px 9px; font-size: 0.95rem; cursor: pointer; z-index: 2; }
-.btn-del:active { transform: scale(0.92); }
-.card-img { width: 100%; height: 145px; object-fit: cover; background: #14171c; display: block; }
-.card-body { padding: 14px 16px; }
-.card-cat { font-size: 0.78rem; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-.card.is-trad .card-cat { color: var(--trad); }
-.card h3 { font-size: 1.18rem; margin: 5px 0 7px; }
-.card-meta { color: var(--muted); font-size: 0.9rem; }
-​.hidden { display: none !important; }
-.ing-thumb { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; background: #14171c; flex-shrink: 0; }
-.ing-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 16px 0 22px; }
-.ing-item { background: var(--card); padding: 14px 16px; border-radius: 12px; font-size: 1.08rem; cursor: pointer; display: flex; align-items: center; gap: 10px; }
-.ing-item.done { opacity: 0.45; text-decoration: line-through; }
-​.cook-wrap { display: flex; flex-direction: column; height: calc(100vh - 32px); justify-content: space-between; gap: 14px; }
-.cook-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.step-badge { background: #262b33; padding: 8px 14px; border-radius: 10px; font-weight: 700; color: var(--accent); }
-.cook-desc { background: var(--card); padding: 14px 18px; border-radius: 16px; border-left: 5px solid var(--accent); display: flex; gap: 16px; align-items: center; }
-.cook-thumb { width: 110px; height: 110px; object-fit: cover; border-radius: 12px; flex-shrink: 0; background: #14171c; }
-.cook-desc h2 { font-size: 1.35rem; margin-bottom: 6px; }
-.cook-desc p { font-size: 1.15rem; line-height: 1.45; color: #e5e7eb; }
-.badges { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
-.pill { background: #2a303c; padding: 6px 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; }
-​.dials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.dial { background: var(--card); border-radius: 20px; padding: 16px 10px; text-align: center; border: 2px solid #2b303a; }
-.dial-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
-.dial-val { font-size: 1.85rem; font-weight: 900; margin-top: 6px; word-break: break-word; }
-.d-tempo { border-color: var(--tempo); } .d-tempo .dial-val { color: var(--tempo); }
-.d-vel { border-color: var(--vel); } .d-vel .dial-val { color: var(--vel); }
-.d-temp { border-color: var(--temp); } .d-temp .dial-val { color: var(--temp); }
-.d-pc { border-color: var(--pc); } .d-pc .dial-val { color: var(--pc); }
-​.nav-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; }
-.nav-btns button { padding: 18px; font-size: 1.25rem; border-radius: 16px; }
-​.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 99; overflow-y: auto; }
-.modal { background: var(--card); border: 1px solid #333; border-radius: 20px; padding: 20px; width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto; }
-.modal h2 { font-size: 1.3rem; }
-.input-row { display: flex; gap: 8px; align-items: flex-start; }
-.modal textarea, .modal input[type="text"], .modal select { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid #3f4550; background: #111315; color: #fff; font-size: 1rem; }
-.modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; flex-wrap: wrap; }
-.status { color: var(--tempo); font-size: 0.95rem; font-weight: 600; min-height: 20px; }
-​.chip-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.chip-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-.chip-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.chip { padding: 10px 8px; border-radius: 12px; border: 2px solid #2f3540; background: #14171c; color: var(--muted); font-weight: 700; font-size: 0.9rem; cursor: pointer; text-align: center; }
-.chip:active { transform: scale(0.97); }
-.chip.active { border-color: var(--idee); color: #fff; background: rgba(236,72,153,0.18); }
-.chip.active-fit { border-color: var(--accent); color: var(--accent); background: rgba(16,185,129,0.16); }
-.chip.active-fast { border-color: var(--vel); color: var(--vel); background: rgba(245,158,11,0.16); }
-​.chef-chat { display: flex; flex-direction: column; gap: 10px; max-height: 260px; overflow-y: auto; padding: 10px; background: #111315; border-radius: 14px; border: 1px solid #2b303a; }
-.msg-user { align-self: flex-end; background: var(--ai); color: #fff; padding: 9px 13px; border-radius: 14px 14px 4px 14px; max-width: 85%; font-size: 0.96rem; }
-.msg-chef { align-self: flex-start; background: #232830; color: #f3f4f6; padding: 10px 14px; border-radius: 14px 14px 14px 4px; max-width: 92%; font-size: 0.98rem; line-height: 1.45; border-left: 3px solid var(--accent); white-space: pre-line; }
-​.results-list { display: flex; flex-direction: column; gap: 10px; }
-.res-item { background: #14171c; border: 1px solid #2f3540; border-radius: 14px; padding: 12px; display: flex; gap: 12px; align-items: center; cursor: pointer; }
-.res-item:active { transform: scale(0.98); }
-.res-item img { width: 68px; height: 68px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
-.res-info h4 { font-size: 1.05rem; margin-bottom: 4px; color: #fff; }
-.res-info p { font-size: 0.88rem; color: var(--muted); }
-​@media (max-width: 700px) {
-.dials { grid-template-columns: repeat(2, 1fr); }
-.cook-wrap { height: auto; }
-.cook-desc { flex-direction: column; align-items: flex-start; }
-.cook-thumb { width: 100%; height: 150px; }
-.chip-grid-4 { grid-template-columns: repeat(2, 1fr); }
-.chip-grid-3 { grid-template-columns: 1fr; }
-.chip-grid-2 { grid-template-columns: 1fr; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MamboChef</title>
+  <style>
+    :root {
+      --bg: #111315;
+      --card: #1c1f24;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --trad: #f97316;
+      --ai: #6366f1;
+      --idee: #ec4899;
+      --frigo: #0ea5e9;
+      --gz: #eab308;
+      --tempo: #38bdf8;
+      --vel: #f59e0b;
+      --temp: #ef4444;
+      --pc: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
+
+    .topbar { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
+    .search-wrap { flex: 1; min-width: 170px; max-width: 280px; display: flex; gap: 6px; }
+    .search { flex: 1; padding: 10px 14px; border-radius: 12px; border: 1px solid #333; background: var(--card); color: #fff; font-size: 0.98rem; }
+    .btn { padding: 10px 14px; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #052e16; white-space: nowrap; }
+    .btn-ai { background: var(--ai); color: #fff; }
+    .btn-idee { background: var(--idee); color: #fff; }
+    .btn-frigo { background: var(--frigo); color: #082f49; }
+    .btn-gz { background: var(--gz); color: #422006; }
+    .btn-sec { background: #2d323b; color: #fff; }
+    .btn-mic { background: #2d323b; color: #fff; padding: 10px 13px; border-radius: 12px; border: 1px solid #444; font-size: 1.05rem; cursor: pointer; }
+    .btn-mic.listening { background: #ef4444; border-color: #ef4444; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .mode-btn { padding: 12px; border-radius: 14px; border: 2px solid #2b303a; background: var(--card); color: var(--muted); font-size: 1.02rem; font-weight: 800; cursor: pointer; text-align: center; }
+    .mode-btn.active-mambo { border-color: var(--accent); color: var(--accent); background: rgba(16,185,129,0.12); }
+    .mode-btn.active-trad { border-color: var(--trad); color: var(--trad); background: rgba(249,115,22,0.12); }
+
+    .cats { display: flex; gap: 10px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 4px; }
+    .cat { padding: 9px 16px; border-radius: 999px; background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer; border: 1px solid #2d323b; white-space: nowrap; }
+    .cat.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .card { position: relative; background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid #2b303a; cursor: pointer; transition: transform 0.15s; display: flex; flex-direction: column; }
+    .card:active { transform: scale(0.98); }
+    .btn-del { position: absolute; top: 8px; right: 8px; background: rgba(17, 19, 21, 0.82); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.45); border-radius: 10px; padding: 6px 9px; font-size: 0.95rem; cursor: pointer; z-index: 2; }
+    .btn-del:active { transform: scale(0.92); }
+    .card-img { width: 100%; height: 145px; object-fit: cover; background: #14171c; display: block; }
+    .card-body { padding: 14px 16px; }
+    .card-cat { font-size: 0.78rem; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    .card.is-trad .card-cat { color: var(--trad); }
+    .card h3 { font-size: 1.18rem; margin: 5px 0 7px; }
+    .card-meta { color: var(--muted); font-size: 0.9rem; }
+
+    .hidden { display: none !important; }
+    .ing-thumb { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; background: #14171c; flex-shrink: 0; }
+    .ing-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 16px 0 22px; }
+    .ing-item { background: var(--card); padding: 14px 16px; border-radius: 12px; font-size: 1.08rem; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .ing-item.done { opacity: 0.45; text-decoration: line-through; }
+
+    .cook-wrap { display: flex; flex-direction: column; height: calc(100vh - 32px); justify-content: space-between; gap: 14px; }
+    .cook-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .step-badge { background: #262b33; padding: 8px 14px; border-radius: 10px; font-weight: 700; color: var(--accent); }
+    .cook-desc { background: var(--card); padding: 14px 18px; border-radius: 16px; border-left: 5px solid var(--accent); display: flex; gap: 16px; align-items: center; }
+    .cook-thumb { width: 110px; height: 110px; object-fit: cover; border-radius: 12px; flex-shrink: 0; background: #14171c; }
+    .cook-desc h2 { font-size: 1.35rem; margin-bottom: 6px; }
+    .cook-desc p { font-size: 1.15rem; line-height: 1.45; color: #e5e7eb; }
+    .badges { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+    .pill { background: #2a303c; padding: 6px 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; }
+
+    .dials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .dial { background: var(--card); border-radius: 20px; padding: 16px 10px; text-align: center; border: 2px solid #2b303a; }
+    .dial-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+    .dial-val { font-size: 1.85rem; font-weight: 900; margin-top: 6px; word-break: break-word; }
+    .d-tempo { border-color: var(--tempo); } .d-tempo .dial-val { color: var(--tempo); }
+    .d-vel { border-color: var(--vel); } .d-vel .dial-val { color: var(--vel); }
+    .d-temp { border-color: var(--temp); } .d-temp .dial-val { color: var(--temp); }
+    .d-pc { border-color: var(--pc); } .d-pc .dial-val { color: var(--pc); }
+
+    .nav-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; }
+    .nav-btns button { padding: 18px; font-size: 1.25rem; border-radius: 16px; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 99; overflow-y: auto; }
+    .modal { background: var(--card); border: 1px solid #333; border-radius: 20px; padding: 20px; width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto; }
+    .modal h2 { font-size: 1.3rem; }
+    .input-row { display: flex; gap: 8px; align-items: flex-start; }
+    .modal textarea, .modal input[type="text"], .modal select { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid #3f4550; background: #111315; color: #fff; font-size: 1rem; }
+    .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; flex-wrap: wrap; }
+    .status { color: var(--tempo); font-size: 0.95rem; font-weight: 600; min-height: 20px; }
+
+    .chip-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .chip-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .chip-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .chip { padding: 10px 8px; border-radius: 12px; border: 2px solid #2f3540; background: #14171c; color: var(--muted); font-weight: 700; font-size: 0.9rem; cursor: pointer; text-align: center; }
+    .chip:active { transform: scale(0.97); }
+    .chip.active { border-color: var(--idee); color: #fff; background: rgba(236,72,153,0.18); }
+    .chip.active-fit { border-color: var(--accent); color: var(--accent); background: rgba(16,185,129,0.16); }
+    .chip.active-fast { border-color: var(--vel); color: var(--vel); background: rgba(245,158,11,0.16); }
+
+    .chef-chat { display: flex; flex-direction: column; gap: 10px; max-height: 260px; overflow-y: auto; padding: 10px; background: #111315; border-radius: 14px; border: 1px solid #2b303a; }
+    .msg-user { align-self: flex-end; background: var(--ai); color: #fff; padding: 9px 13px; border-radius: 14px 14px 4px 14px; max-width: 85%; font-size: 0.96rem; }
+    .msg-chef { align-self: flex-start; background: #232830; color: #f3f4f6; padding: 10px 14px; border-radius: 14px 14px 14px 4px; max-width: 92%; font-size: 0.98rem; line-height: 1.45; border-left: 3px solid var(--accent); white-space: pre-line; }
+
+    .results-list { display: flex; flex-direction: column; gap: 10px; }
+    .res-item { background: #14171c; border: 1px solid #2f3540; border-radius: 14px; padding: 12px; display: flex; gap: 12px; align-items: center; cursor: pointer; }
+    .res-item:active { transform: scale(0.98); }
+    .res-item img { width: 68px; height: 68px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+    .res-info h4 { font-size: 1.05rem; margin-bottom: 4px; color: #fff; }
+    .res-info p { font-size: 0.88rem; color: var(--muted); }
+
+    @media (max-width: 700px) {
+      .dials { grid-template-columns: repeat(2, 1fr); }
+      .cook-wrap { height: auto; }
+      .cook-desc { flex-direction: column; align-items: flex-start; }
+      .cook-thumb { width: 100%; height: 150px; }
+      .chip-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .chip-grid-3 { grid-template-columns: 1fr; }
+      .chip-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-​<div id="view-home">
-<div class="topbar">
-<div class="logo">👨‍🍳 MamboChef</div>
-<div class="search-wrap">
-<input type="text" id="search" class="search" placeholder="Cerca in archivio...">
-<button class="btn-mic" title="Detta" onclick="avviaDettatura('search', this)">🎤</button>
-</div>
-<div style="display:flex; gap:6px; flex-wrap:wrap;">
-<button class="btn btn-idee" onclick="apriModale('modal-idee')">💡 Idee</button>
-<button class="btn btn-ai" onclick="apriModale('modal-ai')">✨ Crea AI</button>
-<button class="btn btn-frigo" onclick="apriModale('modal-frigo')">🧊 Svuota Frigo</button>
-<button class="btn btn-gz" onclick="apriModale('modal-gz')">🔎 GialloZafferano</button>
-<button class="btn" onclick="sorpresa()">🎲</button>
-</div>
-</div>
-​<div class="mode-switch">
-<div id="tab-mambo" class="mode-btn active-mambo" onclick="setModo('mambo')">🤖 Mambo Touch</div>
-<div id="tab-trad" class="mode-btn" onclick="setModo('tradizionale')">🍳 Induzione / Forno / Airfryer / A freddo</div>
-</div>
-​<div class="cats" id="cats"></div>
-<div class="grid" id="grid"></div>
-</div>
-​<div id="view-ing" class="hidden">
-<div class="topbar">
-<button class="btn btn-sec" onclick="mostraHome()">◀ Archivio</button>
-<div style="display:flex; align-items:center; gap:12px;">
-<img id="ing-img" class="ing-thumb hidden" src="" alt="" onerror="this.classList.add('hidden')">
-<h2 id="ing-titolo"></h2>
-</div>
-<div style="display:flex; align-items:center; gap:10px;">
-<span id="ing-meta" style="color:var(--muted)"></span>
-<button class="btn btn-ai" onclick="apriAiutoChef()">👨‍🍳 Chiedi allo Chef</button>
-</div>
-</div>
-<p style="color:var(--muted)">Tocca gli ingredienti per spuntarli mentre li prepari:</p>
-<ul class="ing-list" id="ing-list"></ul>
-<button class="btn" style="width:100%; padding:18px; font-size:1.3rem;" onclick="iniziaCottura()">▶ INIZIA COTTURA</button>
-</div>
-​<div id="view-cook" class="hidden cook-wrap">
-<div class="cook-head">
-<button class="btn btn-sec" onclick="mostraIngredienti()">◀ Ingredienti</button>
-<div id="cook-titolo" style="font-weight:700; font-size:1.1rem;"></div>
-<div style="display:flex; align-items:center; gap:8px;">
-<button class="btn btn-ai" onclick="apriAiutoChef()">👨‍🍳 Chiedi allo Chef</button>
-<div class="step-badge" id="step-counter"></div>
-</div>
-</div>
-​<div class="cook-desc">
-<img id="cook-img" class="cook-thumb hidden" src="" alt="" onerror="this.classList.add('hidden')">
-<div>
-<h2 id="step-titolo"></h2>
-<p id="step-desc"></p>
-<div class="badges">
-<span class="pill" id="badge-acc"></span>
-<span class="pill" id="badge-mis"></span>
-</div>
-</div>
-</div>
-​<div class="dials">
-<div class="dial d-tempo"><div class="dial-label" id="lbl-1">Tempo</div><div class="dial-val" id="v-tempo">--</div></div>
-<div class="dial d-vel"><div class="dial-label" id="lbl-2">Velocità</div><div class="dial-val" id="v-vel">--</div></div>
-<div class="dial d-temp"><div class="dial-label" id="lbl-3">Temperatura</div><div class="dial-val" id="v-temp">--</div></div>
-<div class="dial d-pc"><div class="dial-label" id="lbl-4">Potenza (PC)</div><div class="dial-val" id="v-pc">--</div></div>
-</div>
-​<div class="nav-btns">
-<button class="btn btn-sec" onclick="cambiaStep(-1)">◀ INDIETRO</button>
-<button class="btn" id="btn-avanti" onclick="cambiaStep(1)">AVANTI ▶</button>
-</div>
-</div>
-​<div id="modal-chef" class="modal-bg hidden">
-<div class="modal">
-<h2>👨‍🍳 Aiuto Chef in Diretta</h2>
-<p id="chef-context" style="color:var(--muted); font-size:0.88rem;"></p>
-<div class="chip-grid-2">
-<div class="chip" onclick="inviaDomandaChef('E alla fine? Va in frigo, deve riposare o si serve subito?')">❄️ E alla fine? (frigo / riposo)</div>
-<div class="chip" onclick="inviaDomandaChef('Spiegami meglio cosa devo fare esattamente in questo passaggio.')">🔍 Spiegami meglio questo step</div>
-<div class="chip" onclick="inviaDomandaChef('Posso sostituire qualche ingrediente di questa ricetta con altro che ho in casa?')">🔄 Sostituire un ingrediente</div>
-<div class="chip" onclick="inviaDomandaChef('Non si addensa o è troppo liquido/denso: come lo sistemo?')">💧 Troppo liquido / denso</div>
-</div>
-<div id="chef-chat" class="chef-chat hidden"></div>
-<div id="chef-status" class="status"></div>
-<div class="input-row">
-<input type="text" id="chef-input" placeholder="Fai una domanda su questa ricetta..." onkeydown="if(event.key==='Enter') inviaDomandaChef()">
-<button class="btn-mic" title="Detta" onclick="avviaDettatura('chef-input', this)">🎤</button>
-<button class="btn btn-ai" id="btn-chef-send" onclick="inviaDomandaChef()">Chiedi</button>
-</div>
-<div class="modal-actions">
-<button class="btn btn-sec" onclick="chiudiModale('modal-chef')">Chiudi</button>
-</div>
-</div>
-</div>
-​<div id="modal-idee" class="modal-bg hidden">
-<div class="modal">
-<h2>💡 Idee Veloci di Tutti i Giorni</h2>
-<div class="chip-grid-4">
-<div id="pasto-Colazione" class="chip" onclick="setPastoIdee('Colazione')">☕ Colazione</div>
-<div id="pasto-Merenda" class="chip" onclick="setPastoIdee('Merenda')">🍎 Merenda</div>
-<div id="pasto-Pranzo" class="chip" onclick="setPastoIdee('Pranzo')">🍝 Pranzo</div>
-<div id="pasto-Cena" class="chip" onclick="setPastoIdee('Cena')">🍽️ Cena</div>
-</div>
-<div class="chip-grid-3">
-<div id="stile-normale" class="chip active" onclick="setStileIdee('normale')">🏠 Tutti i giorni</div>
-<div id="stile-fit" class="chip" onclick="setStileIdee('fit')">💪 Idee Fit</div>
-<div id="filtro-veloce" class="chip" onclick="toggleVeloceIdee()">⚡ Sotto i 20 min</div>
-</div>
-<div class="modal-row">
-<div>
-<label style="color:var(--muted); font-size:0.85rem;">Dove prepari?</label>
-<select id="idee-metodo" onchange="resetIdeeViste()">
-<option value="Senza cottura (A freddo)">🥗 Senza cottura (A freddo)</option>
-<option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
-<option value="Piano a Induzione">🔥 Piano a Induzione</option>
-<option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
-<option value="Forno">♨️ Forno</option>
-</select>
-</div>
-<div>
-<label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
-<select id="idee-porzioni">
-<option value="1">1 persona</option>
-<option value="2" selected>2 persone</option>
-<option value="4">4 persone</option>
-<option value="6">6 persone</option>
-</select>
-</div>
-</div>
-<div id="idee-status" class="status"></div>
-<div id="idee-results" class="results-list"></div>
-<div class="modal-actions">
-<button class="btn btn-sec" onclick="chiudiModale('modal-idee')">Chiudi</button>
-<button class="btn btn-idee" id="btn-idee-go" onclick="cercaIdee()">💡 Dammi 5 Idee</button>
-</div>
-</div>
-</div>
-​<div id="modal-ai" class="modal-bg hidden">
-<div class="modal">
-<h2>✨ Crea o Importa Ricetta AI</h2>
-<p style="color:var(--muted); font-size:0.9rem;">Scrivi o detta il piatto che vuoi preparare (oppure incolla un link).</p>
-<div class="input-row">
-<textarea id="ai-input" rows="2" placeholder="Es: Pasta alla carbonara, Pollo al limone..."></textarea>
-<button class="btn-mic" title="Detta" onclick="avviaDettatura('ai-input', this)">🎤</button>
-</div>
-<div class="modal-row">
-<div>
-<label style="color:var(--muted); font-size:0.85rem;">Dove prepari?</label>
-<select id="ai-metodo">
-<option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
-<option value="Piano a Induzione">🔥 Piano a Induzione</option>
-<option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
-<option value="Forno">♨️ Forno</option>
-<option value="Senza cottura (A freddo)">🥗 Senza cottura (A freddo)</option>
-</select>
-</div>
-<div>
-<label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
-<select id="ai-porzioni">
-<option value="1">1 persona</option>
-<option value="2" selected>2 persone</option>
-<option value="4">4 persone</option>
-<option value="6">6 persone</option>
-</select>
-</div>
-</div>
-<div id="ai-status" class="status"></div>
-<div class="modal-actions">
-<button class="btn btn-sec" onclick="chiudiModale('modal-ai')">Annulla</button>
-<button class="btn btn-ai" id="btn-gen" onclick="generaRicettaAI()">Genera Ricetta</button>
-</div>
-</div>
-</div>
-​<div id="modal-frigo" class="modal-bg hidden">
-<div class="modal">
-<h2>🧊 Svuota Frigo</h2>
-<p style="color:var(--muted); font-size:0.9rem;">Scrivi o detta gli ingredienti che hai in casa: ti propongo 3 ricette tra cui scegliere.</p>
-<div class="input-row">
-<textarea id="frigo-input" rows="2" placeholder="Es: zucchine, pollo, ricotta, pomodorini..."></textarea>
-<button class="btn-mic" title="Detta" onclick="avviaDettatura('frigo-input', this)">🎤</button>
-</div>
-<div class="modal-row">
-<div>
-<label style="color:var(--muted); font-size:0.85rem;">Dove prepari?</label>
-<select id="frigo-metodo">
-<option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
-<option value="Piano a Induzione">🔥 Piano a Induzione</option>
-<option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
-<option value="Forno">♨️ Forno</option>
-<option value="Senza cottura (A freddo)">🥗 Senza cottura (A freddo)</option>
-</select>
-</div>
-<div>
-<label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
-<select id="frigo-porzioni">
-<option value="1">1 persona</option>
-<option value="2" selected>2 persone</option>
-<option value="4">4 persone</option>
-<option value="6">6 persone</option>
-</select>
-</div>
-</div>
-<div id="frigo-status" class="status"></div>
-<div id="frigo-results" class="results-list"></div>
-<div class="modal-actions">
-<button class="btn btn-sec" onclick="chiudiModale('modal-frigo')">Chiudi</button>
-<button class="btn btn-frigo" id="btn-frigo-go" onclick="cercaIdeeFrigo()">Trova 3 Idee</button>
-</div>
-</div>
-</div>
-​<div id="modal-gz" class="modal-bg hidden">
-<div class="modal">
-<h2>🔎 Cerca su GialloZafferano</h2>
-<p style="color:var(--muted); font-size:0.9rem;">Cerca una ricetta e toccala per importarla e convertirla subito.</p>
-<div class="input-row">
-<input type="text" id="gz-input" placeholder="Es: lasagne, tiramisù, parmigiana...">
-<button class="btn-mic" title="Detta" onclick="avviaDettatura('gz-input', this)">🎤</button>
-<button class="btn btn-gz" id="btn-gz-go" onclick="cercaGZ()">Cerca</button>
-</div>
-<div class="modal-row">
-<div>
-<label style="color:var(--muted); font-size:0.85rem;">Converti per:</label>
-<select id="gz-metodo">
-<option value="mambo">🤖 Mambo Touch</option>
-<option value="Piano a Induzione">🔥 Piano a Induzione</option>
-<option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
-<option value="Forno">♨️ Forno</option>
-</select>
-</div>
-<div>
-<label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
-<select id="gz-porzioni">
-<option value="1">1 persona</option>
-<option value="2" selected>2 persone</option>
-<option value="4">4 persone</option>
-<option value="6">6 persone</option>
-</select>
-</div>
-</div>
-<div id="gz-status" class="status"></div>
-<div id="gz-results" class="results-list"></div>
-<div class="modal-actions">
-<button class="btn btn-sec" onclick="chiudiModale('modal-gz')">Chiudi</button>
-</div>
-</div>
-</div>
-​<script>
-let ricette = [];
-let modoAttivo = "mambo";
-let categoriaAttiva = "Tutte";
-let ricettaCorrente = null;
-let stepIndex = 0;
-​let pastoIdee = "Pranzo";
-let stileIdee = "normale";
-let veloceIdee = false;
-let ideeViste = [];
-​let chefRicettaId = null;
-let chefCronologia = [];
-​async function init() {
-const res = await fetch("/api/ricette");
-ricette = await res.json();
-renderCategorie();
-renderGriglia();
-if ('wakeLock' in navigator) {
-try { await navigator.wakeLock.request('screen'); } catch (e) {}
-}
-}
-​function getTipo(r) {
-return r.tipo === "tradizionale" ? "tradizionale" : "mambo";
-}
-​function getFotoUrl(r) {
-if (r.img && !r.img.includes("pollinations.ai")) return r.img;
-return "";
-}
-​function setModo(m) {
-modoAttivo = m;
-categoriaAttiva = "Tutte";
-document.getElementById("tab-mambo").className = "mode-btn " + (m === "mambo" ? "active-mambo" : "");
-document.getElementById("tab-trad").className = "mode-btn " + (m === "tradizionale" ? "active-trad" : "");
-renderCategorie();
-renderGriglia();
-}
-​function renderCategorie() {
-const delModo = ricette.filter(r => getTipo(r) === modoAttivo);
-const cats = ["Tutte", ...new Set(delModo.map(r => r.categoria))];
-document.getElementById("cats").innerHTML = cats.map(c =>
-<div class="cat ${c === categoriaAttiva ? 'active' : ''}" onclick="setCat('${c}')">${c}</div>
-).join("");
-}
-​function setCat(c) {
-categoriaAttiva = c;
-renderCategorie();
-renderGriglia();
-}
-​function renderGriglia() {
-const q = document.getElementById("search").value.toLowerCase();
-const filtrate = ricette.filter(r =>
-getTipo(r) === modoAttivo &&
-(categoriaAttiva === "Tutte" || r.categoria === categoriaAttiva) &&
-(r.titolo.toLowerCase().includes(q) || r.ingredienti.join(" ").toLowerCase().includes(q))
-);
-if (!filtrate.length) {
-document.getElementById("grid").innerHTML = <p style="color:var(--muted); padding:20px;">Nessuna ricetta in questa sezione. Usa "💡 Idee", "✨ Crea AI", "🧊 Svuota Frigo" o "🔎 GialloZafferano"!</p>;
-return;
-}
-document.getElementById("grid").innerHTML = filtrate.map(r => {
-const foto = getFotoUrl(r);
-return <div class="card ${getTipo(r) === 'tradizionale' ? 'is-trad' : ''}" onclick="apriRicetta('${r.id}')"> <button class="btn-del" title="Elimina ricetta" onclick="eliminaRicetta(event, '${r.id}', '${r.titolo.replace(/'/g, "\\'")}')">🗑️</button> ${foto ?<img class="card-img" src="${foto}" loading="lazy" alt="${r.titolo}" onerror="this.style.display='none'">: ""} <div class="card-body"> <div class="card-cat">${r.categoria}</div> <h3>${r.titolo}</h3> <div class="card-meta">⏱ ${r.tempo_totale} &nbsp;•&nbsp; 👤 ${r.porzioni} porzioni</div> </div> </div>;
-}).join("");
-}
-​async function eliminaRicetta(e, id, titolo) {
-e.stopPropagation();
-if (!confirm(Vuoi eliminare "${titolo}"?)) return;
-try {
-const res = await fetch(/api/ricette/${encodeURIComponent(id)}, { method: "DELETE" });
-if (res.ok) {
-ricette = ricette.filter(r => r.id !== id);
-renderCategorie();
-renderGriglia();
-} else {
-alert("Errore durante l'eliminazione.");
-}
-} catch (err) {
-alert("Errore di connessione.");
-}
-}
-​document.getElementById("search").addEventListener("input", renderGriglia);
-​function sorpresa() {
-const delModo = ricette.filter(r => getTipo(r) === modoAttivo);
-if (!delModo.length) return;
-const rand = delModo[Math.floor(Math.random() * delModo.length)];
-apriRicetta(rand.id);
-}
-​function apriRicetta(id) {
-ricettaCorrente = ricette.find(r => r.id === id);
-if (chefRicettaId !== id) {
-chefRicettaId = id;
-chefCronologia = [];
-}
-const foto = getFotoUrl(ricettaCorrente);
-const ingImg = document.getElementById("ing-img");
-if (foto) {
-ingImg.src = foto;
-ingImg.classList.remove("hidden");
-} else {
-ingImg.classList.add("hidden");
-}
-document.getElementById("ing-titolo").textContent = ricettaCorrente.titolo;
-document.getElementById("ing-meta").textContent = ${ricettaCorrente.tempo_totale} • ${ricettaCorrente.porzioni} porzioni;
-document.getElementById("ing-list").innerHTML = ricettaCorrente.ingredienti.map(i =>
-<li class="ing-item" onclick="this.classList.toggle('done')">⬜ ${i}</li>
-).join("");
-mostraIngredienti();
-}
-​function mostraHome() {
-document.getElementById("view-home").classList.remove("hidden");
-document.getElementById("view-ing").classList.add("hidden");
-document.getElementById("view-cook").classList.add("hidden");
-}
-​function mostraIngredienti() {
-document.getElementById("view-home").classList.add("hidden");
-document.getElementById("view-ing").classList.remove("hidden");
-document.getElementById("view-cook").classList.add("hidden");
-}
-​function iniziaCottura() {
-stepIndex = 0;
-document.getElementById("view-ing").classList.add("hidden");
-document.getElementById("view-cook").classList.remove("hidden");
-renderStep();
-}
-​function renderStep() {
-const s = ricettaCorrente.step[stepIndex];
-const tot = ricettaCorrente.step.length;
-const isTrad = getTipo(ricettaCorrente) === "tradizionale";
-​document.getElementById("cook-titolo").textContent = ricettaCorrente.titolo;
-const foto = getFotoUrl(ricettaCorrente);
-const cookImg = document.getElementById("cook-img");
-if (foto) {
-cookImg.src = foto;
-cookImg.classList.remove("hidden");
-} else {
-cookImg.classList.add("hidden");
-}
-document.getElementById("step-counter").textContent = Step ${stepIndex + 1} di ${tot};
-document.getElementById("step-titolo").textContent = s.titolo;
-document.getElementById("step-desc").textContent = s.descrizione;
-​if (isTrad) {
-document.getElementById("badge-acc").textContent = 🍳 Utensile: ${s.accessorio};
-document.getElementById("badge-mis").textContent = 📝 Dettaglio: ${s.misurino};
-document.getElementById("lbl-1").textContent = "Tempo";
-document.getElementById("lbl-2").textContent = "Strumento";
-document.getElementById("lbl-3").textContent = (s.velocita || "").toLowerCase().includes("induz") ? "Livello (1-Boost)" : "Temperatura";
-document.getElementById("lbl-4").textContent = "Modalità";
-} else {
-document.getElementById("badge-acc").textContent = 🔧 Accessorio: ${s.accessorio};
-document.getElementById("badge-mis").textContent = 🥣 Misurino: ${s.misurino};
-document.getElementById("lbl-1").textContent = "Tempo";
-document.getElementById("lbl-2").textContent = "Velocità";
-document.getElementById("lbl-3").textContent = "Temperatura";
-document.getElementById("lbl-4").textContent = "Potenza (PC)";
-}
-​document.getElementById("v-tempo").textContent = s.tempo;
-document.getElementById("v-vel").textContent = s.velocita;
-document.getElementById("v-temp").textContent = s.temperatura;
-document.getElementById("v-pc").textContent = s.pc;
-document.getElementById("btn-avanti").textContent = stepIndex === tot - 1 ? "✔ FINE RICETTA" : "AVANTI ▶";
-}
-​function cambiaStep(delta) {
-const next = stepIndex + delta;
-if (next < 0) return;
-if (next >= ricettaCorrente.step.length) {
-mostraHome();
-return;
-}
-stepIndex = next;
-renderStep();
-}
-​function apriAiutoChef() {
-if (!ricettaCorrente) return;
-const inCottura = !document.getElementById("view-cook").classList.contains("hidden");
-document.getElementById("chef-context").textContent = inCottura
-? Ricetta: ${ricettaCorrente.titolo} — Step ${stepIndex + 1} di ${ricettaCorrente.step.length}
-: Ricetta: ${ricettaCorrente.titolo} — Lista ingredienti;
-document.getElementById("chef-status").textContent = "";
-renderChatChef();
-document.getElementById("modal-chef").classList.remove("hidden");
-}
-​function renderChatChef() {
-const box = document.getElementById("chef-chat");
-if (!chefCronologia.length) {
-box.classList.add("hidden");
-box.innerHTML = "";
-return;
-}
-box.classList.remove("hidden");
-box.innerHTML = chefCronologia.map(m => <div class="msg-user">${escapeHtml(m.q)}</div> <div class="msg-chef">👨‍🍳 ${escapeHtml(m.a)}</div>).join("");
-box.scrollTop = box.scrollHeight;
-}
-​function escapeHtml(str) {
-return (str || "").replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
-}
-​async function inviaDomandaChef(domandaRapida) {
-const input = document.getElementById("chef-input");
-const domanda = (domandaRapida || input.value).trim();
-const status = document.getElementById("chef-status");
-const btn = document.getElementById("btn-chef-send");
-​if (!domanda) {
-status.textContent = "Scrivi una domanda o tocca uno dei tasti rapidi.";
-return;
-}
-if (!domandaRapida) input.value = "";
-btn.disabled = true;
-status.textContent = "⏳ Lo Chef sta leggendo la ricetta...";
-​const inCottura = !document.getElementById("view-cook").classList.contains("hidden");
-try {
-const res = await fetch("/api/chiedi-chef", {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({
-ricetta: ricettaCorrente,
-step_index: inCottura ? stepIndex : null,
-domanda,
-cronologia: chefCronologia
-})
-});
-const data = await res.json();
-if (!res.ok) {
-status.textContent = "❌ " + (data.errore || "Errore");
-} else {
-status.textContent = "";
-chefCronologia.push({ q: domanda, a: data.risposta });
-renderChatChef();
-}
-} catch (e) {
-status.textContent = "❌ Errore di connessione.";
-} finally {
-btn.disabled = false;
-}
-}
-​function resetIdeeViste() {
-ideeViste = [];
-document.getElementById("btn-idee-go").textContent = "💡 Dammi 5 Idee";
-}
-​function setPastoIdee(p) {
-pastoIdee = p;
-resetIdeeViste();
-["Colazione", "Merenda", "Pranzo", "Cena"].forEach(x => {
-document.getElementById("pasto-" + x).className = "chip" + (x === p ? " active" : "");
-});
-const selMetodo = document.getElementById("idee-metodo");
-if (p === "Colazione" || p === "Merenda") {
-selMetodo.value = "Senza cottura (A freddo)";
-} else if (selMetodo.value === "Senza cottura (A freddo)") {
-selMetodo.value = modoAttivo === "mambo" ? "mambo" : "Piano a Induzione";
-}
-}
-​function setStileIdee(s) {
-stileIdee = s;
-resetIdeeViste();
-document.getElementById("stile-normale").className = "chip" + (s === "normale" ? " active" : "");
-document.getElementById("stile-fit").className = "chip" + (s === "fit" ? " active-fit" : "");
-}
-​function toggleVeloceIdee() {
-veloceIdee = !veloceIdee;
-resetIdeeViste();
-document.getElementById("filtro-veloce").className = "chip" + (veloceIdee ? " active-fast" : "");
-}
-​function apriModale(id) {
-const defaultMetodo = modoAttivo === "mambo" ? "mambo" : "Piano a Induzione";
-if (id === "modal-idee") {
-document.getElementById("idee-status").textContent = "";
-document.getElementById("idee-results").innerHTML = "";
-document.getElementById("idee-metodo").value = defaultMetodo;
-const ora = new Date().getHours();
-if (ora >= 5 && ora < 11) setPastoIdee("Colazione");
-else if (ora >= 11 && ora < 15) setPastoIdee("Pranzo");
-else if (ora >= 15 && ora < 18) setPastoIdee("Merenda");
-else setPastoIdee("Cena");
-}
-if (id === "modal-ai") {
-document.getElementById("ai-status").textContent = "";
-document.getElementById("ai-metodo").value = defaultMetodo;
-}
-if (id === "modal-frigo") {
-document.getElementById("frigo-status").textContent = "";
-document.getElementById("frigo-metodo").value = defaultMetodo;
-}
-if (id === "modal-gz") {
-document.getElementById("gz-status").textContent = "";
-document.getElementById("gz-metodo").value = defaultMetodo;
-}
-document.getElementById(id).classList.remove("hidden");
-}
-​function chiudiModale(id) {
-document.getElementById(id).classList.add("hidden");
-}
-​function avviaDettatura(inputId, btnEl) {
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (!SpeechRecognition) {
-alert("Questo browser non supporta la dettatura vocale diretta.");
-return;
-}
-const rec = new SpeechRecognition();
-rec.lang = "it-IT";
-rec.interimResults = false;
-rec.maxAlternatives = 1;
-​btnEl.classList.add("listening");
-rec.onresult = (e) => {
-const testo = e.results[0][0].transcript;
-const el = document.getElementById(inputId);
-el.value = el.value ? (el.value + " " + testo) : testo;
-if (inputId === "search") renderGriglia();
-};
-rec.onerror = (e) => {
-if (e.error === "not-allowed") {
-alert("Microfono bloccato dal browser.");
-}
-};
-rec.onend = () => btnEl.classList.remove("listening");
-rec.start();
-}
-​async function eseguiGenerazione(richiesta, porzioni, metodo, statusElId, modalId, img = "") {
-const status = document.getElementById(statusElId);
-status.textContent = "⏳ Sto creando la ricetta con foto e dosi in ogni passaggio...";
-try {
-const res = await fetch("/api/genera", {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ richiesta, porzioni, metodo, img })
-});
-const data = await res.json();
-if (!res.ok) {
-status.textContent = "❌ " + (data.errore || "Errore sconosciuto");
-} else {
-ricette.unshift(data);
-setModo(getTipo(data));
-chiudiModale(modalId);
-apriRicetta(data.id);
-}
-} catch (e) {
-status.textContent = "❌ Errore di connessione.";
-}
-}
-​async function cercaIdee() {
-const metodo = document.getElementById("idee-metodo").value;
-const porzioni = document.getElementById("idee-porzioni").value;
-const status = document.getElementById("idee-status");
-const box = document.getElementById("idee-results");
-const btn = document.getElementById("btn-idee-go");
-​btn.disabled = true;
-box.innerHTML = "";
-status.textContent = ⏳ Cerco 5 idee nuove per ${pastoIdee.toLowerCase()}...;
-​try {
-const res = await fetch("/api/idee", {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({
-pasto: pastoIdee,
-stile: stileIdee,
-veloce: veloceIdee,
-metodo,
-escludi: ideeViste
-})
-});
-const data = await res.json();
-if (!res.ok) {
-status.textContent = "❌ " + (data.errore || "Errore");
-} else {
-data.forEach(p => {
-if (p.titolo && !ideeViste.includes(p.titolo)) {
-ideeViste.push(p.titolo);
-}
-});
-status.textContent = "Tocca l'idea che ti ispira per creare la ricetta:";
-btn.textContent = "🔄 Altre 5 Idee Diverse";
-box.innerHTML = data.map(p => <div class="res-item" onclick="scegliIdea('${p.titolo.replace(/'/g, "\\'")}', '${porzioni}', '${metodo}')"> <div class="res-info"> <h4>🍽 ${p.titolo} <span style="color:var(--accent); font-size:0.85rem;">(⏱ ${p.tempo})</span></h4> <p>${p.ingredienti_chiave || ""}</p> </div> </div>).join("");
-}
-} catch (e) {
-status.textContent = "❌ Errore di connessione.";
-} finally {
-btn.disabled = false;
-}
-}
-​async function scegliIdea(titolo, porzioni, metodo) {
-document.getElementById("idee-results").innerHTML = "";
-const extraFit = stileIdee === "fit" ? " in versione fit, bilanciata e proteica" : "";
-const extraFast = veloceIdee ? " (massimo 20 minuti totali)" : "";
-const richiesta = Prepara "${titolo}" per ${pastoIdee}${extraFit}${extraFast} con ingredienti semplici di tutti i giorni.;
-await eseguiGenerazione(richiesta, porzioni, metodo, "idee-status", "modal-idee");
-}
-​async function generaRicettaAI() {
-const richiesta = document.getElementById("ai-input").value.trim();
-const porzioni = document.getElementById("ai-porzioni").value;
-const metodo = document.getElementById("ai-metodo").value;
-if (!richiesta) {
-document.getElementById("ai-status").textContent = "Scrivi un piatto o incolla un link.";
-return;
-}
-const btn = document.getElementById("btn-gen");
-btn.disabled = true;
-await eseguiGenerazione(richiesta, porzioni, metodo, "ai-status", "modal-ai");
-document.getElementById("ai-input").value = "";
-btn.disabled = false;
-}
-​async function cercaIdeeFrigo() {
-const ingredienti = document.getElementById("frigo-input").value.trim();
-const metodo = document.getElementById("frigo-metodo").value;
-const porzioni = document.getElementById("frigo-porzioni").value;
-const status = document.getElementById("frigo-status");
-const box = document.getElementById("frigo-results");
-​if (!ingredienti) {
-status.textContent = "Scrivi o detta gli ingredienti che hai in frigo.";
-return;
-}
-const btn = document.getElementById("btn-frigo-go");
-btn.disabled = true;
-box.innerHTML = "";
-status.textContent = "⏳ Sto pensando a 3 ricette con quello che hai...";
-​try {
-const res = await fetch("/api/frigo", {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ ingredienti, metodo })
-});
-const data = await res.json();
-if (!res.ok) {
-status.textContent = "❌ " + (data.errore || "Errore");
-} else {
-status.textContent = "Tocca la proposta che ti ispira per generarla:";
-box.innerHTML = data.map(p => <div class="res-item" onclick="scegliIdeaFrigo('${p.titolo.replace(/'/g, "\\'")}', '${ingredienti.replace(/'/g, "\\'")}', '${porzioni}', '${metodo}')"> <div class="res-info"> <h4>🍽 ${p.titolo} <span style="color:var(--accent); font-size:0.85rem;">(⏱ ${p.tempo})</span></h4> <p>${p.descrizione}</p> </div> </div>).join("");
-}
-} catch (e) {
-status.textContent = "❌ Errore di connessione.";
-} finally {
-btn.disabled = false;
-}
-}
-​async function scegliIdeaFrigo(titolo, ingredienti, porzioni, metodo) {
-document.getElementById("frigo-results").innerHTML = "";
-const richiesta = Prepara "${titolo}" usando principalmente questi ingredienti che ho in frigo: ${ingredienti};
-await eseguiGenerazione(richiesta, porzioni, metodo, "frigo-status", "modal-frigo");
-}
-​async function cercaGZ() {
-const query = document.getElementById("gz-input").value.trim();
-const status = document.getElementById("gz-status");
-const box = document.getElementById("gz-results");
-​if (!query) {
-status.textContent = "Scrivi il nome di una ricetta da cercare.";
-return;
-}
-const btn = document.getElementById("btn-gz-go");
-btn.disabled = true;
-box.innerHTML = "";
-status.textContent = "⏳ Cerco su GialloZafferano...";
-​try {
-const res = await fetch("/api/cerca-gz", {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ query })
-});
-const data = await res.json();
-if (!res.ok) {
-status.textContent = "❌ " + (data.errore || "Errore");
-} else if (!data.length) {
-status.textContent = "Nessuna ricetta trovata su GialloZafferano per questa ricerca.";
-} else {
-status.textContent = "Tocca una ricetta per importarla e convertirla:";
-box.innerHTML = data.map(r => <div class="res-item" onclick="importaGZ('${r.url}', '${(r.img || "").replace(/'/g, "\\'")}')"> ${r.img ?<img src="${r.img}" alt="">: ""} <div class="res-info"> <h4>${r.titolo}</h4> <p>Tocca per convertire e salvare</p> </div> </div>).join("");
-}
-} catch (e) {
-status.textContent = "❌ Errore di connessione.";
-} finally {
-btn.disabled = false;
-}
-}
-​async function importaGZ(url, img) {
-const porzioni = document.getElementById("gz-porzioni").value;
-const metodo = document.getElementById("gz-metodo").value;
-document.getElementById("gz-results").innerHTML = "";
-await eseguiGenerazione(url, porzioni, metodo, "gz-status", "modal-gz", img);
-}
-​init();
+
+  <div id="view-home">
+    <div class="topbar">
+      <div class="logo">👨‍🍳 MamboChef</div>
+      <div class="search-wrap">
+        <input type="text" id="search" class="search" placeholder="Cerca in archivio...">
+        <button class="btn-mic" title="Detta" onclick="avviaDettatura('search', this)">🎤</button>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-idee" onclick="apriModale('modal-idee')">💡 Idee</button>
+        <button class="btn btn-ai" onclick="apriModale('modal-ai')">✨ Crea AI</button>
+        <button class="btn btn-frigo" onclick="apriModale('modal-frigo')">🧊 Svuota Frigo</button>
+        <button class="btn btn-gz" onclick="apriModale('modal-gz')">🔎 GialloZafferano</button>
+        <button class="btn" onclick="sorpresa()">🎲</button>
+      </div>
+    </div>
+
+    <div class="mode-switch">
+      <div id="tab-mambo" class="mode-btn active-mambo" onclick="setModo('mambo')">🤖 Mambo Touch</div>
+      <div id="tab-trad" class="mode-btn" onclick="setModo('tradizionale')">🍳 Induzione / Forno / Airfryer / A freddo</div>
+    </div>
+
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div id="view-ing" class="hidden">
+    <div class="topbar">
+      <button class="btn btn-sec" onclick="mostraHome()">◀ Archivio</button>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img id="ing-img" class="ing-thumb hidden" src="" alt="" onerror="this.classList.add('hidden')">
+        <h2 id="ing-titolo"></h2>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span id="ing-meta" style="color:var(--muted)"></span>
+        <button class="btn btn-ai" onclick="apriAiutoChef()">👨‍🍳 Chiedi allo Chef</button>
+      </div>
+    </div>
+    <p style="color:var(--muted)">Tocca gli ingredienti per spuntarli mentre li prepari:</p>
+    <ul class="ing-list" id="ing-list"></ul>
+    <button class="btn" style="width:100%; padding:18px; font-size:1.3rem;" onclick="iniziaCottura()">▶ INIZIA COTTURA</button>
+  </div>
+
+  <div id="view-cook" class="hidden cook-wrap">
+    <div class="cook-head">
+      <button class="btn btn-sec" onclick="mostraIngredienti()">◀ Ingredienti</button>
+      <div id="cook-titolo" style="font-weight:700; font-size:1.1rem;"></div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button class="btn btn-ai" onclick="apriAiutoChef()">👨‍🍳 Chiedi allo Chef</button>
+        <div class="step-badge" id="step-counter"></div>
+      </div>
+    </div>
+
+    <div class="cook-desc">
+      <img id="cook-img" class="cook-thumb hidden" src="" alt="" onerror="this.classList.add('hidden')">
+      <div>
+        <h2 id="step-titolo"></h2>
+        <p id="step-desc"></p>
+        <div class="badges">
+          <span class="pill" id="badge-acc"></span>
+          <span class="pill" id="badge-mis"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dials">
+      <div class="dial d-tempo"><div class="dial-label" id="lbl-1">Tempo</div><div class="dial-val" id="v-tempo">--</div></div>
+      <div class="dial d-vel"><div class="dial-label" id="lbl-2">Velocità</div><div class="dial-val" id="v-vel">--</div></div>
+      <div class="dial d-temp"><div class="dial-label" id="lbl-3">Temperatura</div><div class="dial-val" id="v-temp">--</div></div>
+      <div class="dial d-pc"><div class="dial-label" id="lbl-4">Potenza (PC)</div><div class="dial-val" id="v-pc">--</div></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-sec" onclick="cambiaStep(-1)">◀ INDIETRO</button>
+      <button class="btn" id="btn-avanti" onclick="cambiaStep(1)">AVANTI ▶</button>
+    </div>
+  </div>
+
+  <div id="modal-chef" class="modal-bg hidden">
+    <div class="modal">
+      <h2>👨‍🍳 Aiuto Chef in Diretta</h2>
+      <p id="chef-context" style="color:var(--muted); font-size:0.88rem;"></p>
+      <div class="chip-grid-2">
+        <div class="chip" onclick="inviaDomandaChef('E alla fine? Va in frigo, deve riposare o si serve subito?')">❄️ E alla fine? (frigo / riposo)</div>
+        <div class="chip" onclick="inviaDomandaChef('Spiegami meglio cosa devo fare esattamente in questo passaggio.')">🔍 Spiegami meglio questo step</div>
+        <div class="chip" onclick="inviaDomandaChef('Posso sostituire qualche ingrediente di questa ricetta con altro che ho in casa?')">🔄 Sostituire un ingrediente</div>
+        <div class="chip" onclick="inviaDomandaChef('Non si addensa o è troppo liquido/denso: come lo sistemo?')">💧 Troppo liquido / denso</div>
+      </div>
+      <div id="chef-chat" class="chef-chat hidden"></div>
+      <div id="chef-status" class="status"></div>
+      <div class="input-row">
+        <input type="text" id="chef-input" placeholder="Fai una domanda su questa ricetta..." onkeydown="if(event.key==='Enter') inviaDomandaChef()">
+        <button class="btn-mic" title="Detta" onclick="avviaDettatura('chef-input', this)">🎤</button>
+        <button class="btn btn-ai" id="btn-chef-send" onclick="inviaDomandaChef()">Chiedi</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-sec" onclick="chiudiModale('modal-chef')">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-idee" class="modal-bg hidden">
+    <div class="modal">
+      <h2>💡 Idee Veloci di Tutti i Giorni</h2>
+      <div class="chip-grid-4">
+        <div id="pasto-Colazione" class="chip" onclick="setPastoIdee('Colazione')">☕ Colazione</div>
+        <div id="pasto-Merenda" class="chip" onclick="setPastoIdee('Merenda')">🍎 Merenda</div>
+        <div id="pasto-Pranzo" class="chip" onclick="setPastoIdee('Pranzo')">🍝 Pranzo</div>
+        <div id="pasto-Cena" class="chip" onclick="setPastoIdee('Cena')">🍽️ Cena</div>
+      </div>
+      <div class="chip-grid-3">
+        <div id="stile-normale" class="chip active" onclick="setStileIdee('normale')">🏠 Tutti i giorni</div>
+        <div id="stile-fit" class="chip" onclick="setStileIdee('fit')">💪 Idee Fit</div>
+        <div id="filtro-veloce" class="chip" onclick="toggleVeloceIdee()">⚡ Sotto i 20 min</div>
+      </div>
+      <div class="modal-row">
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Dove prepari?</label>
+          <select id="idee-metodo" onchange="resetIdeeViste()">
+            <option value="Senza cottura (A freddo)">🥗 Senza cottura (A freddo)</option>
+            <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
+            <option value="Piano a Induzione">🔥 Piano a Induzione</option>
+            <option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
+            <option value="Forno">♨️ Forno</option>
+          </select>
+        </div>
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <select id="idee-porzioni">
+            <option value="1">1 persona</option>
+            <option value="2" selected>2 persone</option>
+            <option value="4">4 persone</option>
+            <option value="6">6 persone</option>
+          </select>
+        </div>
+      </div>
+      <div id="idee-status" class="status"></div>
+      <div id="idee-results" class="results-list"></div>
+      <div class="modal-actions">
+        <button class="btn btn-sec" onclick="chiudiModale('modal-idee')">Chiudi</button>
+        <button class="btn btn-idee" id="btn-idee-go" onclick="cercaIdee()">💡 Dammi 5 Idee</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-ai" class="modal-bg hidden">
+    <div class="modal">
+      <h2>✨ Crea o Importa Ricetta AI</h2>
+      <p style="color:var(--muted); font-size:0.9rem;">Scrivi o detta il piatto che vuoi preparare (oppure incolla un link).</p>
+      <div class="input-row">
+        <textarea id="ai-input" rows="2" placeholder="Es: Pasta alla carbonara, Pollo al limone..."></textarea>
+        <button class="btn-mic" title="Detta" onclick="avviaDettatura('ai-input', this)">🎤</button>
+      </div>
+      <div class="modal-row">
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Dove prepari?</label>
+          <select id="ai-metodo">
+            <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
+            <option value="Piano a Induzione">🔥 Piano a Induzione</option>
+            <option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
+            <option value="Forno">♨️ Forno</option>
+            <option value="Senza cottura (A freddo)">🥗 Senza cottura (A freddo)</option>
+          </select>
+        </div>
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <select id="ai-porzioni">
+            <option value="1">1 persona</option>
+            <option value="2" selected>2 persone</option>
+            <option value="4">4 persone</option>
+            <option value="6">6 persone</option>
+          </select>
+        </div>
+      </div>
+      <div id="ai-status" class="status"></div>
+      <div class="modal-actions">
+        <button class="btn btn-sec" onclick="chiudiModale('modal-ai')">Annulla</button>
+        <button class="btn btn-ai" id="btn-gen" onclick="generaRicettaAI()">Genera Ricetta</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-frigo" class="modal-bg hidden">
+    <div class="modal">
+      <h2>🧊 Svuota Frigo</h2>
+      <p style="color:var(--muted); font-size:0.9rem;">Scrivi o detta gli ingredienti che hai in casa: ti propongo 3 ricette tra cui scegliere.</p>
+      <div class="input-row">
+        <textarea id="frigo-input" rows="2" placeholder="Es: zucchine, pollo, ricotta, pomodorini..."></textarea>
+        <button class="btn-mic" title="Detta" onclick="avviaDettatura('frigo-input', this)">🎤</button>
+      </div>
+      <div class="modal-row">
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Dove prepari?</label>
+          <select id="frigo-metodo">
+            <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
+            <option value="Piano a Induzione">🔥 Piano a Induzione</option>
+            <option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
+            <option value="Forno">♨️ Forno</option>
+            <option value="Senza cottura (A freddo)">🥗 Senza cottura (A freddo)</option>
+          </select>
+        </div>
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <select id="frigo-porzioni">
+            <option value="1">1 persona</option>
+            <option value="2" selected>2 persone</option>
+            <option value="4">4 persone</option>
+            <option value="6">6 persone</option>
+          </select>
+        </div>
+      </div>
+      <div id="frigo-status" class="status"></div>
+      <div id="frigo-results" class="results-list"></div>
+      <div class="modal-actions">
+        <button class="btn btn-sec" onclick="chiudiModale('modal-frigo')">Chiudi</button>
+        <button class="btn btn-frigo" id="btn-frigo-go" onclick="cercaIdeeFrigo()">Trova 3 Idee</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-gz" class="modal-bg hidden">
+    <div class="modal">
+      <h2>🔎 Cerca su GialloZafferano</h2>
+      <p style="color:var(--muted); font-size:0.9rem;">Cerca una ricetta e toccala per importarla e convertirla subito.</p>
+      <div class="input-row">
+        <input type="text" id="gz-input" placeholder="Es: lasagne, tiramisù, parmigiana...">
+        <button class="btn-mic" title="Detta" onclick="avviaDettatura('gz-input', this)">🎤</button>
+        <button class="btn btn-gz" id="btn-gz-go" onclick="cercaGZ()">Cerca</button>
+      </div>
+      <div class="modal-row">
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Converti per:</label>
+          <select id="gz-metodo">
+            <option value="mambo">🤖 Mambo Touch</option>
+            <option value="Piano a Induzione">🔥 Piano a Induzione</option>
+            <option value="Friggitrice ad aria">💨 Friggitrice ad aria</option>
+            <option value="Forno">♨️ Forno</option>
+          </select>
+        </div>
+        <div>
+          <label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <select id="gz-porzioni">
+            <option value="1">1 persona</option>
+            <option value="2" selected>2 persone</option>
+            <option value="4">4 persone</option>
+            <option value="6">6 persone</option>
+          </select>
+        </div>
+      </div>
+      <div id="gz-status" class="status"></div>
+      <div id="gz-results" class="results-list"></div>
+      <div class="modal-actions">
+        <button class="btn btn-sec" onclick="chiudiModale('modal-gz')">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  let ricette = [];
+  let modoAttivo = "mambo";
+  let categoriaAttiva = "Tutte";
+  let ricettaCorrente = null;
+  let stepIndex = 0;
+
+  let pastoIdee = "Pranzo";
+  let stileIdee = "normale";
+  let veloceIdee = false;
+  let ideeViste = [];
+
+  let chefRicettaId = null;
+  let chefCronologia = [];
+
+  async function init() {
+    const res = await fetch("/api/ricette");
+    ricette = await res.json();
+    renderCategorie();
+    renderGriglia();
+    if ('wakeLock' in navigator) {
+      try { await navigator.wakeLock.request('screen'); } catch (e) {}
+    }
+  }
+
+  function getTipo(r) {
+    return r.tipo === "tradizionale" ? "tradizionale" : "mambo";
+  }
+
+  function getFotoUrl(r) {
+    if (r.img && !r.img.includes("pollinations.ai")) return r.img;
+    return "";
+  }
+
+  function setModo(m) {
+    modoAttivo = m;
+    categoriaAttiva = "Tutte";
+    document.getElementById("tab-mambo").className = "mode-btn " + (m === "mambo" ? "active-mambo" : "");
+    document.getElementById("tab-trad").className = "mode-btn " + (m === "tradizionale" ? "active-trad" : "");
+    renderCategorie();
+    renderGriglia();
+  }
+
+  function renderCategorie() {
+    const delModo = ricette.filter(r => getTipo(r) === modoAttivo);
+    const cats = ["Tutte", ...new Set(delModo.map(r => r.categoria))];
+    document.getElementById("cats").innerHTML = cats.map(c =>
+      `<div class="cat ${c === categoriaAttiva ? 'active' : ''}" onclick="setCat('${c}')">${c}</div>`
+    ).join("");
+  }
+
+  function setCat(c) {
+    categoriaAttiva = c;
+    renderCategorie();
+    renderGriglia();
+  }
+
+  function renderGriglia() {
+    const q = document.getElementById("search").value.toLowerCase();
+    const filtrate = ricette.filter(r =>
+      getTipo(r) === modoAttivo &&
+      (categoriaAttiva === "Tutte" || r.categoria === categoriaAttiva) &&
+      (r.titolo.toLowerCase().includes(q) || r.ingredienti.join(" ").toLowerCase().includes(q))
+    );
+    if (!filtrate.length) {
+      document.getElementById("grid").innerHTML = `<p style="color:var(--muted); padding:20px;">Nessuna ricetta in questa sezione. Usa "💡 Idee", "✨ Crea AI", "🧊 Svuota Frigo" o "🔎 GialloZafferano"!</p>`;
+      return;
+    }
+    document.getElementById("grid").innerHTML = filtrate.map(r => {
+      const foto = getFotoUrl(r);
+      return `
+        <div class="card ${getTipo(r) === 'tradizionale' ? 'is-trad' : ''}" onclick="apriRicetta('${r.id}')">
+          <button class="btn-del" title="Elimina ricetta" onclick="eliminaRicetta(event, '${r.id}', '${r.titolo.replace(/'/g, "\\'")}')">🗑️</button>
+          ${foto ? `<img class="card-img" src="${foto}" loading="lazy" alt="${r.titolo}" onerror="this.style.display='none'">` : ""}
+          <div class="card-body">
+            <div class="card-cat">${r.categoria}</div>
+            <h3>${r.titolo}</h3>
+            <div class="card-meta">⏱ ${r.tempo_totale} &nbsp;•&nbsp; 👤 ${r.porzioni} porzioni</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function eliminaRicetta(e, id, titolo) {
+    e.stopPropagation();
+    if (!confirm(`Vuoi eliminare "${titolo}"?`)) return;
+    try {
+      const res = await fetch(`/api/ricette/${encodeURIComponent(id)}`, { method: "DELETE" });
+      if (res.ok) {
+        ricette = ricette.filter(r => r.id !== id);
+        renderCategorie();
+        renderGriglia();
+      } else {
+        alert("Errore durante l'eliminazione.");
+      }
+    } catch (err) {
+      alert("Errore di connessione.");
+    }
+  }
+
+  document.getElementById("search").addEventListener("input", renderGriglia);
+
+  function sorpresa() {
+    const delModo = ricette.filter(r => getTipo(r) === modoAttivo);
+    if (!delModo.length) return;
+    const rand = delModo[Math.floor(Math.random() * delModo.length)];
+    apriRicetta(rand.id);
+  }
+
+  function apriRicetta(id) {
+    ricettaCorrente = ricette.find(r => r.id === id);
+    if (chefRicettaId !== id) {
+      chefRicettaId = id;
+      chefCronologia = [];
+    }
+    const foto = getFotoUrl(ricettaCorrente);
+    const ingImg = document.getElementById("ing-img");
+    if (foto) {
+      ingImg.src = foto;
+      ingImg.classList.remove("hidden");
+    } else {
+      ingImg.classList.add("hidden");
+    }
+    document.getElementById("ing-titolo").textContent = ricettaCorrente.titolo;
+    document.getElementById("ing-meta").textContent = `${ricettaCorrente.tempo_totale} • ${ricettaCorrente.porzioni} porzioni`;
+    document.getElementById("ing-list").innerHTML = ricettaCorrente.ingredienti.map(i =>
+      `<li class="ing-item" onclick="this.classList.toggle('done')">⬜ ${i}</li>`
+    ).join("");
+    mostraIngredienti();
+  }
+
+  function mostraHome() {
+    document.getElementById("view-home").classList.remove("hidden");
+    document.getElementById("view-ing").classList.add("hidden");
+    document.getElementById("view-cook").classList.add("hidden");
+  }
+
+  function mostraIngredienti() {
+    document.getElementById("view-home").classList.add("hidden");
+    document.getElementById("view-ing").classList.remove("hidden");
+    document.getElementById("view-cook").classList.add("hidden");
+  }
+
+  function iniziaCottura() {
+    stepIndex = 0;
+    document.getElementById("view-ing").classList.add("hidden");
+    document.getElementById("view-cook").classList.remove("hidden");
+    renderStep();
+  }
+
+  function renderStep() {
+    const s = ricettaCorrente.step[stepIndex];
+    const tot = ricettaCorrente.step.length;
+    const isTrad = getTipo(ricettaCorrente) === "tradizionale";
+
+    document.getElementById("cook-titolo").textContent = ricettaCorrente.titolo;
+    const foto = getFotoUrl(ricettaCorrente);
+    const cookImg = document.getElementById("cook-img");
+    if (foto) {
+      cookImg.src = foto;
+      cookImg.classList.remove("hidden");
+    } else {
+      cookImg.classList.add("hidden");
+    }
+    document.getElementById("step-counter").textContent = `Step ${stepIndex + 1} di ${tot}`;
+    document.getElementById("step-titolo").textContent = s.titolo;
+    document.getElementById("step-desc").textContent = s.descrizione;
+
+    if (isTrad) {
+      document.getElementById("badge-acc").textContent = `🍳 Utensile: ${s.accessorio}`;
+      document.getElementById("badge-mis").textContent = `📝 Dettaglio: ${s.misurino}`;
+      document.getElementById("lbl-1").textContent = "Tempo";
+      document.getElementById("lbl-2").textContent = "Strumento";
+      document.getElementById("lbl-3").textContent = (s.velocita || "").toLowerCase().includes("induz") ? "Livello (1-Boost)" : "Temperatura";
+      document.getElementById("lbl-4").textContent = "Modalità";
+    } else {
+      document.getElementById("badge-acc").textContent = `🔧 Accessorio: ${s.accessorio}`;
+      document.getElementById("badge-mis").textContent = `🥣 Misurino: ${s.misurino}`;
+      document.getElementById("lbl-1").textContent = "Tempo";
+      document.getElementById("lbl-2").textContent = "Velocità";
+      document.getElementById("lbl-3").textContent = "Temperatura";
+      document.getElementById("lbl-4").textContent = "Potenza (PC)";
+    }
+
+    document.getElementById("v-tempo").textContent = s.tempo;
+    document.getElementById("v-vel").textContent = s.velocita;
+    document.getElementById("v-temp").textContent = s.temperatura;
+    document.getElementById("v-pc").textContent = s.pc;
+    document.getElementById("btn-avanti").textContent = stepIndex === tot - 1 ? "✔ FINE RICETTA" : "AVANTI ▶";
+  }
+
+  function cambiaStep(delta) {
+    const next = stepIndex + delta;
+    if (next < 0) return;
+    if (next >= ricettaCorrente.step.length) {
+      mostraHome();
+      return;
+    }
+    stepIndex = next;
+    renderStep();
+  }
+
+  function apriAiutoChef() {
+    if (!ricettaCorrente) return;
+    const inCottura = !document.getElementById("view-cook").classList.contains("hidden");
+    document.getElementById("chef-context").textContent = inCottura
+      ? `Ricetta: ${ricettaCorrente.titolo} — Step ${stepIndex + 1} di ${ricettaCorrente.step.length}`
+      : `Ricetta: ${ricettaCorrente.titolo} — Lista ingredienti`;
+    document.getElementById("chef-status").textContent = "";
+    renderChatChef();
+    document.getElementById("modal-chef").classList.remove("hidden");
+  }
+
+  function renderChatChef() {
+    const box = document.getElementById("chef-chat");
+    if (!chefCronologia.length) {
+      box.classList.add("hidden");
+      box.innerHTML = "";
+      return;
+    }
+    box.classList.remove("hidden");
+    box.innerHTML = chefCronologia.map(m => `
+      <div class="msg-user">${escapeHtml(m.q)}</div>
+      <div class="msg-chef">👨‍🍳 ${escapeHtml(m.a)}</div>
+    `).join("");
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function escapeHtml(str) {
+    return (str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  async function inviaDomandaChef(domandaRapida) {
+    const input = document.getElementById("chef-input");
+    const domanda = (domandaRapida || input.value).trim();
+    const status = document.getElementById("chef-status");
+    const btn = document.getElementById("btn-chef-send");
+
+    if (!domanda) {
+      status.textContent = "Scrivi una domanda o tocca uno dei tasti rapidi.";
+      return;
+    }
+    if (!domandaRapida) input.value = "";
+    btn.disabled = true;
+    status.textContent = "⏳ Lo Chef sta leggendo la ricetta...";
+
+    const inCottura = !document.getElementById("view-cook").classList.contains("hidden");
+    try {
+      const res = await fetch("/api/chiedi-chef", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ricetta: ricettaCorrente,
+          step_index: inCottura ? stepIndex : null,
+          domanda,
+          cronologia: chefCronologia
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        status.textContent = "❌ " + (data.errore || "Errore");
+      } else {
+        status.textContent = "";
+        chefCronologia.push({ q: domanda, a: data.risposta });
+        renderChatChef();
+      }
+    } catch (e) {
+      status.textContent = "❌ Errore di connessione.";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function resetIdeeViste() {
+    ideeViste = [];
+    document.getElementById("btn-idee-go").textContent = "💡 Dammi 5 Idee";
+  }
+
+  function setPastoIdee(p) {
+    pastoIdee = p;
+    resetIdeeViste();
+    ["Colazione", "Merenda", "Pranzo", "Cena"].forEach(x => {
+      document.getElementById("pasto-" + x).className = "chip" + (x === p ? " active" : "");
+    });
+    const selMetodo = document.getElementById("idee-metodo");
+    if (p === "Colazione" || p === "Merenda") {
+      selMetodo.value = "Senza cottura (A freddo)";
+    } else if (selMetodo.value === "Senza cottura (A freddo)") {
+      selMetodo.value = modoAttivo === "mambo" ? "mambo" : "Piano a Induzione";
+    }
+  }
+
+  function setStileIdee(s) {
+    stileIdee = s;
+    resetIdeeViste();
+    document.getElementById("stile-normale").className = "chip" + (s === "normale" ? " active" : "");
+    document.getElementById("stile-fit").className = "chip" + (s === "fit" ? " active-fit" : "");
+  }
+
+  function toggleVeloceIdee() {
+    veloceIdee = !veloceIdee;
+    resetIdeeViste();
+    document.getElementById("filtro-veloce").className = "chip" + (veloceIdee ? " active-fast" : "");
+  }
+
+  function apriModale(id) {
+    const defaultMetodo = modoAttivo === "mambo" ? "mambo" : "Piano a Induzione";
+    if (id === "modal-idee") {
+      document.getElementById("idee-status").textContent = "";
+      document.getElementById("idee-results").innerHTML = "";
+      document.getElementById("idee-metodo").value = defaultMetodo;
+      const ora = new Date().getHours();
+      if (ora >= 5 && ora < 11) setPastoIdee("Colazione");
+      else if (ora >= 11 && ora < 15) setPastoIdee("Pranzo");
+      else if (ora >= 15 && ora < 18) setPastoIdee("Merenda");
+      else setPastoIdee("Cena");
+    }
+    if (id === "modal-ai") {
+      document.getElementById("ai-status").textContent = "";
+      document.getElementById("ai-metodo").value = defaultMetodo;
+    }
+    if (id === "modal-frigo") {
+      document.getElementById("frigo-status").textContent = "";
+      document.getElementById("frigo-metodo").value = defaultMetodo;
+    }
+    if (id === "modal-gz") {
+      document.getElementById("gz-status").textContent = "";
+      document.getElementById("gz-metodo").value = defaultMetodo;
+    }
+    document.getElementById(id).classList.remove("hidden");
+  }
+
+  function chiudiModale(id) {
+    document.getElementById(id).classList.add("hidden");
+  }
+
+  function avviaDettatura(inputId, btnEl) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert("Questo browser non supporta la dettatura vocale diretta.");
+      return;
+    }
+    const rec = new SpeechRecognition();
+    rec.lang = "it-IT";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+
+    btnEl.classList.add("listening");
+    rec.onresult = (e) => {
+      const testo = e.results[0][0].transcript;
+      const el = document.getElementById(inputId);
+      el.value = el.value ? (el.value + " " + testo) : testo;
+      if (inputId === "search") renderGriglia();
+    };
+    rec.onerror = (e) => {
+      if (e.error === "not-allowed") {
+        alert("Microfono bloccato dal browser.");
+      }
+    };
+    rec.onend = () => btnEl.classList.remove("listening");
+    rec.start();
+  }
+
+  async function eseguiGenerazione(richiesta, porzioni, metodo, statusElId, modalId, img = "") {
+    const status = document.getElementById(statusElId);
+    status.textContent = "⏳ Sto creando la ricetta con foto e dosi in ogni passaggio...";
+    try {
+      const res = await fetch("/api/genera", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ richiesta, porzioni, metodo, img })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        status.textContent = "❌ " + (data.errore || "Errore sconosciuto");
+      } else {
+        ricette.unshift(data);
+        setModo(getTipo(data));
+        chiudiModale(modalId);
+        apriRicetta(data.id);
+      }
+    } catch (e) {
+      status.textContent = "❌ Errore di connessione.";
+    }
+  }
+
+  async function cercaIdee() {
+    const metodo = document.getElementById("idee-metodo").value;
+    const porzioni = document.getElementById("idee-porzioni").value;
+    const status = document.getElementById("idee-status");
+    const box = document.getElementById("idee-results");
+    const btn = document.getElementById("btn-idee-go");
+
+    btn.disabled = true;
+    box.innerHTML = "";
+    status.textContent = `⏳ Cerco 5 idee nuove per ${pastoIdee.toLowerCase()}...`;
+
+    try {
+      const res = await fetch("/api/idee", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pasto: pastoIdee,
+          stile: stileIdee,
+          veloce: veloceIdee,
+          metodo,
+          escludi: ideeViste
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        status.textContent = "❌ " + (data.errore || "Errore");
+      } else {
+        data.forEach(p => {
+          if (p.titolo && !ideeViste.includes(p.titolo)) {
+            ideeViste.push(p.titolo);
+          }
+        });
+        status.textContent = "Tocca l'idea che ti ispira per creare la ricetta:";
+        btn.textContent = "🔄 Altre 5 Idee Diverse";
+        box.innerHTML = data.map(p => `
+          <div class="res-item" onclick="scegliIdea('${p.titolo.replace(/'/g, "\\'")}', '${porzioni}', '${metodo}')">
+            <div class="res-info">
+              <h4>🍽 ${p.titolo} <span style="color:var(--accent); font-size:0.85rem;">(⏱ ${p.tempo})</span></h4>
+              <p>${p.ingredienti_chiave || ""}</p>
+            </div>
+          </div>
+        `).join("");
+      }
+    } catch (e) {
+      status.textContent = "❌ Errore di connessione.";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function scegliIdea(titolo, porzioni, metodo) {
+    document.getElementById("idee-results").innerHTML = "";
+    const extraFit = stileIdee === "fit" ? " in versione fit, bilanciata e proteica" : "";
+    const extraFast = veloceIdee ? " (massimo 20 minuti totali)" : "";
+    const richiesta = `Prepara "${titolo}" per ${pastoIdee}${extraFit}${extraFast} con ingredienti semplici di tutti i giorni.`;
+    await eseguiGenerazione(richiesta, porzioni, metodo, "idee-status", "modal-idee");
+  }
+
+  async function generaRicettaAI() {
+    const richiesta = document.getElementById("ai-input").value.trim();
+    const porzioni = document.getElementById("ai-porzioni").value;
+    const metodo = document.getElementById("ai-metodo").value;
+    if (!richiesta) {
+      document.getElementById("ai-status").textContent = "Scrivi un piatto o incolla un link.";
+      return;
+    }
+    const btn = document.getElementById("btn-gen");
+    btn.disabled = true;
+    await eseguiGenerazione(richiesta, porzioni, metodo, "ai-status", "modal-ai");
+    document.getElementById("ai-input").value = "";
+    btn.disabled = false;
+  }
+
+  async function cercaIdeeFrigo() {
+    const ingredienti = document.getElementById("frigo-input").value.trim();
+    const metodo = document.getElementById("frigo-metodo").value;
+    const porzioni = document.getElementById("frigo-porzioni").value;
+    const status = document.getElementById("frigo-status");
+    const box = document.getElementById("frigo-results");
+
+    if (!ingredienti) {
+      status.textContent = "Scrivi o detta gli ingredienti che hai in frigo.";
+      return;
+    }
+    const btn = document.getElementById("btn-frigo-go");
+    btn.disabled = true;
+    box.innerHTML = "";
+    status.textContent = "⏳ Sto pensando a 3 ricette con quello che hai...";
+
+    try {
+      const res = await fetch("/api/frigo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ingredienti, metodo })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        status.textContent = "❌ " + (data.errore || "Errore");
+      } else {
+        status.textContent = "Tocca la proposta che ti ispira per generarla:";
+        box.innerHTML = data.map(p => `
+          <div class="res-item" onclick="scegliIdeaFrigo('${p.titolo.replace(/'/g, "\\'")}', '${ingredienti.replace(/'/g, "\\'")}', '${porzioni}', '${metodo}')">
+            <div class="res-info">
+              <h4>🍽 ${p.titolo} <span style="color:var(--accent); font-size:0.85rem;">(⏱ ${p.tempo})</span></h4>
+              <p>${p.descrizione}</p>
+            </div>
+          </div>
+        `).join("");
+      }
+    } catch (e) {
+      status.textContent = "❌ Errore di connessione.";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function scegliIdeaFrigo(titolo, ingredienti, porzioni, metodo) {
+    document.getElementById("frigo-results").innerHTML = "";
+    const richiesta = `Prepara "${titolo}" usando principalmente questi ingredienti che ho in frigo: ${ingredienti}`;
+    await eseguiGenerazione(richiesta, porzioni, metodo, "frigo-status", "modal-frigo");
+  }
+
+  async function cercaGZ() {
+    const query = document.getElementById("gz-input").value.trim();
+    const status = document.getElementById("gz-status");
+    const box = document.getElementById("gz-results");
+
+    if (!query) {
+      status.textContent = "Scrivi il nome di una ricetta da cercare.";
+      return;
+    }
+    const btn = document.getElementById("btn-gz-go");
+    btn.disabled = true;
+    box.innerHTML = "";
+    status.textContent = "⏳ Cerco su GialloZafferano...";
+
+    try {
+      const res = await fetch("/api/cerca-gz", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        status.textContent = "❌ " + (data.errore || "Errore");
+      } else if (!data.length) {
+        status.textContent = "Nessuna ricetta trovata su GialloZafferano per questa ricerca.";
+      } else {
+        status.textContent = "Tocca una ricetta per importarla e convertirla:";
+        box.innerHTML = data.map(r => `
+          <div class="res-item" onclick="importaGZ('${r.url}', '${(r.img || "").replace(/'/g, "\\'")}')">
+            ${r.img ? `<img src="${r.img}" alt="">` : ""}
+            <div class="res-info">
+              <h4>${r.titolo}</h4>
+              <p>Tocca per convertire e salvare</p>
+            </div>
+          </div>
+        `).join("");
+      }
+    } catch (e) {
+      status.textContent = "❌ Errore di connessione.";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function importaGZ(url, img) {
+    const porzioni = document.getElementById("gz-porzioni").value;
+    const metodo = document.getElementById("gz-metodo").value;
+    document.getElementById("gz-results").innerHTML = "";
+    await eseguiGenerazione(url, porzioni, metodo, "gz-status", "modal-gz", img);
+  }
+
+  init();
 </script>
 </body>
 </html>
