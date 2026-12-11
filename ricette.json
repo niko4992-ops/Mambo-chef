@@ -1,5 +1,65 @@
 [
   {
+    "id": "frittata-al-forno-con-salsiccia-e-pomodorini-46",
+    "tipo": "tradizionale",
+    "titolo": "Frittata al forno con salsiccia e pomodorini",
+    "categoria": "Secondi",
+    "tempo_totale": "25 min",
+    "porzioni": 1,
+    "ingredienti": [
+      "2 uova",
+      "1 salsiccia",
+      "50 g di pomodorini",
+      "20 g di grana padano grattugiato",
+      "1 cucchiaio di olio extravergine d'oliva",
+      "Sale q.b.",
+      "Pepe q.b."
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione della salsiccia",
+        "descrizione": "Elimina il budello dalla salsiccia (70 g), sbriciolala e falla rosolare in padella con l'olio extravergine d'oliva (10 g) a fuoco vivace.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "5 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 7",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Taglio dei pomodorini",
+        "descrizione": "Lava e taglia i pomodorini (50 g) a metà, poi uniscili alla salsiccia in padella per farli insaporire brevemente.",
+        "accessorio": "Padella antiaderente",
+        "misurino": "Senza coperchio",
+        "tempo": "3 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 5",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Preparazione del composto di uova",
+        "descrizione": "In una ciotola sbatti le uova (120 g) con un pizzico di sale, un pizzico di pepe e il grana padano grattugiato (20 g).",
+        "accessorio": "Ciotola",
+        "misurino": "--",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Sbatte"
+      },
+      {
+        "titolo": "Assemblaggio e cottura in forno",
+        "descrizione": "Unisci la salsiccia e i pomodorini cotti al composto di uova sbattute, versa tutto in una teglia rivestita di carta forno e cuoci in forno.",
+        "accessorio": "Teglia forno",
+        "misurino": "Carta forno",
+        "tempo": "15 min",
+        "velocita": "Forno",
+        "temperatura": "180°C",
+        "pc": "Statico"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/239-23949/Frittata-al-forno_360x300.jpg"
+  },
+  {
     "id": "budino-di-dolce-natalizio-45",
     "tipo": "mambo",
     "titolo": "Budino di Dolce Natalizio",
