@@ -1,5 +1,52 @@
 [
   {
+    "id": "ricotta-fresca-lavorata-con-zucchero-e-cacao-47",
+    "tipo": "tradizionale",
+    "titolo": "Ricotta fresca lavorata con zucchero e cacao",
+    "categoria": "Dolci",
+    "tempo_totale": "5 min",
+    "porzioni": 1,
+    "ingredienti": [
+      "Ricotta vaccina fresca 150 g",
+      "Zucchero a velo 20 g",
+      "Cacao amaro in polvere 10 g",
+      "Gocce di cioccolato 10 g"
+    ],
+    "step": [
+      {
+        "titolo": "Lavorazione della ricotta",
+        "descrizione": "Metti la ricotta vaccina fresca (150 g) in una ciotola capiente e lavorala energicamente con un cucchiaio fino a renderla cremosa.",
+        "accessorio": "Ciotola e cucchiaio",
+        "misurino": "A freddo",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Aggiunta degli ingredienti",
+        "descrizione": "Aggiungi alla crema di ricotta lo zucchero a velo (20 g) e il cacao amaro in polvere (10 g), continuando a mescolare bene per integrarli senza grumi.",
+        "accessorio": "Ciotola e cucchiaio",
+        "misurino": "A freddo",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Guarnizione e servizio",
+        "descrizione": "Completa la preparazione aggiungendo le gocce di cioccolato (10 g), dai un'ultima mescolata e servi la crema di ricotta direttamente in tavola.",
+        "accessorio": "Piatto o coppetta",
+        "misurino": "--",
+        "tempo": "1 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Assembla"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/153-15358/Crostata-al-cacao-con-crema-alla-ricotta-e-cioccolato_360x300.jpg"
+  },
+  {
     "id": "frittata-al-forno-con-salsiccia-e-pomodorini-46",
     "tipo": "tradizionale",
     "titolo": "Frittata al forno con salsiccia e pomodorini",
