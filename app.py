@@ -142,6 +142,16 @@ def api_ricette():
         salva_ricette(ricette, "Aggiornamento foto reali GialloZafferano")
     return jsonify(ricette)
 
+@app.route("/api/ricette/<ricetta_id>", methods=["DELETE"])
+def api_elimina_ricetta(ricetta_id):
+    ricette = carica_ricette()
+    trovata = next((r for r in ricette if r.get("id") == ricetta_id), None)
+    if not trovata:
+        return jsonify({"errore": "Ricetta non trovata."}), 404
+    nuove = [r for r in ricette if r.get("id") != ricetta_id]
+    salva_ricette(nuove, f"Eliminata: {trovata.get('titolo', ricetta_id)}")
+    return jsonify({"ok": True})
+
 @app.route("/api/idee", methods=["POST"])
 def api_idee():
     data = request.json or {}
