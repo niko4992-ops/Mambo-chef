@@ -1,5 +1,66 @@
 [
   {
+    "id": "cosce-di-pollo-al-vapore-con-crema-di-verdure-46",
+    "tipo": "mambo",
+    "titolo": "Cosce di pollo al vapore con crema di verdure",
+    "categoria": "Fit & Proteici",
+    "tempo_totale": "35 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "4 cosce di pollo",
+      "2 patate medie",
+      "1 zucchina",
+      "1 carota",
+      "700 ml di acqua",
+      "20 ml di olio extravergine d'oliva",
+      "1 pizzico di sale",
+      "1 pizzico di pepe"
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione verdure",
+        "descrizione": "Pulisci e taglia le patate (200 g), la zucchina (150 g) e la carota (100 g) a pezzi grossolani, quindi inseriscile nella caraffa del Mambo insieme all'acqua (700 ml) e al sale (5 g).",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "--",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Posizionamento vaporiera e pollo",
+        "descrizione": "Condisci le cosce di pollo (400 g) con un pizzico di sale (3 g), un pizzico di pepe (1 g) e l'olio extravergine d'oliva (20 ml), poi disponile all'interno della vaporiera a 2 livelli. Chiudi la vaporiera con il suo coperchio e posizionala sopra la caraffa del Mambo.",
+        "accessorio": "Vaporiera",
+        "misurino": "Chiuso",
+        "tempo": "30 min",
+        "velocita": "0",
+        "temperatura": "120°C",
+        "pc": "10"
+      },
+      {
+        "titolo": "Frullatura crema di verdure",
+        "descrizione": "A fine cottura, rimuovi con attenzione la vaporiera e metti da parte le cosce di pollo cotte. Rimuovi la vaporiera, lascia le verdure bollite con la loro acqua di cottura nella caraffa e aziona il Mambo per frullarle.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "1 min",
+        "velocita": "8",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Impiattamento",
+        "descrizione": "Versa la crema di verdure calda nei piatti fondi e adagia sopra le cosce di pollo al vapore. Servi subito.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "--",
+        "velocita": "--",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/286-28679/Involtini-primavera-di-pollo-e-verdure_360x300.jpg"
+  },
+  {
     "id": "dolce-pane-di-coniglio-cinese-con-crema-45",
     "tipo": "mambo",
     "titolo": "Dolce pane di coniglio cinese con crema",
