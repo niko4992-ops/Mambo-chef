@@ -142,68 +142,6 @@
     "img": "https://www.giallozafferano.it/images/232-23218/Panini-cinesi-al-vapore-mantou_360x300.jpg"
   },
   {
-    "id": "pan-coniglio-cinese-con-crema-44",
-    "tipo": "mambo",
-    "titolo": "Pan Coniglio Cinese con Crema",
-    "categoria": "Secondi",
-    "tempo_totale": "45 min",
-    "porzioni": 2,
-    "ingredienti": [
-      "Carne di coniglio disossata (300 g)",
-      "Farina di mais (30 g)",
-      "Acqua (600 ml)",
-      "Latte di cocco (150 ml)",
-      "Olio di semi (30 ml)",
-      "Salsa di soia (20 ml)",
-      "Zenzero fresco (10 g)",
-      "Cipollotto (1 pz)",
-      "Sale q.b."
-    ],
-    "step": [
-      {
-        "titolo": "Preparazione marinatura",
-        "descrizione": "Nel bacio pulito inserisci il coniglio a pezzi (300 g), la salsa di soia (20 ml) e lo zenzero fresco grattugiato (10 g). Lascia insaporire.",
-        "accessorio": "Nessuno (ciotola)",
-        "misurino": "Chiuso",
-        "tempo": "--",
-        "velocita": "0",
-        "temperatura": "--",
-        "pc": "--"
-      },
-      {
-        "titolo": "Cottura a vapore",
-        "descrizione": "Versa l'acqua (600 ml) nella caraffa, posiziona la vaporiera con il coniglio marinato (300 g) e il cipollotto tagliato a metà (1 pz). Avvia la cottura.",
-        "accessorio": "Vaporiera",
-        "misurino": "Chiuso",
-        "tempo": "25 min",
-        "velocita": "0",
-        "temperatura": "120°C",
-        "pc": "10"
-      },
-      {
-        "titolo": "Preparazione crema",
-        "descrizione": "Svuota la caraffa dall'acqua residua. Inserisci il MamboMix, aggiungi il latte di cocco (150 ml), la farina di mais (30 g) e un pizzico di sale (2 g) per creare la crema.",
-        "accessorio": "MamboMix",
-        "misurino": "Appoggiato",
-        "tempo": "5 min",
-        "velocita": "2",
-        "temperatura": "90°C",
-        "pc": "5"
-      },
-      {
-        "titolo": "Assemblaggio finale",
-        "descrizione": "Disponi il coniglio cotto al vapore nei piatti e irroralo con la crema al latte di cocco calda preparata.",
-        "accessorio": "Nessuno (ciotola)",
-        "misurino": "--",
-        "tempo": "--",
-        "velocita": "0",
-        "temperatura": "--",
-        "pc": "--"
-      }
-    ],
-    "img": "https://www.giallozafferano.it/images/1-155/Coniglio-alla-Ligure_360x300.jpg"
-  },
-  {
     "id": "frittata-al-forno-con-patate-e-pancetta-43",
     "tipo": "tradizionale",
     "titolo": "Frittata al forno con patate e pancetta",
