@@ -4,179 +4,562 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MamboChef</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #111315;
-      --card: #1c1f24;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #10b981;
-      --trad: #f97316;
-      --ai: #6366f1;
-      --idee: #ec4899;
-      --frigo: #0ea5e9;
-      --gz: #eab308;
-      --tempo: #38bdf8;
-      --vel: #f59e0b;
-      --temp: #ef4444;
-      --pc: #a855f7;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-soft: #F3ECE3;
+      --border: #E8DDD1;
+      --text: #2C221E;
+      --muted: #7A6B63;
+      --sage: #3D6B52;
+      --sage-soft: #E8F2EC;
+      --terracotta: #C85A32;
+      --terracotta-soft: #FBECE6;
 
-    .topbar { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; }
-    .logo { font-size: 1.5rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
-    .search-wrap { flex: 1; min-width: 170px; max-width: 280px; display: flex; gap: 6px; }
-    .search { flex: 1; padding: 10px 14px; border-radius: 12px; border: 1px solid #333; background: var(--card); color: #fff; font-size: 0.98rem; }
-    .btn { padding: 10px 14px; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #052e16; white-space: nowrap; }
-    .btn-ai { background: var(--ai); color: #fff; }
-    .btn-idee { background: var(--idee); color: #fff; }
-    .btn-frigo { background: var(--frigo); color: #082f49; }
-    .btn-gz { background: var(--gz); color: #422006; }
-    .btn-sec { background: #2d323b; color: #fff; }
-    .btn-mic { background: #2d323b; color: #fff; padding: 10px 13px; border-radius: 12px; border: 1px solid #444; font-size: 1.05rem; cursor: pointer; }
-    .btn-mic.listening { background: #ef4444; border-color: #ef4444; animation: pulse 1s infinite; }
+      --btn-idee-bg: #FDECE8;
+      --btn-idee-txt: #B83E2B;
+      --btn-ai-bg: #F1ECFE;
+      --btn-ai-txt: #5B3FD9;
+      --btn-frigo-bg: #E3F3FA;
+      --btn-frigo-txt: #0D6B94;
+      --btn-gz-bg: #FDF2CE;
+      --btn-gz-txt: #8A5A00;
+
+      --tempo: #0D6B94;
+      --tempo-bg: #E8F4FA;
+      --vel: #B86B00;
+      --vel-bg: #FEF5E4;
+      --temp: #C8442B;
+      --temp-bg: #FDECE8;
+      --pc: #6D3FB8;
+      --pc-bg: #F3EEFC;
+
+      --shadow-sm: 0 2px 8px rgba(74, 52, 38, 0.05);
+      --shadow-md: 0 8px 24px rgba(74, 52, 38, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Top Header */
+    .topbar-wrap {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 12px 20px;
+    }
+    .topbar {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--terracotta);
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .search-wrap {
+      flex: 1;
+      min-width: 190px;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2px 6px 2px 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-wrap:focus-within {
+      background: var(--surface);
+      border-color: var(--terracotta);
+    }
+    .search {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.96rem;
+      padding: 9px 6px;
+      outline: none;
+    }
+    .search::placeholder { color: var(--muted); }
+
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      padding: 10px 15px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--sage);
+      color: #FFFFFF;
+      white-space: nowrap;
+      transition: transform 0.12s, box-shadow 0.15s, filter 0.15s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-idee { background: var(--btn-idee-bg); color: var(--btn-idee-txt); border-color: #F7D4CB; }
+    .btn-ai { background: var(--btn-ai-bg); color: var(--btn-ai-txt); border-color: #DDD4FC; }
+    .btn-frigo { background: var(--btn-frigo-bg); color: var(--btn-frigo-txt); border-color: #C4E4F2; }
+    .btn-gz { background: var(--btn-gz-bg); color: var(--btn-gz-txt); border-color: #F4DF9B; }
+    .btn-dice { background: var(--surface); color: var(--text); border-color: var(--border); padding: 10px 13px; }
+    .btn-sec { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-chef { background: var(--terracotta); color: #FFFFFF; box-shadow: 0 4px 12px rgba(200, 90, 50, 0.25); }
+    .btn-mic {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    .btn-mic-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    .btn-mic.listening, .btn-mic-box.listening {
+      background: #DC2626;
+      color: #fff;
+      border-color: #DC2626;
+      animation: pulse 1s infinite;
+    }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 
-    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .mode-btn { padding: 12px; border-radius: 14px; border: 2px solid #2b303a; background: var(--card); color: var(--muted); font-size: 1.02rem; font-weight: 800; cursor: pointer; text-align: center; }
-    .mode-btn.active-mambo { border-color: var(--accent); color: var(--accent); background: rgba(16,185,129,0.12); }
-    .mode-btn.active-trad { border-color: var(--trad); color: var(--trad); background: rgba(249,115,22,0.12); }
+    /* Main Container */
+    .container { max-width: 1220px; margin: 0 auto; padding: 20px; }
 
-    .cats { display: flex; gap: 10px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 4px; }
-    .cat { padding: 9px 16px; border-radius: 999px; background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer; border: 1px solid #2d323b; white-space: nowrap; }
-    .cat.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    /* Mode Switcher */
+    .mode-switch-wrap { display: flex; justify-content: center; margin-bottom: 18px; }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 560px;
+    }
+    .mode-btn {
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s;
+    }
+    .mode-btn.active-mambo {
+      background: var(--surface);
+      color: var(--sage);
+      box-shadow: var(--shadow-sm);
+    }
+    .mode-btn.active-trad {
+      background: var(--surface);
+      color: var(--terracotta);
+      box-shadow: var(--shadow-sm);
+    }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-    .card { position: relative; background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid #2b303a; cursor: pointer; transition: transform 0.15s; display: flex; flex-direction: column; }
-    .card:active { transform: scale(0.98); }
-    .btn-del { position: absolute; top: 8px; right: 8px; background: rgba(17, 19, 21, 0.82); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.45); border-radius: 10px; padding: 6px 9px; font-size: 0.95rem; cursor: pointer; z-index: 2; }
-    .btn-del:active { transform: scale(0.92); }
-    .card-img { width: 100%; height: 145px; object-fit: cover; background: #14171c; display: block; }
-    .card-body { padding: 14px 16px; }
-    .card-cat { font-size: 0.78rem; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-    .card.is-trad .card-cat { color: var(--trad); }
-    .card h3 { font-size: 1.18rem; margin: 5px 0 7px; }
-    .card-meta { color: var(--muted); font-size: 0.9rem; }
+    /* Categories */
+    .cats {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      margin-bottom: 22px;
+      padding: 2px 0 6px;
+      justify-content: flex-start;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .cat.active {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+      box-shadow: 0 3px 10px rgba(61, 107, 82, 0.22);
+    }
+
+    /* Recipe Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      position: relative;
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.16s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .card:active { transform: scale(0.985); }
+    .card-img-wrap { width: 100%; height: 175px; background: var(--surface-soft); overflow: hidden; }
+    .card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .btn-del {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--terracotta);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .btn-del:active { transform: scale(0.9); }
+    .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .card-cat {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+    .card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.24rem;
+      line-height: 1.28;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .card-meta { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
 
     .hidden { display: none !important; }
-    .ing-thumb { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; background: #14171c; flex-shrink: 0; }
-    .ing-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 16px 0 22px; }
-    .ing-item { background: var(--card); padding: 14px 16px; border-radius: 12px; font-size: 1.08rem; cursor: pointer; display: flex; align-items: center; gap: 10px; }
-    .ing-item.done { opacity: 0.45; text-decoration: line-through; }
 
-    .cook-wrap { display: flex; flex-direction: column; height: calc(100vh - 32px); justify-content: space-between; gap: 14px; }
-    .cook-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .step-badge { background: #262b33; padding: 8px 14px; border-radius: 10px; font-weight: 700; color: var(--accent); }
-    .cook-desc { background: var(--card); padding: 14px 18px; border-radius: 16px; border-left: 5px solid var(--accent); display: flex; gap: 16px; align-items: center; }
-    .cook-thumb { width: 110px; height: 110px; object-fit: cover; border-radius: 12px; flex-shrink: 0; background: #14171c; }
-    .cook-desc h2 { font-size: 1.35rem; margin-bottom: 6px; }
-    .cook-desc p { font-size: 1.15rem; line-height: 1.45; color: #e5e7eb; }
-    .badges { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
-    .pill { background: #2a303c; padding: 6px 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; }
+    /* Ingredients View */
+    .sub-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ing-title-wrap { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 220px; }
+    .ing-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); flex-shrink: 0; }
+    .ing-title-wrap h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.55rem; color: var(--text); }
+    .ing-meta-line { color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+    .ing-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 11px; margin: 16px 0 24px; }
+    .ing-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 1.04rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .ing-item.done { opacity: 0.5; text-decoration: line-through; background: var(--surface-soft); }
 
-    .dials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .dial { background: var(--card); border-radius: 20px; padding: 16px 10px; text-align: center; border: 2px solid #2b303a; }
-    .dial-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
-    .dial-val { font-size: 1.85rem; font-weight: 900; margin-top: 6px; word-break: break-word; }
-    .d-tempo { border-color: var(--tempo); } .d-tempo .dial-val { color: var(--tempo); }
-    .d-vel { border-color: var(--vel); } .d-vel .dial-val { color: var(--vel); }
-    .d-temp { border-color: var(--temp); } .d-temp .dial-val { color: var(--temp); }
-    .d-pc { border-color: var(--pc); } .d-pc .dial-val { color: var(--pc); }
+    /* Cooking View */
+    .cook-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .cook-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .cook-title-main { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.25rem; color: var(--text); }
+    .step-badge {
+      background: var(--sage-soft);
+      color: var(--sage);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .cook-desc {
+      background: var(--surface);
+      padding: 18px 22px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--terracotta);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .cook-thumb { width: 124px; height: 124px; object-fit: cover; border-radius: 14px; flex-shrink: 0; border: 1px solid var(--border); }
+    .cook-desc h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.48rem; margin-bottom: 8px; color: var(--text); }
+    .cook-desc p { font-size: 1.15rem; line-height: 1.5; color: #3D312B; }
+    .badges { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .dials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .dial {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px 12px;
+      text-align: center;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .dial-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.9px; color: var(--muted); font-weight: 700; }
+    .dial-val { font-size: 1.85rem; font-weight: 800; margin-top: 6px; word-break: break-word; }
+    .d-tempo { border-color: #B9DEF0; background: var(--tempo-bg); } .d-tempo .dial-val { color: var(--tempo); }
+    .d-vel { border-color: #F5DCA8; background: var(--vel-bg); } .d-vel .dial-val { color: var(--vel); }
+    .d-temp { border-color: #F4C4BA; background: var(--temp-bg); } .d-temp .dial-val { color: var(--temp); }
+    .d-pc { border-color: #DACBF4; background: var(--pc-bg); } .d-pc .dial-val { color: var(--pc); }
 
     .nav-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; }
-    .nav-btns button { padding: 18px; font-size: 1.25rem; border-radius: 16px; }
+    .nav-btns button { padding: 18px; font-size: 1.2rem; border-radius: 16px; }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 99; overflow-y: auto; }
-    .modal { background: var(--card); border: 1px solid #333; border-radius: 20px; padding: 20px; width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto; }
-    .modal h2 { font-size: 1.3rem; }
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 34, 30, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 99;
+      overflow-y: auto;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(44, 34, 30, 0.22);
+    }
+    .modal h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.45rem; color: var(--text); }
     .input-row { display: flex; gap: 8px; align-items: flex-start; }
-    .modal textarea, .modal input[type="text"], .modal select { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid #3f4550; background: #111315; color: #fff; font-size: 1rem; }
+    .modal textarea, .modal input[type="text"], .modal select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+    }
+    .modal textarea:focus, .modal input[type="text"]:focus, .modal select:focus {
+      border-color: var(--terracotta);
+      background: var(--surface);
+    }
     .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; flex-wrap: wrap; }
-    .status { color: var(--tempo); font-size: 0.95rem; font-weight: 600; min-height: 20px; }
+    .status { color: var(--terracotta); font-size: 0.94rem; font-weight: 600; min-height: 20px; }
 
     .chip-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .chip-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .chip-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .chip { padding: 10px 8px; border-radius: 12px; border: 2px solid #2f3540; background: #14171c; color: var(--muted); font-weight: 700; font-size: 0.9rem; cursor: pointer; text-align: center; }
-    .chip:active { transform: scale(0.97); }
-    .chip.active { border-color: var(--idee); color: #fff; background: rgba(236,72,153,0.18); }
-    .chip.active-fit { border-color: var(--accent); color: var(--accent); background: rgba(16,185,129,0.16); }
-    .chip.active-fast { border-color: var(--vel); color: var(--vel); background: rgba(245,158,11,0.16); }
-
-    .chef-chat { display: flex; flex-direction: column; gap: 10px; max-height: 260px; overflow-y: auto; padding: 10px; background: #111315; border-radius: 14px; border: 1px solid #2b303a; }
-    .msg-user { align-self: flex-end; background: var(--ai); color: #fff; padding: 9px 13px; border-radius: 14px 14px 4px 14px; max-width: 85%; font-size: 0.96rem; }
-    .msg-chef { align-self: flex-start; background: #232830; color: #f3f4f6; padding: 10px 14px; border-radius: 14px 14px 14px 4px; max-width: 92%; font-size: 0.98rem; line-height: 1.45; border-left: 3px solid var(--accent); white-space: pre-line; }
+    .chip {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .chip.active { border-color: var(--terracotta); color: var(--terracotta); background: var(--terracotta-soft); }
+    .chip.active-fit { border-color: var(--sage); color: var(--sage); background: var(--sage-soft); }
+    .chip.active-fast { border-color: var(--vel); color: var(--vel); background: var(--vel-bg); }
 
     .results-list { display: flex; flex-direction: column; gap: 10px; }
-    .res-item { background: #14171c; border: 1px solid #2f3540; border-radius: 14px; padding: 12px; display: flex; gap: 12px; align-items: center; cursor: pointer; }
-    .res-item:active { transform: scale(0.98); }
+    .res-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .res-item:hover { border-color: var(--terracotta); background: var(--surface); }
+    .res-item:active { transform: scale(0.985); }
     .res-item img { width: 68px; height: 68px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
-    .res-info h4 { font-size: 1.05rem; margin-bottom: 4px; color: #fff; }
+    .res-info h4 { font-size: 1.03rem; margin-bottom: 4px; color: var(--text); }
     .res-info p { font-size: 0.88rem; color: var(--muted); }
 
-    @media (max-width: 700px) {
+    /* Chef Assistant Modal */
+    .quick-prompts { display: flex; flex-wrap: wrap; gap: 7px; }
+    .quick-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quick-btn:hover { border-color: var(--terracotta); color: var(--terracotta); background: var(--terracotta-soft); }
+    .chef-chat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 130px;
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg { padding: 10px 13px; border-radius: 12px; font-size: 0.95rem; line-height: 1.45; max-width: 90%; }
+    .msg-user { align-self: flex-end; background: var(--sage); color: #fff; }
+    .msg-chef { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+
+    @media (max-width: 720px) {
+      .topbar-wrap { padding: 10px 14px; }
+      .container { padding: 14px; }
       .dials { grid-template-columns: repeat(2, 1fr); }
-      .cook-wrap { height: auto; }
+      .cook-wrap { min-height: auto; padding: 14px; }
       .cook-desc { flex-direction: column; align-items: flex-start; }
-      .cook-thumb { width: 100%; height: 150px; }
+      .cook-thumb { width: 100%; height: 160px; }
       .chip-grid-4 { grid-template-columns: repeat(2, 1fr); }
       .chip-grid-3 { grid-template-columns: 1fr; }
-      .chip-grid-2 { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <div id="view-home">
-    <div class="topbar">
-      <div class="logo">👨‍🍳 MamboChef</div>
-      <div class="search-wrap">
-        <input type="text" id="search" class="search" placeholder="Cerca in archivio...">
-        <button class="btn-mic" title="Detta" onclick="avviaDettatura('search', this)">🎤</button>
-      </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn btn-idee" onclick="apriModale('modal-idee')">💡 Idee</button>
-        <button class="btn btn-ai" onclick="apriModale('modal-ai')">✨ Crea AI</button>
-        <button class="btn btn-frigo" onclick="apriModale('modal-frigo')">🧊 Svuota Frigo</button>
-        <button class="btn btn-gz" onclick="apriModale('modal-gz')">🔎 GialloZafferano</button>
-        <button class="btn" onclick="sorpresa()">🎲</button>
+    <div class="topbar-wrap">
+      <div class="topbar">
+        <div class="logo" onclick="mostraHome()">👨‍🍳 MamboChef</div>
+        <div class="search-wrap">
+          <span style="color:var(--muted);">🔍</span>
+          <input type="text" id="search" class="search" placeholder="Cerca in archivio...">
+          <button class="btn-mic" title="Detta" onclick="avviaDettatura('search', this)">🎤</button>
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-idee" onclick="apriModale('modal-idee')">💡 Idee</button>
+          <button class="btn btn-ai" onclick="apriModale('modal-ai')">✨ Crea AI</button>
+          <button class="btn btn-frigo" onclick="apriModale('modal-frigo')">🧊 Svuota Frigo</button>
+          <button class="btn btn-gz" onclick="apriModale('modal-gz')">🔎 GialloZafferano</button>
+          <button class="btn btn-dice" title="Sorpresa" onclick="sorpresa()">🎲</button>
+        </div>
       </div>
     </div>
 
-    <div class="mode-switch">
-      <div id="tab-mambo" class="mode-btn active-mambo" onclick="setModo('mambo')">🤖 Mambo Touch</div>
-      <div id="tab-trad" class="mode-btn" onclick="setModo('tradizionale')">🍳 Induzione / Forno / Airfryer / A freddo</div>
-    </div>
+    <div class="container">
+      <div class="mode-switch-wrap">
+        <div class="mode-switch">
+          <button id="tab-mambo" class="mode-btn active-mambo" onclick="setModo('mambo')">🤖 Mambo Touch</button>
+          <button id="tab-trad" class="mode-btn" onclick="setModo('tradizionale')">🍳 Cucina Tradizionale</button>
+        </div>
+      </div>
 
-    <div class="cats" id="cats"></div>
-    <div class="grid" id="grid"></div>
+      <div class="cats" id="cats"></div>
+      <div class="grid" id="grid"></div>
+    </div>
   </div>
 
   <div id="view-ing" class="hidden">
-    <div class="topbar">
-      <button class="btn btn-sec" onclick="mostraHome()">◀ Archivio</button>
-      <div style="display:flex; align-items:center; gap:12px;">
-        <img id="ing-img" class="ing-thumb hidden" src="" alt="" onerror="this.classList.add('hidden')">
-        <h2 id="ing-titolo"></h2>
+    <div class="container">
+      <div class="sub-head">
+        <button class="btn btn-sec" onclick="mostraHome()">◀ Archivio</button>
+        <div class="ing-title-wrap">
+          <img id="ing-img" class="ing-thumb hidden" src="" alt="" onerror="this.classList.add('hidden')">
+          <div>
+            <h2 id="ing-titolo"></h2>
+            <div id="ing-meta" class="ing-meta-line"></div>
+          </div>
+        </div>
+        <button class="btn btn-chef" onclick="apriChef()">👨‍🍳 Chiedi allo Chef</button>
       </div>
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span id="ing-meta" style="color:var(--muted)"></span>
-        <button class="btn btn-ai" onclick="apriAiutoChef()">👨‍🍳 Chiedi allo Chef</button>
-      </div>
+      <p style="color:var(--muted); font-size:0.95rem;">Tocca gli ingredienti per spuntarli mentre li prepari:</p>
+      <ul class="ing-list" id="ing-list"></ul>
+      <button class="btn" style="width:100%; padding:18px; font-size:1.22rem; border-radius:16px;" onclick="iniziaCottura()">▶ INIZIA COTTURA</button>
     </div>
-    <p style="color:var(--muted)">Tocca gli ingredienti per spuntarli mentre li prepari:</p>
-    <ul class="ing-list" id="ing-list"></ul>
-    <button class="btn" style="width:100%; padding:18px; font-size:1.3rem;" onclick="iniziaCottura()">▶ INIZIA COTTURA</button>
   </div>
 
   <div id="view-cook" class="hidden cook-wrap">
     <div class="cook-head">
       <button class="btn btn-sec" onclick="mostraIngredienti()">◀ Ingredienti</button>
-      <div id="cook-titolo" style="font-weight:700; font-size:1.1rem;"></div>
-      <div style="display:flex; align-items:center; gap:8px;">
-        <button class="btn btn-ai" onclick="apriAiutoChef()">👨‍🍳 Chiedi allo Chef</button>
+      <div id="cook-titolo" class="cook-title-main"></div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn btn-chef" onclick="apriChef()">👨‍🍳 Chiedi allo Chef</button>
         <div class="step-badge" id="step-counter"></div>
       </div>
     </div>
@@ -206,29 +589,7 @@
     </div>
   </div>
 
-  <div id="modal-chef" class="modal-bg hidden">
-    <div class="modal">
-      <h2>👨‍🍳 Aiuto Chef in Diretta</h2>
-      <p id="chef-context" style="color:var(--muted); font-size:0.88rem;"></p>
-      <div class="chip-grid-2">
-        <div class="chip" onclick="inviaDomandaChef('E alla fine? Va in frigo, deve riposare o si serve subito?')">❄️ E alla fine? (frigo / riposo)</div>
-        <div class="chip" onclick="inviaDomandaChef('Spiegami meglio cosa devo fare esattamente in questo passaggio.')">🔍 Spiegami meglio questo step</div>
-        <div class="chip" onclick="inviaDomandaChef('Posso sostituire qualche ingrediente di questa ricetta con altro che ho in casa?')">🔄 Sostituire un ingrediente</div>
-        <div class="chip" onclick="inviaDomandaChef('Non si addensa o è troppo liquido/denso: come lo sistemo?')">💧 Troppo liquido / denso</div>
-      </div>
-      <div id="chef-chat" class="chef-chat hidden"></div>
-      <div id="chef-status" class="status"></div>
-      <div class="input-row">
-        <input type="text" id="chef-input" placeholder="Fai una domanda su questa ricetta..." onkeydown="if(event.key==='Enter') inviaDomandaChef()">
-        <button class="btn-mic" title="Detta" onclick="avviaDettatura('chef-input', this)">🎤</button>
-        <button class="btn btn-ai" id="btn-chef-send" onclick="inviaDomandaChef()">Chiedi</button>
-      </div>
-      <div class="modal-actions">
-        <button class="btn btn-sec" onclick="chiudiModale('modal-chef')">Chiudi</button>
-      </div>
-    </div>
-  </div>
-
+  <!-- MODALE IDEE -->
   <div id="modal-idee" class="modal-bg hidden">
     <div class="modal">
       <h2>💡 Idee Veloci di Tutti i Giorni</h2>
@@ -245,7 +606,7 @@
       </div>
       <div class="modal-row">
         <div>
-          <label style="color:var(--muted); font-size:0.85rem;">Dove prepari?</label>
+          <label style="color:var(--muted); font-size:0.84rem;">Dove prepari?</label>
           <select id="idee-metodo" onchange="resetIdeeViste()">
             <option value="Senza cottura (A freddo)">🥗 Senza cottura (A freddo)</option>
             <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
@@ -255,7 +616,7 @@
           </select>
         </div>
         <div>
-          <label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <label style="color:var(--muted); font-size:0.84rem;">Porzioni:</label>
           <select id="idee-porzioni">
             <option value="1">1 persona</option>
             <option value="2" selected>2 persone</option>
@@ -268,22 +629,23 @@
       <div id="idee-results" class="results-list"></div>
       <div class="modal-actions">
         <button class="btn btn-sec" onclick="chiudiModale('modal-idee')">Chiudi</button>
-        <button class="btn btn-idee" id="btn-idee-go" onclick="cercaIdee()">💡 Dammi 5 Idee</button>
+        <button class="btn btn-chef" id="btn-idee-go" onclick="cercaIdee()">💡 Dammi 5 Idee</button>
       </div>
     </div>
   </div>
 
+  <!-- MODALE CREA AI -->
   <div id="modal-ai" class="modal-bg hidden">
     <div class="modal">
       <h2>✨ Crea o Importa Ricetta AI</h2>
       <p style="color:var(--muted); font-size:0.9rem;">Scrivi o detta il piatto che vuoi preparare (oppure incolla un link).</p>
       <div class="input-row">
         <textarea id="ai-input" rows="2" placeholder="Es: Pasta alla carbonara, Pollo al limone..."></textarea>
-        <button class="btn-mic" title="Detta" onclick="avviaDettatura('ai-input', this)">🎤</button>
+        <button class="btn-mic-box" title="Detta" onclick="avviaDettatura('ai-input', this)">🎤</button>
       </div>
       <div class="modal-row">
         <div>
-          <label style="color:var(--muted); font-size:0.85rem;">Dove prepari?</label>
+          <label style="color:var(--muted); font-size:0.84rem;">Dove prepari?</label>
           <select id="ai-metodo">
             <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
             <option value="Piano a Induzione">🔥 Piano a Induzione</option>
@@ -293,7 +655,7 @@
           </select>
         </div>
         <div>
-          <label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <label style="color:var(--muted); font-size:0.84rem;">Porzioni:</label>
           <select id="ai-porzioni">
             <option value="1">1 persona</option>
             <option value="2" selected>2 persone</option>
@@ -305,22 +667,23 @@
       <div id="ai-status" class="status"></div>
       <div class="modal-actions">
         <button class="btn btn-sec" onclick="chiudiModale('modal-ai')">Annulla</button>
-        <button class="btn btn-ai" id="btn-gen" onclick="generaRicettaAI()">Genera Ricetta</button>
+        <button class="btn" id="btn-gen" onclick="generaRicettaAI()">Genera Ricetta</button>
       </div>
     </div>
   </div>
 
+  <!-- MODALE SVUOTA FRIGO -->
   <div id="modal-frigo" class="modal-bg hidden">
     <div class="modal">
       <h2>🧊 Svuota Frigo</h2>
       <p style="color:var(--muted); font-size:0.9rem;">Scrivi o detta gli ingredienti che hai in casa: ti propongo 3 ricette tra cui scegliere.</p>
       <div class="input-row">
         <textarea id="frigo-input" rows="2" placeholder="Es: zucchine, pollo, ricotta, pomodorini..."></textarea>
-        <button class="btn-mic" title="Detta" onclick="avviaDettatura('frigo-input', this)">🎤</button>
+        <button class="btn-mic-box" title="Detta" onclick="avviaDettatura('frigo-input', this)">🎤</button>
       </div>
       <div class="modal-row">
         <div>
-          <label style="color:var(--muted); font-size:0.85rem;">Dove prepari?</label>
+          <label style="color:var(--muted); font-size:0.84rem;">Dove prepari?</label>
           <select id="frigo-metodo">
             <option value="mambo">🤖 Mambo Touch (anche Vaporiera)</option>
             <option value="Piano a Induzione">🔥 Piano a Induzione</option>
@@ -330,7 +693,7 @@
           </select>
         </div>
         <div>
-          <label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <label style="color:var(--muted); font-size:0.84rem;">Porzioni:</label>
           <select id="frigo-porzioni">
             <option value="1">1 persona</option>
             <option value="2" selected>2 persone</option>
@@ -343,23 +706,24 @@
       <div id="frigo-results" class="results-list"></div>
       <div class="modal-actions">
         <button class="btn btn-sec" onclick="chiudiModale('modal-frigo')">Chiudi</button>
-        <button class="btn btn-frigo" id="btn-frigo-go" onclick="cercaIdeeFrigo()">Trova 3 Idee</button>
+        <button class="btn" id="btn-frigo-go" onclick="cercaIdeeFrigo()">Trova 3 Idee</button>
       </div>
     </div>
   </div>
 
+  <!-- MODALE GIALLOZAFFERANO -->
   <div id="modal-gz" class="modal-bg hidden">
     <div class="modal">
       <h2>🔎 Cerca su GialloZafferano</h2>
       <p style="color:var(--muted); font-size:0.9rem;">Cerca una ricetta e toccala per importarla e convertirla subito.</p>
       <div class="input-row">
         <input type="text" id="gz-input" placeholder="Es: lasagne, tiramisù, parmigiana...">
-        <button class="btn-mic" title="Detta" onclick="avviaDettatura('gz-input', this)">🎤</button>
-        <button class="btn btn-gz" id="btn-gz-go" onclick="cercaGZ()">Cerca</button>
+        <button class="btn-mic-box" title="Detta" onclick="avviaDettatura('gz-input', this)">🎤</button>
+        <button class="btn btn-chef" id="btn-gz-go" onclick="cercaGZ()">Cerca</button>
       </div>
       <div class="modal-row">
         <div>
-          <label style="color:var(--muted); font-size:0.85rem;">Converti per:</label>
+          <label style="color:var(--muted); font-size:0.84rem;">Converti per:</label>
           <select id="gz-metodo">
             <option value="mambo">🤖 Mambo Touch</option>
             <option value="Piano a Induzione">🔥 Piano a Induzione</option>
@@ -368,7 +732,7 @@
           </select>
         </div>
         <div>
-          <label style="color:var(--muted); font-size:0.85rem;">Porzioni:</label>
+          <label style="color:var(--muted); font-size:0.84rem;">Porzioni:</label>
           <select id="gz-porzioni">
             <option value="1">1 persona</option>
             <option value="2" selected>2 persone</option>
@@ -385,20 +749,42 @@
     </div>
   </div>
 
+  <!-- MODALE CHIEDI ALLO CHEF -->
+  <div id="modal-chef" class="modal-bg hidden">
+    <div class="modal">
+      <h2>👨‍🍳 Chiedi allo Chef</h2>
+      <p id="chef-context" style="color:var(--muted); font-size:0.88rem;"></p>
+      <div class="quick-prompts">
+        <button class="quick-btn" onclick="inviaDomandaChef('E alla fine cosa devo fare? Va in frigo o a riposo?')">❄️ E alla fine? (frigo / riposo)</button>
+        <button class="quick-btn" onclick="inviaDomandaChef('Spiegami meglio questo passaggio in modo pratico.')">📖 Spiegami meglio questo step</button>
+        <button class="quick-btn" onclick="inviaDomandaChef('Posso sostituire un ingrediente di questa ricetta?')">🔄 Sostituire un ingrediente</button>
+        <button class="quick-btn" onclick="inviaDomandaChef('Non si addensa o sembra troppo liquido, come rimedio?')">🥣 Non si addensa / troppo liquido</button>
+      </div>
+      <div id="chef-chat" class="chef-chat"></div>
+      <div class="input-row">
+        <input type="text" id="chef-input" placeholder="Fai una domanda sulla ricetta..." onkeydown="if(event.key==='Enter') inviaDomandaChef()">
+        <button class="btn-mic-box" title="Detta" onclick="avviaDettatura('chef-input', this)">🎤</button>
+        <button class="btn btn-chef" id="btn-chef-send" onclick="inviaDomandaChef()">Invia</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-sec" onclick="chiudiModale('modal-chef')">Torna alla ricetta</button>
+      </div>
+    </div>
+  </div>
+
 <script>
   let ricette = [];
   let modoAttivo = "mambo";
   let categoriaAttiva = "Tutte";
   let ricettaCorrente = null;
   let stepIndex = 0;
+  let inCottura = false;
+  let chefCronologia = [];
 
   let pastoIdee = "Pranzo";
   let stileIdee = "normale";
   let veloceIdee = false;
   let ideeViste = [];
-
-  let chefRicettaId = null;
-  let chefCronologia = [];
 
   async function init() {
     const res = await fetch("/api/ricette");
@@ -432,7 +818,7 @@
     const delModo = ricette.filter(r => getTipo(r) === modoAttivo);
     const cats = ["Tutte", ...new Set(delModo.map(r => r.categoria))];
     document.getElementById("cats").innerHTML = cats.map(c =>
-      `<div class="cat ${c === categoriaAttiva ? 'active' : ''}" onclick="setCat('${c}')">${c}</div>`
+      `<div class="cat ${c === categoriaAttiva ? 'active' : ''}" onclick="setCat('${c.replace(/'/g, "\\'")}')">${c}</div>`
     ).join("");
   }
 
@@ -447,18 +833,18 @@
     const filtrate = ricette.filter(r =>
       getTipo(r) === modoAttivo &&
       (categoriaAttiva === "Tutte" || r.categoria === categoriaAttiva) &&
-      (r.titolo.toLowerCase().includes(q) || r.ingredienti.join(" ").toLowerCase().includes(q))
+      (r.titolo.toLowerCase().includes(q) || (r.ingredienti || []).join(" ").toLowerCase().includes(q))
     );
     if (!filtrate.length) {
-      document.getElementById("grid").innerHTML = `<p style="color:var(--muted); padding:20px;">Nessuna ricetta in questa sezione. Usa "💡 Idee", "✨ Crea AI", "🧊 Svuota Frigo" o "🔎 GialloZafferano"!</p>`;
+      document.getElementById("grid").innerHTML = `<p style="color:var(--muted); padding:24px; text-align:center; grid-column:1/-1;">Nessuna ricetta in questa sezione. Usa "💡 Idee", "✨ Crea AI", "🧊 Svuota Frigo" o "🔎 GialloZafferano"!</p>`;
       return;
     }
     document.getElementById("grid").innerHTML = filtrate.map(r => {
       const foto = getFotoUrl(r);
       return `
-        <div class="card ${getTipo(r) === 'tradizionale' ? 'is-trad' : ''}" onclick="apriRicetta('${r.id}')">
+        <div class="card" onclick="apriRicetta('${r.id}')">
           <button class="btn-del" title="Elimina ricetta" onclick="eliminaRicetta(event, '${r.id}', '${r.titolo.replace(/'/g, "\\'")}')">🗑️</button>
-          ${foto ? `<img class="card-img" src="${foto}" loading="lazy" alt="${r.titolo}" onerror="this.style.display='none'">` : ""}
+          ${foto ? `<div class="card-img-wrap"><img class="card-img" src="${foto}" loading="lazy" alt="${r.titolo}" onerror="this.parentElement.style.display='none'"></div>` : ""}
           <div class="card-body">
             <div class="card-cat">${r.categoria}</div>
             <h3>${r.titolo}</h3>
@@ -497,10 +883,7 @@
 
   function apriRicetta(id) {
     ricettaCorrente = ricette.find(r => r.id === id);
-    if (chefRicettaId !== id) {
-      chefRicettaId = id;
-      chefCronologia = [];
-    }
+    chefCronologia = [];
     const foto = getFotoUrl(ricettaCorrente);
     const ingImg = document.getElementById("ing-img");
     if (foto) {
@@ -510,7 +893,7 @@
       ingImg.classList.add("hidden");
     }
     document.getElementById("ing-titolo").textContent = ricettaCorrente.titolo;
-    document.getElementById("ing-meta").textContent = `${ricettaCorrente.tempo_totale} • ${ricettaCorrente.porzioni} porzioni`;
+    document.getElementById("ing-meta").textContent = `⏱ ${ricettaCorrente.tempo_totale} • 👤 ${ricettaCorrente.porzioni} porzioni`;
     document.getElementById("ing-list").innerHTML = ricettaCorrente.ingredienti.map(i =>
       `<li class="ing-item" onclick="this.classList.toggle('done')">⬜ ${i}</li>`
     ).join("");
@@ -518,12 +901,14 @@
   }
 
   function mostraHome() {
+    inCottura = false;
     document.getElementById("view-home").classList.remove("hidden");
     document.getElementById("view-ing").classList.add("hidden");
     document.getElementById("view-cook").classList.add("hidden");
   }
 
   function mostraIngredienti() {
+    inCottura = false;
     document.getElementById("view-home").classList.add("hidden");
     document.getElementById("view-ing").classList.remove("hidden");
     document.getElementById("view-cook").classList.add("hidden");
@@ -531,6 +916,7 @@
 
   function iniziaCottura() {
     stepIndex = 0;
+    inCottura = true;
     document.getElementById("view-ing").classList.add("hidden");
     document.getElementById("view-cook").classList.remove("hidden");
     renderStep();
@@ -588,77 +974,73 @@
     renderStep();
   }
 
-  function apriAiutoChef() {
+  /* CHIEDI ALLO CHEF */
+  function apriChef() {
     if (!ricettaCorrente) return;
-    const inCottura = !document.getElementById("view-cook").classList.contains("hidden");
-    document.getElementById("chef-context").textContent = inCottura
-      ? `Ricetta: ${ricettaCorrente.titolo} — Step ${stepIndex + 1} di ${ricettaCorrente.step.length}`
-      : `Ricetta: ${ricettaCorrente.titolo} — Lista ingredienti`;
-    document.getElementById("chef-status").textContent = "";
-    renderChatChef();
+    const ctx = inCottura
+      ? `Ricetta: ${ricettaCorrente.titolo} (Step ${stepIndex + 1} di ${ricettaCorrente.step.length})`
+      : `Ricetta: ${ricettaCorrente.titolo} (Preparazione ingredienti)`;
+    document.getElementById("chef-context").textContent = ctx;
+    renderChefChat();
     document.getElementById("modal-chef").classList.remove("hidden");
   }
 
-  function renderChatChef() {
+  function renderChefChat() {
     const box = document.getElementById("chef-chat");
     if (!chefCronologia.length) {
-      box.classList.add("hidden");
-      box.innerHTML = "";
+      box.innerHTML = `<div class="msg msg-chef">Ciao! Dimmi pure cosa non ti è chiaro su <strong>${ricettaCorrente.titolo}</strong> o tocca uno dei tasti rapidi qui sopra.</div>`;
       return;
     }
-    box.classList.remove("hidden");
-    box.innerHTML = chefCronologia.map(m => `
-      <div class="msg-user">${escapeHtml(m.q)}</div>
-      <div class="msg-chef">👨‍🍳 ${escapeHtml(m.a)}</div>
-    `).join("");
+    box.innerHTML = chefCronologia.map(m =>
+      `<div class="msg ${m.ruolo === 'user' ? 'msg-user' : 'msg-chef'}">${m.testo.replace(/\n/g, '<br>')}</div>`
+    ).join("");
     box.scrollTop = box.scrollHeight;
   }
 
-  function escapeHtml(str) {
-    return (str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
-  async function inviaDomandaChef(domandaRapida) {
+  async function inviaDomandaChef(testoRapido = null) {
     const input = document.getElementById("chef-input");
-    const domanda = (domandaRapida || input.value).trim();
-    const status = document.getElementById("chef-status");
+    const domanda = (testoRapido !== null ? testoRapido : input.value).trim();
+    if (!domanda) return;
+    if (testoRapido === null) input.value = "";
+
     const btn = document.getElementById("btn-chef-send");
-
-    if (!domanda) {
-      status.textContent = "Scrivi una domanda o tocca uno dei tasti rapidi.";
-      return;
-    }
-    if (!domandaRapida) input.value = "";
     btn.disabled = true;
-    status.textContent = "⏳ Lo Chef sta leggendo la ricetta...";
+    chefCronologia.push({ ruolo: "user", testo: domanda });
+    renderChefChat();
 
-    const inCottura = !document.getElementById("view-cook").classList.contains("hidden");
+    const box = document.getElementById("chef-chat");
+    const loading = document.createElement("div");
+    loading.className = "msg msg-chef";
+    loading.textContent = "⏳ Lo Chef sta rispondendo...";
+    box.appendChild(loading);
+    box.scrollTop = box.scrollHeight;
+
     try {
-      const res = await fetch("/api/chiedi-chef", {
+      const res = await fetch("/api/chef", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ricetta: ricettaCorrente,
-          step_index: inCottura ? stepIndex : null,
           domanda,
-          cronologia: chefCronologia
+          ricetta: ricettaCorrente,
+          step_corrente: inCottura ? stepIndex : null,
+          cronologia: chefCronologia.slice(0, -1)
         })
       });
       const data = await res.json();
       if (!res.ok) {
-        status.textContent = "❌ " + (data.errore || "Errore");
+        chefCronologia.push({ ruolo: "chef", testo: "❌ " + (data.errore || "Errore assistente.") });
       } else {
-        status.textContent = "";
-        chefCronologia.push({ q: domanda, a: data.risposta });
-        renderChatChef();
+        chefCronologia.push({ ruolo: "chef", testo: data.risposta });
       }
     } catch (e) {
-      status.textContent = "❌ Errore di connessione.";
+      chefCronologia.push({ ruolo: "chef", testo: "❌ Errore di connessione." });
     } finally {
       btn.disabled = false;
+      renderChefChat();
     }
   }
 
+  /* IDEE */
   function resetIdeeViste() {
     ideeViste = [];
     document.getElementById("btn-idee-go").textContent = "💡 Dammi 5 Idee";
@@ -809,7 +1191,7 @@
         box.innerHTML = data.map(p => `
           <div class="res-item" onclick="scegliIdea('${p.titolo.replace(/'/g, "\\'")}', '${porzioni}', '${metodo}')">
             <div class="res-info">
-              <h4>🍽 ${p.titolo} <span style="color:var(--accent); font-size:0.85rem;">(⏱ ${p.tempo})</span></h4>
+              <h4>🍽 ${p.titolo} <span style="color:var(--sage); font-size:0.85rem;">(⏱ ${p.tempo})</span></h4>
               <p>${p.ingredienti_chiave || ""}</p>
             </div>
           </div>
@@ -875,7 +1257,7 @@
         box.innerHTML = data.map(p => `
           <div class="res-item" onclick="scegliIdeaFrigo('${p.titolo.replace(/'/g, "\\'")}', '${ingredienti.replace(/'/g, "\\'")}', '${porzioni}', '${metodo}')">
             <div class="res-info">
-              <h4>🍽 ${p.titolo} <span style="color:var(--accent); font-size:0.85rem;">(⏱ ${p.tempo})</span></h4>
+              <h4>🍽 ${p.titolo} <span style="color:var(--sage); font-size:0.85rem;">(⏱ ${p.tempo})</span></h4>
               <p>${p.descrizione}</p>
             </div>
           </div>
