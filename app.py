@@ -173,63 +173,52 @@ def api_elimina_ricetta(ricetta_id):
     salva_ricette(nuove, f"Eliminata: {trovata.get('titolo', ricetta_id)}")
     return jsonify({"ok": True})
 
-@app.route("/api/chiedi-chef", methods=["POST"])
-def api_chiedi_chef():
+@app.route("/api/chef", methods=["POST"])
+def api_chef():
     data = request.json or {}
-    ricetta = data.get("ricetta") or {}
     domanda = (data.get("domanda") or "").strip()
-    step_index = data.get("step_index")
+    ricetta = data.get("ricetta") or {}
+    step_corrente = data.get("step_corrente")
     cronologia = data.get("cronologia") or []
 
     if not domanda:
-        return jsonify({"errore": "Scrivi o tocca una domanda per lo Chef."}), 400
+        return jsonify({"errore": "Scrivi una domanda per lo Chef."}), 400
 
-    titolo = ricetta.get("titolo", "Ricetta")
-    tipo = "Cecotec Mambo Touch" if ricetta.get("tipo") != "tradizionale" else "Cucina Tradizionale (Induzione livelli 1-Boost / Forno / Airfryer / A freddo)"
-    ingredienti = ", ".join(ricetta.get("ingredienti") or [])
-    steps = ricetta.get("step") or []
+    step_txt = ""
+    if isinstance(step_corrente, int) and ricetta.get("step"):
+        if 0 <= step_corrente < len(ricetta["step"]):
+            s = ricetta["step"][step_corrente]
+            step_txt = f"L'utente è attualmente fermo allo Step {step_corrente + 1} di {len(ricetta['step'])}: {s.get('titolo', '')} — {s.get('descrizione', '')}"
+    else:
+        step_txt = "L'utente è nella schermata degli ingredienti prima di iniziare la cottura."
 
-    steps_txt = "\n".join(
-        f"Step {i+1} ({s.get('titolo', '')}): {s.get('descrizione', '')} [Accessorio: {s.get('accessorio', '--')}, Dettaglio: {s.get('misurino', '--')}, Tempo: {s.get('tempo', '--')}, Vel/Strum: {s.get('velocita', '--')}, Temp/Liv: {s.get('temperatura', '--')}, PC/Mod: {s.get('pc', '--')}]"
-        for i, s in enumerate(steps)
-    )
-
-    dove_si_trova = "Nella schermata iniziale degli ingredienti."
-    if isinstance(step_index, int) and 0 <= step_index < len(steps):
-        s_att = steps[step_index]
-        dove_si_trova = f"Al passo {step_index + 1} di {len(steps)}: \"{s_att.get('titolo', '')}\" — {s_att.get('descrizione', '')}"
-
-    storico_txt = ""
+    storia_txt = ""
     if cronologia:
-        ultimi = cronologia[-4:]
-        storico_txt = "Domande precedenti su questa ricetta:\n" + "\n".join(
-            f"- Utente: {m.get('q', '')}\n  Chef: {m.get('a', '')}" for m in ultimi
-        )
+        righe = []
+        for m in cronologia[-6:]:
+            ruolo = "Utente" if m.get("ruolo") == "user" else "Chef"
+            righe.append(f"{ruolo}: {m.get('testo', '')}")
+        storia_txt = "\nConversazione precedente:\n" + "\n".join(righe)
 
     prompt = f"""
-Sei un aiuto-chef italiano pratico e diretto che sta assistendo l'utente in cucina mentre prepara questa ricetta.
-Ricetta: {titolo}
-Modalità: {tipo}
-Ingredienti: {ingredienti}
-Passaggi completi:
-{steps_txt}
+Sei uno chef italiano pratico e diretto che assiste l'utente in tempo reale mentre cucina.
+Rispondi in italiano in modo chiaro, concreto e conciso (massimo 2-4 righe, niente giri di parole o convenevoli).
 
-Punto attuale dell'utente: {dove_si_trova}
-{storico_txt}
+Ricetta che l'utente sta preparando:
+{json.dumps(ricetta, ensure_ascii=False)}
 
-Domanda dell'utente: {domanda}
+Contesto attuale:
+{step_txt}
+{storia_txt}
 
-REGOLE DI RISPOSTA:
-- Rispondi in italiano, in modo chiarissimo, pratico e sintetico (MASSIMO 2-4 righe brevi).
-- Niente saluti lunghi o premesse inutili: vai dritto alla soluzione pratica.
-- Se parli di piano a induzione usa solo i livelli da Liv. 1 a Liv. 9 o Boost.
-- Non usare markdown complesso (niente titoli o tabelle), solo testo semplice e leggibile su uno schermo da cucina.
+Domanda dell'utente:
+{domanda}
 """
     try:
         risposta = chiama_gemini_testo(prompt)
         return jsonify({"risposta": risposta})
     except Exception as e:
-        return jsonify({"errore": f"Errore Aiuto Chef: {str(e)}"}), 500
+        return jsonify({"errore": f"Errore assistente Chef: {str(e)}"}), 500
 
 @app.route("/api/idee", methods=["POST"])
 def api_idee():
@@ -476,9 +465,9 @@ Regole Cucina Tradizionale:
 Crea o converti la seguente richiesta in una ricetta strutturata per {porzioni} porzioni, in italiano.
 Richiesta: {contenuto_sorgente}
 
-REGOLA FONDAMENTALE:
+REGOLE FONDAMENTALI:
 - In OGNI step, nella "descrizione", scrivi SEMPRE la grammatura o quantità esatta di ogni ingrediente tra parentesi nel momento in cui va aggiunto (es. "Aggiungi la passata (250 g), le patate (350 g) e l'acqua calda (150 ml)"), così chi cucina non deve mai tornare indietro alla lista ingredienti.
-- Includi SEMPRE uno step finale chiaro di conclusione: se il piatto deve raffreddarsi, rassodare in frigorifero (es. budini, cheesecake, creme), riposare o essere mantecato/impiattato prima di servire, specificalo chiaramente come ultimo step.
+- Se il piatto richiede un riposo finale, raffreddamento, passaggio in frigorifero (es. budini, cheesecake, tiramisù, impasti, arrosti) o impiattamento finale, INCLUDI SEMPRE l'ultimo step dedicato con i tempi precisi.
 - Categoria: scegli una tra "Primi", "Secondi", "Contorni", "Sughi & Salse", "Impasti", "Dolci", "Siciliane", "Fit & Proteici", "Veloci".
 - Aggiungi un campo "img_query" in italiano con 2 parole semplici per cercare una foto simile su GialloZafferano (es. "pollo zucchine", "risotto zafferano", "pancake yogurt").
 
