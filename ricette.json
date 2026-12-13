@@ -1,5 +1,88 @@
 [
   {
+    "id": "torta-sette-veli-palermitana-48",
+    "tipo": "mambo",
+    "titolo": "Torta sette veli palermitana",
+    "categoria": "Dolci",
+    "tempo_totale": "2 ore",
+    "porzioni": 6,
+    "ingredienti": [
+      "Cioccolato fondente (200 g)",
+      "Burro (150 g)",
+      "Uova (6)",
+      "Zucchero a velo (120 g)",
+      "Farina 00 (80 g)",
+      "Cacao amaro in polvere (40 g)",
+      "Latte intero (250 ml)",
+      "Panna fresca liquidi (300 ml)",
+      "Colla di pesce (10 g)",
+      "Pasta di nocciole (60 g)"
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione pan di spagna al cacao",
+        "descrizione": "Posiziona la farfalla sulle lame. Inserisci le uova (6) e lo zucchero a velo (120 g) nella caraffa e monta per 6 min a velocità 4 a temperatura 37°C con pc 2.",
+        "accessorio": "Farfalla",
+        "misurino": "Appoggiato",
+        "tempo": "6 min",
+        "velocita": "4",
+        "temperatura": "37°C",
+        "pc": "2"
+      },
+      {
+        "titolo": "Aggiunta ingredienti secchi pan di spagna",
+        "descrizione": "Aggiungi la farina 00 (80 g) e il cacao amaro in polvere (40 g) setacciati. Mescola delicatamente per 1 min a velocità 2 senza calore.",
+        "accessorio": "Farfalla",
+        "misurino": "Senza",
+        "tempo": "1 min",
+        "velocita": "2",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Preparazione bavarese al cioccolato",
+        "descrizione": "Rimuovi la farfalla e inserisci le lame. Metti il cioccolato fondente (150 g) e tritalo per 20 sec a velocità 8.",
+        "accessorio": "Lame",
+        "misurino": "Chiuso",
+        "tempo": "20 sec",
+        "velocita": "8",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura crema inglese",
+        "descrizione": "Aggiungi il latte intero (250 ml), i tuorli (3) e lo zucchero (50 g). Cuoci per 7 min a velocità 3 a 85°C con pc 5.",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "7 min",
+        "velocita": "3",
+        "temperatura": "85°C",
+        "pc": "5"
+      },
+      {
+        "titolo": "Assemblaggio e glassa",
+        "descrizione": "Sciogli la colla di pesce (10 g) precedentemente ammorbidita in acqua fredda. Prepara la glassa specchio con il restante cioccolato fondente (50 g) e burro (50 g) scaldandoli a 50°C per 4 min a velocità 2 con pc 3.",
+        "accessorio": "Lame",
+        "misurino": "Appoggiato",
+        "tempo": "4 min",
+        "velocita": "2",
+        "temperatura": "50°C",
+        "pc": "3"
+      },
+      {
+        "titolo": "Riposo e raffreddamento finale",
+        "descrizione": "Alterna gli strati di pan di spagna al cacao, la bavarese al cioccolato e la pasta di nocciole (60 g) in uno stampo. Cola la glassa specchio sulla superficie e fai riposare in frigorifero per almeno 4 ore prima di servire.",
+        "accessorio": "Nessuno (ciotola)",
+        "misurino": "--",
+        "tempo": "4 ore",
+        "velocita": "0",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/242-24248/Torta-tenerina_360x300.jpg"
+  },
+  {
     "id": "ricotta-fresca-lavorata-con-zucchero-e-cacao-47",
     "tipo": "tradizionale",
     "titolo": "Ricotta fresca lavorata con zucchero e cacao",
