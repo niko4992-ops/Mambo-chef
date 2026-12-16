@@ -1,5 +1,76 @@
 [
   {
+    "id": "filetti-di-platessa-gratinati-al-forno-con-zucchine-49",
+    "tipo": "tradizionale",
+    "titolo": "Filetti di platessa gratinati al forno con zucchine",
+    "categoria": "Secondi",
+    "tempo_totale": "30 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Filetti di platessa 300 g",
+      "Zucchine 200 g",
+      "Pangrattato 40 g",
+      "Pomodorini 100 g",
+      "Olio extravergine d'oliva 20 g",
+      "Sale fino q.b.",
+      "Pepe nero q.b.",
+      "Prezzemolo fresco q.b."
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione delle verdure",
+        "descrizione": "Lava e taglia le zucchine (200 g) a rondelle sottili e i pomodorini (100 g) a metà.",
+        "accessorio": "Tagliere",
+        "misurino": "--",
+        "tempo": "5 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Taglia finemente"
+      },
+      {
+        "titolo": "Assemblaggio nella teglia",
+        "descrizione": "Disponi i filetti di platessa (300 g) su una teglia rivestita. Aggiungi intorno le zucchine (200 g) e i pomodorini (100 g).",
+        "accessorio": "Teglia forno",
+        "misurino": "Carta forno",
+        "tempo": "5 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Disponi ordinatamente"
+      },
+      {
+        "titolo": "Panatura e condimento",
+        "descrizione": "Condisci con sale fino (2 g), pepe nero (1 g), olio extravergine d'oliva (20 g) e spolvera la superficie con il pangrattato (40 g) e il prezzemolo tritato (3 g).",
+        "accessorio": "Teglia forno",
+        "misurino": "Carta forno",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Distribuisci uniformemente"
+      },
+      {
+        "titolo": "Cottura in forno",
+        "descrizione": "Cuoci i filetti di platessa (300 g) e le zucchine (200 g) nel forno caldo.",
+        "accessorio": "Teglia forno",
+        "misurino": "Senza coperchio",
+        "tempo": "15 min",
+        "velocita": "Forno",
+        "temperatura": "190°C",
+        "pc": "Ventilato"
+      },
+      {
+        "titolo": "Impiattamento finale",
+        "descrizione": "Sforna i filetti di platessa gratinati (300 g) insieme alle zucchine (200 g) e ai pomodorini (100 g), lasciali riposare per 2 minuti e servili caldi nei piatti.",
+        "accessorio": "Piatto piano",
+        "misurino": "--",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Servi caldo"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/166-16640/Pasta-con-pesce-spada-e-zucchine_360x300.jpg"
+  },
+  {
     "id": "torta-sette-veli-palermitana-48",
     "tipo": "mambo",
     "titolo": "Torta sette veli palermitana",
