@@ -1,5 +1,88 @@
 [
   {
+    "id": "orata-al-forno-al-cartoccio-con-patate-pomodorini-e-pangrattato-51",
+    "tipo": "tradizionale",
+    "titolo": "Orata al forno al cartoccio con patate, pomodorini e pangrattato",
+    "categoria": "Secondi",
+    "tempo_totale": "45 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "2 orate (circa 400 g l'una)",
+      "2 patate medie (300 g)",
+      "150 g di pomodorini ciliegino",
+      "3 cucchiai di pangrattato (30 g)",
+      "2 spicchi di aglio",
+      "1 mazzetto di prezzemolo fresco",
+      "4 cucchiai di olio extravergine d'oliva (40 g)",
+      "Sale fino q.b.",
+      "Pepe nero q.b.",
+      "50 ml di vino bianco"
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione delle patate",
+        "descrizione": "Pelate le patate (300 g) e tagliatele a fettine molto sottili. Sbollentatele in acqua bollente salata per 5 minuti, quindi scolatele.",
+        "accessorio": "Pentola",
+        "misurino": "Senza coperchio",
+        "tempo": "5 min",
+        "velocita": "Induzione",
+        "temperatura": "Liv. 8",
+        "pc": "Bollitura"
+      },
+      {
+        "titolo": "Preparazione del cartoccio",
+        "descrizione": "Prendete due fogli di carta forno capienti. Create un letto sul fondo di ogni foglio disponendo le patate scolate (300 g) e i pomodorini tagliati a metà (150 g).",
+        "accessorio": "Teglia forno",
+        "misurino": "Carta forno",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Farcitura del pesce",
+        "descrizione": "Sciacquate le orate eviscerate (800 g totali), asciugatele e inserite nella pancia di ciascuna un pizzico di sale, uno spicchio d'aglio (10 g) e un ciuffo di prezzemolo (5 g). Adagiate le orate sopra il letto di patate e pomodorini.",
+        "accessorio": "Teglia forno",
+        "misurino": "Carta forno",
+        "tempo": "5 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Condimento e chiusura",
+        "descrizione": "Condite il pesce e le verdure con un pizzico di sale (5 g), pepe nero (2 g), il vino bianco (50 ml), l'olio extravergine d'oliva (40 g) e spolverate la superficie con il pangrattato (30 g). Chiudete ermeticamente i cartocci di carta forno a caramella.",
+        "accessorio": "Teglia forno",
+        "misurino": "Carta forno",
+        "tempo": "4 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura in forno",
+        "descrizione": "Infornate la teglia con i cartocci nel forno preriscaldato e cuocete.",
+        "accessorio": "Teglia forno",
+        "misurino": "Carta forno",
+        "tempo": "25 min",
+        "velocita": "Forno",
+        "temperatura": "190°C",
+        "pc": "Statico"
+      },
+      {
+        "titolo": "Riposo e impiattamento",
+        "descrizione": "Sfornate le orate (800 g) e lasciatele riposare chiuse nel cartoccio per 3 minuti. Aprite i cartocci delicatamente e servite il pesce ben caldo nei piatti individuali con il suo fondo di cottura.",
+        "accessorio": "Teglia forno",
+        "misurino": "Carta forno",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Riposo"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/240-24036/Spiedini-di-pesce-al-forno_360x300.jpg"
+  },
+  {
     "id": "platessa-al-cartoccio-con-pomodorini-e-zucchine-50",
     "tipo": "tradizionale",
     "titolo": "Platessa al cartoccio con pomodorini e zucchine",
