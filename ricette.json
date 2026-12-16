@@ -1,5 +1,65 @@
 [
   {
+    "id": "platessa-al-cartoccio-con-pomodorini-e-zucchine-50",
+    "tipo": "tradizionale",
+    "titolo": "Platessa al cartoccio con pomodorini e zucchine",
+    "categoria": "Secondi",
+    "tempo_totale": "25 min",
+    "porzioni": 2,
+    "ingredienti": [
+      "Filetti di platessa 300 g",
+      "Zucchine 200 g",
+      "Pomodorini 150 g",
+      "Pangrattato 30 g",
+      "Olio extravergine d'oliva 20 g",
+      "Sale fino 3 g",
+      "Origano 2 g"
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione delle verdure",
+        "descrizione": "Lava e taglia a rondelle sottili le zucchine (200 g) e dividi a metà i pomodorini (150 g). Condisci le verdure in una ciotola con un pizzico di sale fino (2 g) e metà dell'olio extravergine d'oliva (10 g).",
+        "accessorio": "Ciotola",
+        "misurino": "--",
+        "tempo": "5 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Composizione del cartoccio",
+        "descrizione": "Prendi due fogli di carta forno. Adagia al centro di ciascuno un letto di zucchine (200 g in totale) e pomodorini (150 g in totale), poi posiziona sopra i filetti di platessa (300 g). Condisci il pesce con il resto dell'olio extravergine d'oliva (10 g), il sale fino restante (1 g), l'origano (2 g) e spolvera la superficie con il pangrattato (30 g). Chiudi i cartocci a caramella sigillandoli bene.",
+        "accessorio": "Carta forno",
+        "misurino": "Carta forno",
+        "tempo": "5 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura in forno",
+        "descrizione": "Disponi i cartocci preparati su una teglia e cuoci in forno caldo.",
+        "accessorio": "Teglia forno",
+        "misurino": "Carta forno",
+        "tempo": "15 min",
+        "velocita": "Forno",
+        "temperatura": "190°C",
+        "pc": "Statico"
+      },
+      {
+        "titolo": "Impiattamento",
+        "descrizione": "Sforna i cartocci, aprilo delicatamente facendo attenzione al vapore e servi la platessa al cartoccio ben calda direttamente nei piatti.",
+        "accessorio": "Piatto piano",
+        "misurino": "--",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "--"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/185-18587/Sgombro-al-cartoccio_360x300.jpg"
+  },
+  {
     "id": "filetti-di-platessa-gratinati-al-forno-con-zucchine-49",
     "tipo": "tradizionale",
     "titolo": "Filetti di platessa gratinati al forno con zucchine",
