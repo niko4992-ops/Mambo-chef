@@ -1,5 +1,75 @@
 [
   {
+    "id": "tortino-nutella-veloce-in-airfryer-52",
+    "tipo": "tradizionale",
+    "titolo": "Tortino Nutella Veloce in Airfryer",
+    "categoria": "Dolci",
+    "tempo_totale": "12 min",
+    "porzioni": 1,
+    "ingredienti": [
+      "Farina 00 (30 g)",
+      "Zucchero semolato (20 g)",
+      "Cacao amaro in polvere (5 g)",
+      "Lievito per dolci (3 g)",
+      "Latte intero (35 ml)",
+      "Olio di semi di girasole (15 ml)",
+      "Nutella (25 g)"
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione dell'impasto",
+        "descrizione": "In una ciotola unisci la farina 00 (30 g), lo zucchero semolato (20 g), il cacao amaro in polvere (5 g) e il lievito per dolci (3 g). Mescola bene le polveri con un cucchiaio.",
+        "accessorio": "Ciotola",
+        "misurino": "--",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Aggiunta dei liquidi",
+        "descrizione": "Aggiungi alle polveri il latte intero (35 ml) e l'olio di semi di girasole (15 ml). Mescola energicamente fino ad ottenere un composto liscio e senza grumi.",
+        "accessorio": "Ciotola",
+        "misurino": "--",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Assemblaggio e cuore cremoso",
+        "descrizione": "Versa metà del composto in un pirottino adatto alla friggitrice ad aria rivestito di carta forno, aggiungi al centro la Nutella (25 g) e copri con il resto dell'impasto.",
+        "accessorio": "Carta forno",
+        "misurino": "Adattato a pirottino",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "--"
+      },
+      {
+        "titolo": "Cottura",
+        "descrizione": "Inserisci il pirottino nel cestello della friggitrice ad aria e cuoci alla temperatura indicata.",
+        "accessorio": "Cestello Airfryer",
+        "misurino": "Senza coperchio",
+        "tempo": "6 min",
+        "velocita": "Airfryer",
+        "temperatura": "170°C",
+        "pc": "--"
+      },
+      {
+        "titolo": "Riposo e servizio",
+        "descrizione": "Sforma il tortino su un piattino da dessert e lascialo intiepidire per un minuto prima di servire.",
+        "accessorio": "Piatto piano",
+        "misurino": "--",
+        "tempo": "1 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Riposo"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/235-23566/Tortino-di-cioccolato-con-cuore-fondente_360x300.jpg"
+  },
+  {
     "id": "orata-al-forno-al-cartoccio-con-patate-pomodorini-e-pangrattato-51",
     "tipo": "tradizionale",
     "titolo": "Orata al forno al cartoccio con patate, pomodorini e pangrattato",
