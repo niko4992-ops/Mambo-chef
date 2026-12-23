@@ -1,5 +1,75 @@
 [
   {
+    "id": "frittata-al-forno-con-prosciutto-e-sottilette-53",
+    "tipo": "tradizionale",
+    "titolo": "Frittata al Forno con Prosciutto e Sottilette",
+    "categoria": "Secondi",
+    "tempo_totale": "25 min",
+    "porzioni": 1,
+    "ingredienti": [
+      "2 Uova",
+      "40 g di Prosciutto cotto",
+      "20 g di Grana Padano grattugiato",
+      "1 Sottiletta",
+      "1 cucchiaino di Olio EVO",
+      "Un pizzico di Sale",
+      "Un pizzico di Pepe"
+    ],
+    "step": [
+      {
+        "titolo": "Preparazione del composto",
+        "descrizione": "In una ciotola rompi le uova (110 g pari a 2 uova), unisci il sale (2 g), il pepe (1 g) e il Grana Padano grattugiato (20 g). Sbattili energicamente con una frusta a mano.",
+        "accessorio": "Ciotola",
+        "misurino": "Senza coperchio",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Sbatti bene"
+      },
+      {
+        "titolo": "Assemblaggio e farcitura",
+        "descrizione": "Aggiungi al composto di uova il prosciutto cotto (40 g) tagliato a pezzetti e mescola con cura.",
+        "accessorio": "Ciotola",
+        "misurino": "Senza coperchio",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Preparazione della teglia",
+        "descrizione": "Ungi la teglia da forno con l'olio EVO (5 g pari a 1 cucchiaino) usando un foglio di carta forno per distribuirlo uniformemente.",
+        "accessorio": "Teglia forno",
+        "misurino": "Carta forno",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Unto uniforme"
+      },
+      {
+        "titolo": "Prima cottura in forno",
+        "descrizione": "Versa il composto di uova e prosciutto (173 g) nella teglia. Posiziona al centro la sottiletta (20 g pari a 1 pezzo) spezzettata.",
+        "accessorio": "Teglia forno",
+        "misurino": "Carta forno",
+        "tempo": "15 min",
+        "velocita": "Forno",
+        "temperatura": "180°C",
+        "pc": "Statico"
+      },
+      {
+        "titolo": "Impiattamento finale",
+        "descrizione": "Sforna la frittata, lasciala intiepidire per 2 minuti nella teglia, quindi trasferiscila nel piatto da portata e servi calda.",
+        "accessorio": "Piatto piano",
+        "misurino": "--",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Impiatta"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/239-23949/Frittata-al-forno_360x300.jpg"
+  },
+  {
     "id": "tortino-nutella-veloce-in-airfryer-52",
     "tipo": "tradizionale",
     "titolo": "Tortino Nutella Veloce in Airfryer",
