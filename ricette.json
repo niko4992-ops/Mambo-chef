@@ -1,5 +1,63 @@
 [
   {
+    "id": "profitterols-con-panna-e-cioccolato-a-freddo-55",
+    "tipo": "tradizionale",
+    "titolo": "Profitterols con panna e cioccolato a freddo",
+    "categoria": "Dolci",
+    "tempo_totale": "15 min",
+    "porzioni": 6,
+    "ingredienti": [
+      "Bignè pronti 300 g",
+      "Panna fresca liquida 400 ml",
+      "Zucchero a velo 50 g",
+      "Cioccolato fondente in crema spalmabile 250 g",
+      "Latte freddo 50 ml"
+    ],
+    "step": [
+      {
+        "titolo": "Monta la panna",
+        "descrizione": "Versa la panna fresca liquida (400 ml) ben fredda nella ciotola, unisci lo zucchero a velo (50 g) e monta energicamente a mano con una frusta.",
+        "accessorio": "Ciotola",
+        "misurino": "In frigo 5 min",
+        "tempo": "5 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Prepara la salsa al cioccolato",
+        "descrizione": "In un'altra ciotola, unisci la crema spalmabile al cioccolato fondente (250 g) e il latte freddo (50 ml), poi mescola con un cucchiaio fino a ottenere una salsa liscia.",
+        "accessorio": "Ciotola",
+        "misurino": "A freddo",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Farcisci i bignè",
+        "descrizione": "Prendi i bignè pronti (300 g), pratica un piccolo foro alla base e farciscine la metà con parte della panna montata preparata in precedenza.",
+        "accessorio": "Tagliere e coltello",
+        "misurino": "A freddo",
+        "tempo": "4 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Assembla"
+      },
+      {
+        "titolo": "Assembla e servi",
+        "descrizione": "Disponi i bignè sul piatto da portata, ricoprili interamente con la salsa al cioccolato e decora con la restante panna montata.",
+        "accessorio": "Piatto",
+        "misurino": "In frigo 10 min",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Assembla"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/181-18198/Profiteroles-al-cioccolato_360x300.jpg"
+  },
+  {
     "id": "profitterol-a-freddo-per-sei-54",
     "tipo": "tradizionale",
     "titolo": "Profitterol a freddo per sei",
