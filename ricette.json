@@ -1,5 +1,75 @@
 [
   {
+    "id": "profitterol-a-freddo-per-sei-54",
+    "tipo": "tradizionale",
+    "titolo": "Profitterol a freddo per sei",
+    "categoria": "Dolci",
+    "tempo_totale": "20 min",
+    "porzioni": 6,
+    "ingredienti": [
+      "Bignè pronti (300 g)",
+      "Ricotta vaccina (300 g)",
+      "Mascarpone (250 g)",
+      "Zucchero a velo (100 g)",
+      "Gocce di cioccolato (50 g)",
+      "Crema spalmabile al cioccolato (350 g)",
+      "Latte (80 ml)"
+    ],
+    "step": [
+      {
+        "titolo": "Prepara la crema",
+        "descrizione": "Metti la ricotta vaccina (300 g), il mascarpone (250 g) e lo zucchero a velo (100 g) nella ciotola grande, quindi lavora con il cucchiaio fino a ottenere una crema liscia.",
+        "accessorio": "Ciotola",
+        "misurino": "A freddo",
+        "tempo": "5 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Aggiungi le gocce",
+        "descrizione": "Unisci le gocce di cioccolato (50 g) alla crema di formaggio e mescola delicatamente.",
+        "accessorio": "Cucchiaio",
+        "misurino": "A freddo",
+        "tempo": "2 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Farcisci i bignè",
+        "descrizione": "Farcisci i bignè pronti (300 g) con la crema preparata aiutandoti con un cucchiaino o una piccola tasca da pasticcere improvvisata.",
+        "accessorio": "Cucchiaio e ciotola",
+        "misurino": "A freddo",
+        "tempo": "8 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Assembla"
+      },
+      {
+        "titolo": "Prepara la glassa",
+        "descrizione": "In una ciotola a parte, ammorbidisci la crema spalmabile al cioccolato (350 g) unendo il latte (80 ml) a temperatura ambiente e mescolando energicamente.",
+        "accessorio": "Ciotola e cucchiaio",
+        "misurino": "A freddo",
+        "tempo": "3 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Mescola"
+      },
+      {
+        "titolo": "Assemblaggio e riposo",
+        "descrizione": "Impiatta i bignè farciti sul piatto da portata, ricoprili interamente con la glassa al cioccolato e metti in frigo a riposare.",
+        "accessorio": "Piatto",
+        "misurino": "In frigo 15 min",
+        "tempo": "15 min",
+        "velocita": "Manuale",
+        "temperatura": "--",
+        "pc": "Assembla"
+      }
+    ],
+    "img": "https://www.giallozafferano.it/images/181-18198/Profiteroles-al-cioccolato_360x300.jpg"
+  },
+  {
     "id": "frittata-al-forno-con-prosciutto-e-sottilette-53",
     "tipo": "tradizionale",
     "titolo": "Frittata al Forno con Prosciutto e Sottilette",
